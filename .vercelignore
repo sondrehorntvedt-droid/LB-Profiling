@@ -1,0 +1,6 @@
+# Nur die App (index.html) wird öffentlich ausgeliefert.
+# Die klinischen Datenbanken bleiben im Repo (Versionierung), aber NICHT im Web.
+content/
+serve.py
+HANDOFF_TECHNIK.md
+README.md
