@@ -350,7 +350,15 @@ tr.dnadet td{padding:0 8px 10px;background:transparent}
 .safebar.open{background:var(--bg);border-color:var(--line);color:var(--muted)}
 
 /* rail */
-.rail{grid-area:rail;background:var(--paper);border-right:1px solid var(--line-soft);padding:20px 14px;overflow-y:auto}
+/* Linke Schiene = Ink-Fläche (dunkelgrüner Marken-Anker, wie die Anamnese-Sidebar).
+   Scoped Tokens: alles darin rendert automatisch hell-auf-dunkel. */
+.rail{grid-area:rail;background:#0E1919;color:#FBF7F5;border-right:1px solid rgba(231,228,218,.10);padding:22px 14px;overflow-y:auto;
+  --ink:#FBF7F5; --ink-2:#E7E4DA; --muted:#9AA39A;
+  --bg:rgba(231,228,218,.06); --card:rgba(231,228,218,.10);
+  --line:rgba(231,228,218,.18); --line-soft:rgba(231,228,218,.12);
+  --paper:transparent; --accent:#98AC97}
+.rail .step[aria-current="true"] .no{color:#0E1919}
+.rail .step[aria-current="true"]{box-shadow:none}
 .step{display:flex;gap:12px;align-items:flex-start;padding:12px 12px;border-radius:12px;border:1px solid transparent;width:100%;text-align:left;background:transparent;margin-bottom:4px}
 .step:hover{background:var(--bg)}
 .step[aria-current="true"]{background:var(--card);border-color:var(--line-soft);box-shadow:var(--shadow-sm)}
