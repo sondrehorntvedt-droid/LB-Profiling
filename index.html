@@ -2030,7 +2030,6 @@ const TRA_ROADMAP=[
 
 function viewRoadmap(){
  return `<div class="eyebrow">Manuelle Profilings</div><h1 class="h1">Weitere Profilings</h1>
-  <p class="lede">Das <b>Basis Bewegungsprofiling</b> ist das erste Produkt von mehreren. Die weiteren manuellen Profilings kommen als eigene Schubladen in dieses Modul — gleiche Logik, gleiche Sprache, gleicher Bericht.</p>
   <div class="section"><div class="grouplabel" style="margin-top:0">Produkt-Roadmap</div>
    ${TRA_ROADMAP.map(r=>`<div style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line-soft)">
      <span class="ev ${r.st==='live'?'A':'C'}" style="margin-top:2px">${r.st==='live'?'✓':'○'}</span>
@@ -2126,7 +2125,6 @@ function setTraNote(k,v){S.traNotes[k]=v;renderDock()}
 
 function viewTRAVorb(){
  return `<div class="eyebrow">Schritt 0 · 0 Min</div><h1 class="h1">Vorbereitung</h1>
-  <p class="lede">Das Profiling beginnt vor dem Patienten. Wer vorbereitet ist, braucht die 60 Minuten für den Patienten — nicht für die Technik.</p>
   <div class="section"><div class="grouplabel" style="margin-top:0">Checkliste</div>
    ${TRA_VORB.map(([no,t])=>traCheck(S.tra,'vorb|'+no,no+' · '+t,'',`toggleTra('vorb|${no}')`)).join('')}</div>
   <div class="section"><div class="grouplabel" style="margin-top:0">Equipment — herrichten & aufladen</div>
@@ -2135,7 +2133,6 @@ function viewTRAVorb(){
 
 function viewTRAAnam(){
  return `<div class="eyebrow">Schritt 1 · ~5 Min statt 10</div><h1 class="h1">Bewegungsanamnese & Ziele</h1>
-  <p class="lede"><b>Nicht neu erfragen.</b> Beschwerde, Verletzungen, Sport und Lifestyle stehen schon in der <b>Online-Anamnese</b> — der Patient hat sie vor dem Termin ausgefüllt. Hier nur noch: <b>durchgehen, vertiefen, Ziele festlegen.</b></p>
   ${anamCard()}
   <div class="section"><div class="grouplabel" style="margin-top:0">Vertiefen — nur der Bewegungs-Delta</div>
    <div class="footnote" style="margin:0 0 8px">Diese drei Fragen gehen über den Fragebogen hinaus (Coaching · wie tickt der Patient):</div>
@@ -2170,7 +2167,6 @@ function viewTRAStand(){
  const som=S.somato&&SOMATO.find(x=>x.k===S.somato), pos=S.posture&&POSTURE.find(x=>x.k===S.posture);
  const gs=TRA_STAND[S.traView]||[];
  return `<div class="eyebrow">Schritt 2 · 5 Min</div><h1 class="h1">Posturologie & Somatotypologie</h1>
-  <p class="lede">„Stehende Strategie“ — vier Aufnahmen, vier Blicke. Diese Schublade liefert <b>langfristige Anpassungen</b>, <b>Asymmetrien</b> und <b>Kompensationsbereiche</b>. Somatotyp und Haltungstyp sind <b>dieselben Felder wie in Physio/Osteo</b> — einmal erhoben, überall sichtbar.</p>
   ${traSayBox(TRA_SAY.stand)}
   <div class="section"><div class="rowhead"><div class="grouplabel" style="margin:0">Aufnahme & Bewertung</div></div>
    <div class="chips" style="margin-bottom:12px">${TRA_VIEWS.map(([k,l])=>`<button class="chip" aria-pressed="${S.traView===k}" onclick="setTraView('${k}')">${l}</button>`).join('')}</div>
@@ -2190,7 +2186,6 @@ function viewTRAStand(){
 
 function viewTRAFunk(){
  return `<div class="eyebrow">Schritt 3 · 10 Min</div><h1 class="h1">Funktionelle Bewegungsanalyse</h1>
-  <p class="lede">Diese Schublade liefert <b>kurzfristige Anpassungen</b>, <b>Asymmetrien</b> und <b>Bewegungsstrategien</b> — die <b>Pattern</b>-Ebene. Jedes angetippte Kriterium ist eine Kompensation und zieht einen Punkt vom Score 5/5 ab.</p>
   ${traSayBox(TRA_SAY.funk,'Einleitung — alle vier Tests')}
   ${TRA_FUNK.map((t,ti)=>`<div class="section">
     <div class="rowhead"><div class="grouplabel" style="margin:0">${ti+1} · ${t.n}</div>
@@ -2226,7 +2221,6 @@ function romBar(t,side){
 function viewTRARom(){
  const isa=traIsaType(), g0=tOpen('romgrund');
  return `<div class="eyebrow">Schritt 4 · 18 Min</div><h1 class="h1">Isolierte Bewegungsanalyse / ROM</h1>
-  <p class="lede">Objektives Bewegungsausmaß in Grad · Wert gegen Norm · Seitenvergleich. <b>Grün = im Normbereich, rot = auffällig.</b></p>
   ${isa?`<div class="section" style="border-color:var(--accent-soft);padding:12px 14px"><b style="font-size:12.5px">ISA-Kopplung aktiv:</b> <b>${isa==='weit'?'weiter ISA':'angenäherter ISA'}</b> → Schulter-Norm IRO ${TRA_ISA_SHOULDER[isa].iro}° · ARO ${TRA_ISA_SHOULDER[isa].aro}°. <span style="color:var(--muted)">${TRA_ISA_SHOULDER[isa].mech}</span></div>`:''}
   <button class="tmore" style="margin:2px 0 10px" onclick="toggleOpen('romgrund')">${g0?'▾ weniger':'▸ Grundlagen: T1 · T2 · TX & die 10°-Regel'}</button>
   ${g0?`<div class="section"><div class="screen"><b>T1 „Initialspannung“</b> — erstes Anzeichen von Spannung. <b>T2 „Endgefühl“</b> — maximale Amplitude bis zur Begrenzung. <b>∆ = Gewebeanpassungsfähigkeit</b> (T2−T1).<br>
@@ -2260,7 +2254,6 @@ function viewTRARom(){
 
 function viewTRAMc(){
  return `<div class="eyebrow">Schritt 5 · 2 Min</div><h1 class="h1">Motorische Kontrolle & Stabilität</h1>
-  <p class="lede">Die <b>Performance</b>-Ebene. Wenige Minuten, große Wirkung: der ISA-Befund verschiebt die Schulter-Normwerte in Schritt 4.</p>
   ${TRA_MC.map(m=>`<div class="section"><div class="rowhead"><div class="grouplabel" style="margin:0">${m.n}</div>
     <span class="badge" style="margin-left:auto">${m.sub}</span></div>
     ${m.opts.map((o,i)=>`<button class="symrow" aria-pressed="${S.traMc[m.id]===i}" onclick="setMc('${m.id}',${i})">
@@ -2274,7 +2267,6 @@ function viewTRAMc(){
 function viewTRAKraft(){
  const as=traGripAsym();
  return `<div class="eyebrow">Schritt 6 · 5 Min</div><h1 class="h1">Kraftdiagnostik — ISO Griffkraft</h1>
-  <p class="lede">Die <b>Output</b>-Ebene. Griffkraft ist ein Proxy dafür, wie der Körper generell Kraft entfaltet — und mit Langlebigkeit verbunden.</p>
   ${traSayBox(TRA_SAY.kraft)}
   ${traSayBox(TRA_SAY.kraft2,'Durchführung — Ansage')}
   <div class="section"><div class="grouplabel" style="margin-top:0">Messung · Vald DynaMo · sitzend · 2–3× pro Hand</div>
@@ -2296,7 +2288,6 @@ function viewTRAKraft(){
 function viewTRAErg(){
  const a=traAuff();
  return `<div class="eyebrow">Schritt 7 · 5 Min</div><h1 class="h1">Ergebnisse & Therapie-Planung</h1>
-  <p class="lede">Jeder Test ist nur <b>ein Indikator</b>. Erst die Summe trägt eine Hypothese — <b>¾ aller Indikatoren sollten dazu passen</b>.</p>
   <div class="section"><div class="rowhead"><div class="grouplabel" style="margin:0">Automatisch gesammelte Indikatoren</div>
     <span class="badge" style="margin-left:auto">${a.length}</span></div>
    ${a.length?`<div class="findlist">${a.map(x=>`<div class="fitem"><span>${x.k}</span><span style="color:var(--crit);font-weight:600">${x.v}</span></div>`).join('')}</div>`
@@ -2320,7 +2311,6 @@ function viewTRAErg(){
 
 function viewTRALogik(){
  return `<div class="eyebrow">Schulung · Trainingsprofiling</div><h1 class="h1">Logik & Philosophie</h1>
-  <p class="lede">Warum wir so testen, wie wir testen — für neue Trainer und zum Nachschlagen.</p>
   <div class="section"><div class="grouplabel" style="margin-top:0">Definition · Lindebergs</div>
    <div class="screen"><b>Trainings-Profiling</b> bezeichnet die systematische Suche nach den Einschränkungen von <b>Bewegung</b> (und Leistungsfähigkeit) und deren <b>Ursache</b>. Dabei werden individuelle <b>Indikatoren</b> über das Bewegungsverhalten erhoben und systematisch analysiert. Berücksichtigt wird die <b>Geschichte des Körpers</b> — wie haben Verletzungen, Erkrankungen und Umgebungsreize das Bewegungsverhalten geprägt?</div></div>
   <div class="section"><div class="grouplabel" style="margin-top:0">Eine einheitliche Sprache</div>
@@ -2660,7 +2650,6 @@ function viewGesamt(){
      ? `<div class="safebar ok"><b>✓ Safety vollständig geprüft, o. B.</b> — alle ${saf.total} Blöcke. Behandlung und Belastung sind aus Sicherheitssicht frei.</div>`
      : `<div class="safebar open"><b>Safety: ${saf.geprueft} von ${saf.total} Blöcken geprüft.</b> Bis das steht, ist der Gesamtbefund vorläufig — Safety ist die einzige Schublade, die <b>vor</b> allem anderen kommt.</div>`);
  return `<div class="eyebrow">Abteilungsübergreifend · eine Seite</div><h1 class="h1">Gesamtbefund</h1>
-  <p class="lede">Vier Abteilungen, vier Arbeitsweisen — <b>ein Patient</b>. Diese Seite zeigt nicht alles, sondern das, was <b>die anderen wissen müssen</b> und was den Therapieplan entscheidet. Klick auf eine Karte springt in die Abteilung.</p>
 
   ${saf.flags.length?safebar:''}
   ${gesHaltung()}
@@ -3034,12 +3023,11 @@ function viewVerlauf(){
  const total=bs.reduce((a,x)=>a+x.rows.length,0);
  const posTotal=bs.reduce((a,x)=>a+x.rows.filter(r=>r.s==='pos').length,0);
  const chip=r=>`<span class="tchip ${r.s}"><span class="tn">${r.n}${r.d?` <b>${r.d}</b>`:''}</span><i class="tstamp">${r.lab?'Laborimport':(r.key&&PROV[r.key]?provStamp(r.key):'—')}</i></span>`;
- return `<div class="eyebrow">Modulweit · wer · was · wann</div><h1 class="h1">Verlauf & Test-Historie</h1>
-  <p class="lede">Auf einen Blick <b>jeder durchgeführte Test</b> aus PHY, OST, Training und Vitalmedizin — mit <b>Ergebnis</b> (grün = unauffällig, gelb = grenzwertig, rot = deutlich auffällig) und <b>Therapeut · Datum</b>. Grau = Bereich noch nicht erhoben (Fehltest).</p>
+ return `<div class="eyebrow">Modulweit</div><h1 class="h1">Verlauf</h1>
 
   ${gesEreignisse()}
 
-  <div class="section"><div class="rowhead"><div class="grouplabel" style="margin:0">Erhoben — jeder Test mit Ergebnis</div>
+  <div class="section"><div class="rowhead"><div class="grouplabel" style="margin:0">Erhoben</div>
     <span class="badge icd" style="margin-left:auto">${total} Tests${posTotal?` · ${posTotal} auffällig`:''}</span></div>
    <div class="vleg"><span class="tchip neg"><span class="tn">unauffällig</span></span><span class="tchip unklar"><span class="tn">grenzwertig</span></span><span class="tchip pos"><span class="tn">deutlich auffällig</span></span><span class="tchip info"><span class="tn">erfasst</span></span></div>
    ${bs.map(({b,rows})=>{
@@ -3246,7 +3234,6 @@ function viewSafety(){
    :st==='teil'?`${b.tests.filter((t,i)=>S.safetyT[b.k+'|'+i]).length}/${b.tests.length}`:'offen';
  const alt=provVeraltet().filter(x=>/^(saf|bone)\|/.test(x.k));
  return `<div class="eyebrow">Schritt 1 · nur bei Bedarf</div><h1 class="h1">Safety First</h1>
-  <p class="lede"><b>Ausschluss, nicht Provokation.</b> Streng verdachtsgeleitet — bei den meisten Patienten braucht es hier nichts. Aufklappen, was indiziert ist; der Rest bleibt <b>„n. i."</b></p>
   ${letztesEreignisObj()?`<button class="safebar flag" style="width:100%;text-align:left;cursor:pointer" onclick="goto('verlauf')"><b>⚠ Ereignis „${letztesEreignisObj().n}" — betrifft das ganze Modul.</b> Reaktivierung & Testhistorie → <b>Verlauf ▶</b></button>`:''}
   ${alt.length?`<div class="safebar flag"><b>⚠ ${alt.length} Safety-Befund${alt.length>1?'e':''} nicht mehr gültig.</b>
     ${alt[0].v.grund==='ereignis'?`Erhoben vor „${alt[0].v.e.n}".`:'Safety gilt nur für die aktuelle Sitzung.'}
@@ -3398,7 +3385,6 @@ function viewBasis(){
  if(!S.region){
   const groups=[...new Set(REGIONS.map(r=>r.group))];
   return `<div class="eyebrow">Schritt 2</div><h1 class="h1">Betroffene Region wählen</h1>
-   <p class="lede">Wie eine Arztschublade: nur die betroffene Region ziehen. 60–120 Sek. pro Region.</p>
    <div class="regionpick">
      <div class="bonefig" style="margin:0">${regionFigure()}</div>
      <div>
@@ -3432,10 +3418,9 @@ function viewBasis(){
   </div>`;
 }
 function viewWay(){
- if(!S.region)return `<div class="eyebrow">Schritt 3</div><h1 class="h1">Lindebergs Way</h1><p class="lede">Zuerst in Schritt 2 eine Region wählen.</p>`;
+ if(!S.region)return `<div class="eyebrow">Schritt 3</div><h1 class="h1">Lindebergs Way</h1>`;
  const r=REGIONS.find(x=>x.id===S.region);
  return `<div class="eyebrow">Schritt 3 · Physio</div><h1 class="h1">Lindebergs Way — Satelliten ${r.name}</h1>
-  <p class="lede">Nachbarregionen auf <b>somatische Dysfunktion (TART)</b> testen: <b>T</b>issue (Gewebespannung) · <b>A</b>symmetrie · <b>R</b>estriction (Bewegungseinschränkung) · <b>T</b>enderness — plus vaskulär/Durchblutung. Auffällige Satelliten antippen. <b>ACP</b> = wo's weh tut · <b>AGR</b> = der eigentliche Treiber.</p>
   <div class="section"><div class="grouplabel">Ring — auffällige Satelliten markieren</div>
    <div class="chips">${r.sat.map((s,i)=>{const k=r.id+'!'+i;return `<button class="chip sat" aria-pressed="${!!S.sat[k]}" onclick="toggleSat('${k}')">${s[0]}<span class="lk">${s[1]}</span></button>`}).join('')}</div>
    <div class="footnote">Link: M mechanisch · N neurologisch · F fluid. Größte Restriktion probatorisch behandeln → bessert sich die Region sofort? = Treiber. <a class="src" href="#">→ Advisory Board</a></div>
@@ -4332,7 +4317,6 @@ function viewPlan(){
  const total=cats.reduce((a,c)=>a+bundles[c].structs.length,0);
  const regs=planRegions(),dxSel=S.planDx||[];
  return `<div class="eyebrow">Osteo · Diagnose & Übergabe</div><h1 class="h1">Diagnose & Behandlungsbedarf</h1>
-   <p class="lede">Aus <b>Anamnese + eingescannten Befunden + Profiling</b> entstehen die <b>ICD-10-Diagnosen automatisch</b> → sie fließen ins bestehende <b>Diagnosemodul</b> (kein separates Diagnostizieren). Der <b>Behandlungsbedarf</b> geht ans <b>Doku-Modul</b>; die <b>Technik</b> entscheidet der Therapeut erst dort — nicht hier.</p>
    ${regs.length?`<div class="section"><div class="grouplabel" style="margin-top:0">Diagnose & Differentialdiagnosen <span class="kx" style="font-weight:400">— automatisch vorgeschlagen · Arbeitsdiagnose bestätigen → Diagnosemodul</span></div>
      ${regs.map(reg=>`<div class="kx" style="margin:9px 0 3px"><b>${reg}</b></div><div class="osbctl">${(ICDDX[reg]||[]).map(d=>`<button class="chip sm ${dxSel.indexOf(d[0])>=0?'on':''}" onclick="togglePlanDx('${d[0]}')" title="${d[1]}">${d[0]} · ${d[1]}</button>`).join('')||'<span class="kx">—</span>'}</div>`).join('')}
      <div class="footnote">Grün = gewählte Arbeitsdiagnose; die übrigen bleiben als Differentialdiagnosen. ICD-Vorschläge aus Deiner Diagnose-Datenbank je Region.</div></div>`:''}
@@ -4540,7 +4524,6 @@ function chapMap(){
   ${dorsal?`<line x1="${cx}" y1="76" x2="${cx}" y2="196" class="chspine"/>`:`<line x1="${cx}" y1="80" x2="${cx}" y2="150" class="chspine"/><circle cx="${cx}" cy="178" r="2.5" class="chnav"/>`}`;
  return `<div class="chapwrap"><svg viewBox="0 0 400 285" class="chapsvg">
    ${torso(100,'ventral')}${torso(290,'dorsal',1)}
-   
    ${CHAPMAN.map(c=>dot(c,'a')).join('')}
    ${CHAPMAN.map(c=>dot(c,'p')).join('')}
   </svg>
@@ -5890,7 +5873,6 @@ function viewVMDunkel(){
  const bef=dunkelBefund(), n=DUNKELFELD.filter(x=>S.dunkel[x.id]&&S.dunkel[x.id].trim()).length;
  const view=S.dunkelView==='result'?'result':'input';
  const head=`<div class="eyebrow">Vitalmedizin · Quelle</div><h1 class="h1">Dunkelfeld · Vitalblut</h1>
-  <p class="lede">Ein Tropfen frisches Blut, live im Dunkelfeld am großen Bildschirm — <b>gemeinsam mit dem Patienten</b> angeschaut. <b>Keine Messwerte</b>, sondern eine <b>qualitative Beobachtung</b> von Fließeigenschaften & Milieu.</p>
   ${vmSourceTabs(view,"setDunkelView('input')","setDunkelView('result')",n)}`;
  if(view==='result')return head+vmResultView(dunkelResults(),'Noch keine Beobachtung erfasst — wechsle zu <b>Eingabe</b> und diktiere je Bereich, was auffällt.');
  return head+`${DUNKELFELD.map(x=>`<div class="vmcard" style="margin-top:10px">
@@ -5933,7 +5915,6 @@ function viewVMUrin(){
  const sg=unum('sg');
  const view=S.urinView==='result'?'result':'input';
  const head=`<div class="eyebrow">Vitalmedizin · Quelle</div><h1 class="h1">Urin</h1>
-  <p class="lede">Einfach, günstig, <b>beliebig oft wiederholbar</b> — der Fenstergriff auf den Säure-Basen- & Mineralhaushalt. <b>Primär der pH-Wert</b>: entscheidend ist nicht ein Einzelwert, sondern der <b>Rhythmus über den Tag</b>.</p>
   ${vmSourceTabs(view,"setUrinView('input')","setUrinView('result')",urinCount())}`;
  if(view==='result')return head+vmResultView(urinResults(),'Noch nichts erfasst — wechsle zu <b>Eingabe</b> und trag das pH-Tagesprofil und die Teststreifen ein.');
  return head+`
@@ -5987,7 +5968,6 @@ function viewVMZirkel(){
     <div class="zovl-body"><div class="zovl-fig">${svg}</div><div class="zovl-panel">${sbPanel()}</div></div></div>`:'';
  return `${ovl}<div class="rowhead"><div><div class="eyebrow">Vitalmedizin · Überblick</div><h1 class="h1" style="margin:0">Der Zirkel</h1></div>
    <button class="btn gold" style="margin-left:auto;padding:7px 13px;font-size:12px" onclick="S.vmBig=true;renderMain()">⤢ groß ansehen</button></div>
-  <p class="lede">Alle Quellen auf einen Blick — von innen nach außen: <b>Quelle → Untergruppe → Einzelwert</b>. Farbe = wo es brennt, Breite = wie viel gemessen wurde. <b>Wähle oben, welche Quellen du siehst</b> — mehrere kombinierbar (z. B. Blut + Mikrobiom + DNA), nochmal klicken wählt wieder ab. <b>Klick</b> auf ein Segment = Detail.</p>
   ${chips}
   ${vmLegend}
   <div class="sbwrap"><div class="sbfig zoomable" onclick="S.vmBig=true;renderMain()">${svg}</div><div>${sbPanel()}</div></div>
@@ -5998,7 +5978,6 @@ function viewMSKZirkel(){
  const pos=marks.filter(k=>S.marks[k]==='+').length;
  const regs=REGIONS.filter(r=>Object.keys(S.marks).some(k=>k.indexOf(r.id+'|')===0)||S.region===r.id);
  return `<div class="eyebrow">${S.track==='osteo'?'Osteo':'Physio'} · Übersicht</div><h1 class="h1">Der Zirkel</h1>
-  <p class="lede">Derselbe Blick für den Bewegungsapparat: <b>Patient → Körperbereich → Region → Testgruppe → Einzeltest</b>. Farbig = untersucht, <b>blass = nicht untersucht</b> — die Grafik zeigt also zugleich, <b>wo geschaut wurde und wo nicht</b>.</p>
   <div class="legend"><span><span class="dot rot"></span>deutlich auffällig</span><span><span class="dot orange"></span>grenzwertig</span><span><span class="dot gruen"></span>unauffällig</span><span><span class="dot na"></span>nicht getestet</span></div>
   <div class="sbwrap"><div>${sbRender(mskTree(),{big:pos,l1:`von ${marks.length} bewerteten`,l2:'Tests positiv',col:pos?'var(--crit)':'var(--muted)'})}</div>
    <div>${S.sbFocus&&S.sbFocus.indexOf('g:')===0?(()=>{const g=S.sbFocus.slice(2);const rs=REGIONS.filter(r=>r.group===g);
@@ -6014,7 +5993,6 @@ function viewMSKZirkel(){
 }
 function viewVMMatrix(){
  return `<div class="eyebrow">Vitalmedizin · Schritt 2</div><h1 class="h1">Systeme — IFM-Matrix</h1>
-  <p class="lede">Die <b>7 Knoten</b> des Functional-Medicine-Modells (Institute for Functional Medicine) — das etablierte Ordnungsraster. Jeder Knoten trägt seinen <b>Lindebergs-7R-Bezug</b>. Statt „Blutbild von oben nach unten" fragt es: <b>welches System</b> ist belastet?</p>
   ${vmLegend}
   ${VMNODES.map(nd=>{
     const ws=VMW.filter(w=>w.node===nd.id);
@@ -6030,7 +6008,6 @@ function viewVMVerlauf(){
  const list=only?vmAuff():VMW;
  const nodeName=id=>(VMNODES.find(x=>x.id===id)||{}).n||'';
  return `<div class="eyebrow">Vitalmedizin · Schritt 3</div><h1 class="h1">Labordatenbank & Verlauf</h1>
-  <p class="lede"><b>Kategorie → Parameter → Referenzbereich → Ergebnis → jede weitere Messung eine Spalte → Differenz.</b> Neue Laborimporte hängen sich rechts an — so sieht man über Jahre die Entwicklung statt verstreuter PDFs.</p>
   <div class="rowhead">${vmLegend}
    <button class="btn ${demo?'gold':''}" style="margin-left:auto;padding:6px 12px;font-size:12px" onclick="S.vmDemo2=!S.vmDemo2;renderMain()">${demo?'✓ Zweitmessung (Demo)':'Zweitmessung simulieren'}</button>
    <button class="btn ${only?'gold':''}" style="padding:6px 12px;font-size:12px" onclick="S.vmOnlyAuff=!S.vmOnlyAuff;renderMain()">${only?'✓ nur Auffällige':'nur Auffällige'}</button></div>
@@ -6220,7 +6197,6 @@ function dnaGeneDet(sym,info,extra){const g=geneResult(sym),impTxt=['','leicht',
 function viewVMGene(){
  const view=(S.dnaView==='gen'||S.dnaView==='test')?S.dnaView:'dring', idx=dnaGeneIndex(), nRes=VMGENE.length;
  return `<div class="eyebrow">Vitalmedizin · Quelle</div><h1 class="h1">Epigenetik · DNA</h1>
-  <p class="lede"><b>Nordic Labs / dnalife®</b> ist unser DNA-Partner. Der Genotyp ist <b>fix</b> — einmal messen, ein Leben lang gültig. Hier siehst Du <b>Deine Ergebnisse</b> (welche Variante Du trägst); ein Klick erklärt, <b>was das für Dich heißt</b>.</p>
 
   <div class="dkcard" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
    <div><span class="kx">Ergebnisse</span><br><b>${nRes} von ${idx.length} Genen</b></div>
@@ -6241,11 +6217,11 @@ function viewVMGene(){
           return `<tr class="dgrow" onclick="dnaSel('${kk}')"><td><b>${sym}</b> <span class="kx">${sel?'▾':'▸'}</span><br><span class="kx">${g.p}</span></td><td>${dnaResCell(sym)}</td></tr>`
             +(sel?`<tr class="dnadet"><td colspan="2">${dnaGeneDet(sym,info)}</td></tr>`:'');
         }).join('');}).join('');
-      return `<p class="lede" style="font-size:13px;margin-bottom:10px">Deine ausgewerteten Gene <b>nach Wirkstärke</b> — die dringendsten (stark ausgeprägten) zuerst. <b>Klick auf ein Gen</b> = was es für Dich heißt. <span class="dot rot"></span> stark · <span class="dot orange"></span> moderat · <span class="dot gruen"></span> leicht.</p>
+      return `
        <div class="section" style="padding:4px 12px;overflow-x:auto"><table class="vmtab dnagen"><thead><tr><th>Gen</th><th>Dein Ergebnis</th></tr></thead><tbody>${body}</tbody></table></div>
        <div class="footnote">${nRes} ausgewertete Gene nach Dringlichkeit sortiert. Übrige ${idx.length-nRes} Gene: Ergebnis folgt über die Nordic-Schnittstelle. ⚠ Demo-Daten — vor dem Teilen anonymisieren.</div>`;})()
    : view==='gen'
-   ? `<p class="lede" style="font-size:13px;margin-bottom:10px">Jedes Gen mit <b>Deinem Ergebnis</b> (Genotyp). <b>Klick auf ein Gen</b> = was es macht und was es für Dich bedeutet. <span class="dnagt"><span class="dot gruen"></span></span>/<span class="dot orange"></span>/<span class="dot rot"></span> = wie stark die Variante wirkt.</p>
+   ? `
       <div class="section" style="padding:4px 12px;overflow-x:auto"><table class="vmtab dnagen">
        <thead><tr><th>Gen</th><th>Dein Ergebnis</th><th>in Tests</th></tr></thead>
        <tbody>${idx.map(e=>{const sel=S.dnaSel===e.sym, info=dnaGeneInfo(e.sym), hasR=!!geneResult(e.sym);
@@ -6256,7 +6232,7 @@ function viewVMGene(){
          +(sel?`<tr class="dnadet"><td colspan="3">${dnaGeneDet(e.sym,info,`<div class="vmdet-meta" style="margin-top:6px"><span><b>Getestet in:</b> ${e.tests.join(', ')}</span></div>`)}</td></tr>`:'');
        }).join('')}</tbody></table></div>
       <div class="footnote">${nRes} Ergebnisse vorliegend · ${idx.length} Gene im Katalog. <b>Genotyp ist fix → eine Probe je Leben.</b> ⚠ Demo-Daten — vor dem Teilen anonymisieren.</div>`
-   : `<p class="lede" style="font-size:13px;margin-bottom:10px">Ein Dropdown je Test (z. B. <b>DNA Health</b>) — aufklappen zeigt <b>Deine Ergebnisse</b> je Gen. <b>Klick auf ein Gen</b> = was es für Dich heißt. <b>Core</b> = Health + Diet + Sport in einem Report.</p>
+   : `
       ${DNA_PANELS.map(p=>{const k='dna|'+p.id, off=tOpen(k), n=dnaGeneCount(p);
        const genes=[]; p.kat.forEach(rw=>rw.slice(1).forEach(g=>genes.push(g.split(' (')[0])));
        const res=genes.filter(gn=>geneResult(gn)).length;
@@ -6274,7 +6250,6 @@ function viewVMGene(){
 }
 function viewVMQuellen(){
  return `<div class="eyebrow">Vitalmedizin · Schritt 4</div><h1 class="h1">Quellen & Schnittstellen</h1>
-  <p class="lede">Vier Primärbefunde. Ziel: <b>Import statt Abtippen</b> — die Laborwerte fließen automatisch in die Datenbank und den Verlauf.</p>
   ${VMQUELLEN.map(q=>{const n=VMW.filter(w=>w.q===q.id).length;const ok=q.st.indexOf('importiert')===0;
    return `<div class="vmcard"><div class="hd"><span class="dot ${ok?'gruen':'orange'}"></span><b>${q.n}</b><span class="r7">${n} Werte</span></div>
     <div class="sub">${q.lab} · Stand ${q.datum} — <b>${q.st}</b></div></div>`;}).join('')}
@@ -6307,7 +6282,6 @@ function viewTypo(){
  const pos=S.posture&&POSTURE.find(x=>x.k===S.posture);
  const trip=somatoTriplet();
  return `<div class="eyebrow">Schritt 4 · Inspektion im Stehen</div><h1 class="h1">Typologie & Haltung</h1>
-  <p class="lede">Zwei Blicke: <b>Somatotyp</b> (Körperbau) und <b>Haltungstyp</b> (Atemstellung). Idealerweise aus dem <b>Scaneca-Scan</b>. Details bei Bedarf aufklappen.</p>
   <div class="typorow">
    <div><div class="grouplabel" style="margin-top:0">Somatotyp <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)">· Sheldon</span></div>
     <div class="chips">${SOMATO.map(s=>`<button class="chip" aria-pressed="${S.somato===s.k}" onclick="setSomato('${s.k}')">${s.k}</button>`).join('')}</div>
@@ -6352,7 +6326,7 @@ function viewAtlas(){
  const orthoN=REGIONS.reduce((a,r)=>a+Object.values(r.tests).reduce((b,ts)=>b+ts.length,0),0);
  const total=SAFETY.length+neuroN+orthoN+OSTEOSPEC.length;
  let h=`<div class="eyebrow">Schulung · Referenz</div><h1 class="h1">Test-Atlas — alle Tests</h1>
-  <p class="lede">Systematische Übersicht aller Diagnostik-Tests in Kategorien. Für Schulung & Standard: jeder Therapeut beherrscht alle. Track-unabhängig.</p>`;
+  `;
  h+=`<div class="grouplabel">1 · Safety (Ganzkörper)</div><div class="section"><div class="chips">${SAFETY.map(b=>chip(b.k+' '+b.t)).join('')}</div></div>`;
  h+=`<div class="grouplabel">2 · Neurologisches Screening</div>`;
  NEUROSECS.forEach(([t,p])=>{h+=`<div class="section"><div class="eyebrow" style="margin-bottom:8px">${t}</div><div class="chips">${NEURO[p].map(x=>chip(x[0])).join('')}</div></div>`;});
@@ -6450,7 +6424,6 @@ function viewSyscheck(){
        ${howtoRow('sys|'+key,x[0],x[1])}</div>`;}).join('')}</div>`:''}
    </div>`;};
  return `<div class="eyebrow">Basis · optional</div><h1 class="h1">Systemcheck</h1>
-  <p class="lede">Die <b>orientierende internistische Untersuchung</b> — das, was ein Arzt/Heilpraktiker macht. <b>Nur bei Bedarf:</b> wenn die Beschwerde nicht muskuloskelettal erklärbar ist oder systemische Red Flags bestehen (Fieber, Nachtschweiß, ungewollter Gewichtsverlust, viszerale Symptome).</p>
   <div class="soundbox" style="margin-bottom:12px"><div style="font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--accent);margin-bottom:4px">🩺 WANN & WOZU?</div>
    Der Systemcheck fragt: <b>Ist es überhaupt ein Bewegungsproblem — oder steckt ein Organsystem dahinter?</b> Er ist <b>kein Routine-Schritt</b> (selten nötig), aber im Verdachtsfall entscheidend. Auffälliges → <b>ärztliche Abklärung</b>, nicht behandeln.<br>
    Überschneidungen mit Safety (Nierenlager, Carotis, AAA) und Neuro (Pupillen) sind gewollt — hier stehen sie im Zusammenhang der Systemuntersuchung.</div>
@@ -6475,7 +6448,6 @@ function viewNeuro(){
     ${open?`<div class="sbb" style="padding-top:6px">${body}</div>`:''}
    </div>`;};
  return `<div class="eyebrow">Schritt 3 · Ganzkörper</div><h1 class="h1">Neurologisches Screening</h1>
-  <p class="lede">Ist das Nervensystem beteiligt — und wo? <b>Getestetes bewerten</b> (o. B. / auffällig), „wie geht der Test?" bei jedem. Muster aus der Summe: zentral (UMN) · radikulär (Segment) · peripherer Nerv.</p>
   ${flag?`<div class="safebar flag" style="margin-bottom:14px"><b>${flag} ${flag>1?'auffällige':'auffälliger'} Neuro-Befund${flag>1?'e':''}</b> — fließt ins Profil.</div>`:''}
   ${NEUROSECS.map(([t,p])=>block(t,p)).join('')}
   <div class="footnote">Auffälliges fließt automatisch ins Profil (Dock). Referenz: <a class="src" href="#">Neuro_Referenz</a>.</div>`;
