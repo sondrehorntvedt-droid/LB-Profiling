@@ -920,7 +920,6 @@ tr.vmdet>td{padding:0 8px 12px;background:transparent}
   </aside>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ---------- DATENBANK (Auszug aus der Lindebergs Profiling DB) ---------- */
 /* ================= HERKUNFT: WER · WANN =================
@@ -933,8 +932,6 @@ const SESSION={
  start:Date.now(),
  /* → in Lindebergs OS: aus dem eingeloggten Benutzer + Systemzeit. */
 };
-/* Auth-Kontext — beim Login gefüllt; steuert das Anmelde-Overlay. */
-const AUTH={session:null, profile:null, patient:null};
 /* ============ ONLINE-ANAMNESE — die geteilte Datenquelle ============
    Der Patient füllt sie VOR dem Termin aus (Lindebergs OS Anamnese-Modul).
    Das Profiling KONSUMIERT diese Daten — es fragt sie NICHT erneut ab.
@@ -1855,8 +1852,6 @@ const STEPS=[
 const S={track:'physio',step:'safety',region:null,marks:{},struct:null,side:null,safety:{},sat:{},neuro:{},map:{},mapRegion:null,mapLayer:'skelett',mapSide:'L',mapParse:'',mapLastApplied:0,mapUnresolved:[],somato:null,posture:null,anthro:{},postSym:{},pressure:null,vmOnlyAuff:false,vmDemo2:false,sbFocus:null,sbSel:null,dictate:'',t0:Date.now(),
  tra:{},traStand:{},traView:'ventral',traFunk:{},traScore:{},traRom:{},traMc:{},traKraft:{},traNotes:{},
  vital:{},safetyT:{},safetyBone:{},safetySide:{},boneSide:{},bonePart:{},orthoRom:{},sys:{},open:{},vidUrl:{},ereignis:[],cadRisk:{}};
-/* Frischer Ausgangszustand — Vorlage für „Neue Untersuchung". */
-const S_INIT=JSON.parse(JSON.stringify(S));
 
 /* ================= TRA · TRAININGSPROFILING =================
    Quellen: 24.09.Einführung_Trainingsprofiling.pptx (Philosophie/Logik/Normwerte),
@@ -6777,12 +6772,10 @@ function renderSession(){
  const t=SESSION.therapeut, d=new Date();
  const ev=S.ereignis.length;
  el.innerHTML=`<span class="dot"></span> <b>${SESSION.patient.name}${SESSION.patient.alter?' · '+SESSION.patient.alter:''}</b>
-  <button class="who" style="cursor:pointer;border:0;background:none;padding:0 4px;font-size:13px" onclick="openPatientGate()" title="Patient wechseln / abmelden">⇄</button>
   <span class="dot"></span> <span class="who" title="${t.name} — ${t.rolle}. Angemeldet in Lindebergs OS.">${t.kuerzel}</span>
   <span title="${d.toLocaleString('de-DE')}">${d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})}</span>
   <span class="sd-detail"><span class="dot"></span> <span${S.region?'':' style="color:var(--muted)"'}>${S.region?REGIONS.find(r=>r.id===S.region).name:'Zielregion offen'}</span></span>
-  ${ev?`<span class="dot"></span> <span style="color:var(--warn);font-weight:700" title="Befunde vor dem Ereignis gelten als überholt">⚠ ${ev} Ereignis${ev>1?'se':''}</span>`:''}
-  ${(typeof AUTH!=='undefined'&&AUTH.patient&&AUTH.saveState)?`<span class="dot"></span> <span class="who" title="Automatisch in Lindebergs OS gespeichert">${({speichern:'… speichert',ok:'✓ gespeichert',fehler:'⚠ nicht gespeichert'})[AUTH.saveState]||''}</span>`:''}`;}
+  ${ev?`<span class="dot"></span> <span style="color:var(--warn);font-weight:700" title="Befunde vor dem Ereignis gelten als überholt">⚠ ${ev} Ereignis${ev>1?'se':''}</span>`:''}`;}
 function mark(k,v){S.marks[k]=S.marks[k]===v?'':v;S.marks[k]?stamp('mark|'+k):unstamp('mark|'+k);renderMain();renderDock()}
 function setStruct(s){S.struct=S.struct===s?null:s;renderMain();renderRail();renderDock()}
 function setSide(s){S.side=S.side===s?null:s;renderMain();renderDock()}
@@ -6865,202 +6858,6 @@ function tipInit(){
 tipInit();
 renderSession();setTrack('base');
 
-/* ============================================================
-   AUTH & PATIENTENKONTEXT — Login (Therapeut) → Patient → App.
-   Ersetzt den SESSION-Platzhalter durch die echte Supabase-Anmeldung.
-   Der publishable Key ist by design clientseitig-öffentlich; RLS schützt
-   die Daten (nur Therapeut/Admin sehen Akten, Patient nur die eigene).
-   ============================================================ */
-const SUPA_URL='https://fexkmpamofjmiysivzzy.supabase.co';
-const SUPA_KEY='sb_publishable_cAgmd30YCOTnkZcBVi9CKQ_fng4cAmf';
-const SB=(window.supabase&&window.supabase.createClient)
-  ? window.supabase.createClient(SUPA_URL,SUPA_KEY) : null;
-
-/* Overlay-Styles (Lindebergs-Design, nutzt die App-Variablen) */
-(function(){const s=document.createElement('style');s.textContent=`
-.authgate{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
-.authcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 28px;max-width:440px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.10)}
-.authcard h2{font-family:var(--serif);font-size:24px;margin:0 0 4px;color:var(--ink);font-weight:400;letter-spacing:.01em}
-.authcard .sub{color:var(--muted);font-size:13px;margin:0 0 18px;line-height:1.5}
-.authcard label{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:14px 0 5px}
-.authcard input{width:100%;box-sizing:border-box;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:14px}
-.authcard input:focus{outline:none;border-color:var(--accent)}
-.authbtn{width:100%;margin-top:20px;padding:13px;border:0;border-radius:999px;background:var(--accent);color:#0E1919;font-family:var(--serif);font-weight:400;font-size:13px;text-transform:uppercase;letter-spacing:.16em;text-indent:.16em;cursor:pointer;box-shadow:0 14px 30px -14px rgba(81,102,79,.55)}
-.authbtn:hover{filter:brightness(1.06)}
-.authbtn.sec{background:var(--card);color:var(--accent);border:1px solid var(--accent-soft);margin-top:10px}
-.autherr{margin-top:14px;font-size:12.5px;color:var(--crit);background:var(--crit-bg);border-radius:9px;padding:9px 11px;display:none}
-.autherr.on{display:block}
-.patlist{max-height:44vh;overflow:auto;margin:6px 0}
-.patrow{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;margin-top:8px;cursor:pointer;background:var(--paper)}
-.patrow:hover{border-color:var(--accent);background:var(--green)}
-.patrow b{font-size:14px;color:var(--ink)}
-.patrow .meta{font-size:12px;color:var(--muted);margin-left:auto}
-.authlink{font-size:12.5px;color:var(--accent);cursor:pointer;text-decoration:underline;background:none;border:0;padding:0}
-`;document.head.appendChild(s);})();
-
-const gateEl=document.createElement('div');gateEl.className='authgate';gateEl.id='authgate';
-document.body.appendChild(gateEl);
-function gate(html){gateEl.innerHTML=`<div class="authcard">${html}</div>`;gateEl.style.display='flex';}
-function closeGate(){gateEl.style.display='none';}
-function authErr(m){const e=document.getElementById('a-err');if(e){e.textContent=m;e.classList.add('on');}}
-function alterAus(geb){if(!geb)return '';const d=new Date(geb),n=new Date();let a=n.getFullYear()-d.getFullYear();const m=n.getMonth()-d.getMonth();if(m<0||(m===0&&n.getDate()<d.getDate()))a--;return a;}
-
-function viewLogin(){
- gate(`<h2>Lindebergs Profiling</h2>
-  <p class="sub">Anmeldung für Therapeut:innen</p>
-  <label>E-Mail</label><input id="a-mail" type="email" autocomplete="username" placeholder="name@lindebergs.de">
-  <label>Passwort</label><input id="a-pw" type="password" autocomplete="current-password" placeholder="••••••••">
-  <div class="autherr" id="a-err"></div>
-  <button class="authbtn" onclick="doLogin()">Anmelden</button>`);
- const pw=document.getElementById('a-pw');
- pw&&pw.addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
-}
-async function doLogin(){
- if(!SB){authErr('Verbindung nicht verfügbar.');return;}
- const email=((document.getElementById('a-mail')||{}).value||'').trim();
- const pw=(document.getElementById('a-pw')||{}).value||'';
- if(!email||!pw){authErr('Bitte E-Mail und Passwort eingeben.');return;}
- const {error}=await SB.auth.signInWithPassword({email,password:pw});
- if(error){authErr(error.message==='Invalid login credentials'?'E-Mail oder Passwort falsch.':error.message);}
-}
-async function doLogout(){AUTH.patient=null;AUTH.profile=null;if(SB)await SB.auth.signOut();}
-
-async function viewPatients(){
- gate(`<h2>Patient wählen</h2>
-  <p class="sub">Angemeldet als ${AUTH.profile?.full_name||AUTH.session?.user?.email||'Therapeut'} · <button class="authlink" onclick="doLogout()">abmelden</button></p>
-  <div class="patlist" id="a-plist">Lade …</div>
-  <button class="authbtn sec" onclick="viewNewPatient()">+ Neuer Patient</button>`);
- const {data,error}=await SB.from('patients').select('id,vorname,nachname,geburtsdatum').order('nachname',{nullsFirst:false});
- const box=document.getElementById('a-plist');if(!box)return;
- if(error){box.innerHTML=`<div class="autherr on">${error.message}</div>`;return;}
- if(!data.length){box.innerHTML=`<p class="sub" style="margin:8px 0">Noch keine Patienten angelegt.</p>`;return;}
- box.innerHTML=data.map(p=>`<div class="patrow" onclick="selectPatient('${p.id}')">
-   <b>${p.nachname||'—'}${p.vorname?', '+p.vorname:''}</b>
-   <span class="meta">${p.geburtsdatum?alterAus(p.geburtsdatum)+' J.':''}</span></div>`).join('');
-}
-function viewNewPatient(){
- gate(`<h2>Neuer Patient</h2>
-  <p class="sub"><button class="authlink" onclick="viewPatients()">← zurück</button></p>
-  <label>Vorname</label><input id="np-v">
-  <label>Nachname</label><input id="np-n">
-  <label>Geburtsdatum</label><input id="np-g" type="date">
-  <div class="autherr" id="a-err"></div>
-  <button class="authbtn" onclick="createPatient()">Anlegen & öffnen</button>`);
-}
-async function createPatient(){
- const v=((document.getElementById('np-v')||{}).value||'').trim();
- const n=((document.getElementById('np-n')||{}).value||'').trim();
- const g=(document.getElementById('np-g')||{}).value||null;
- if(!n){authErr('Bitte mindestens den Nachnamen angeben.');return;}
- const {data,error}=await SB.from('patients')
-   .insert({vorname:v||null,nachname:n,geburtsdatum:g,erstellt_von:AUTH.session.user.id})
-   .select().single();
- if(error){authErr(error.message);return;}
- selectPatient(data.id,data);
-}
-/* --- Persistenz: S ↔ profiling_befund (versioniert je Patient/Abteilung/Zeit) --- */
-const APP_VERSION='2026.07.20';
-const ABT_TRACK={OST:'osteo',PHY:'physio',TRA:'tra',VM:'vm'};
-let letzterSaveJson='';
-function resetS(src){Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,JSON.parse(JSON.stringify(src)));}
-function setSaveState(s){AUTH.saveState=s;renderSession();}
-async function saveBefund(){
- if(!SB||!AUTH.patient||!AUTH.abteilung||!AUTH.befundId)return;
- const jetzt=JSON.stringify(S);
- if(jetzt===letzterSaveJson)return;                 // nichts geändert → kein Schreiben
- setSaveState('speichern');
- const {error}=await SB.from('profiling_befund')
-   .update({daten:S,app_version:APP_VERSION,abteilung:AUTH.abteilung}).eq('id',AUTH.befundId);
- if(error){setSaveState('fehler');return;}
- letzterSaveJson=jetzt;setSaveState('ok');
-}
-
-/* --- Anamnese-Integration: Online-Anamnese des Patienten laden --- */
-function anamLeeren(){Object.assign(ANAM,{quelle:'Online-Anamnese',status:'keine Online-Anamnese',haupt:'—',verlauf:'—',verletzungen:[],sport:[],spass:'—',ziel_roh:'—',lifestyle:{},vorerkrankung:[],medikamente:[],rotflags:[]});}
-async function ladeAnamnese(p){
- anamLeeren();
- if(!SB||!p||!p.auth_user_id)return;
- const {data}=await SB.from('anamnese_stand').select('daten').eq('user_id',p.auth_user_id).maybeSingle();
- const prof=data&&data.daten&&data.daten.lindebergs_anamnese_v1&&data.daten.lindebergs_anamnese_v1.profiling;
- if(prof)Object.assign(ANAM,prof);           // aus der Online-Anamnese; sonst „keine"
-}
-
-async function selectPatient(id,row){
- if(!row){const {data}=await SB.from('patients').select('*').eq('id',id).single();row=data;}
- if(!row)return;
- AUTH.patient=row;
- SESSION.patient={id:row.id,name:(row.nachname||'Patient')+(row.vorname?', '+row.vorname:''),alter:alterAus(row.geburtsdatum),geschlecht:''};
- viewPatientDetail(row);
-}
-async function viewPatientDetail(p){
- gate(`<h2>${p.nachname||'Patient'}${p.vorname?', '+p.vorname:''}</h2>
-  <p class="sub">${p.geburtsdatum?alterAus(p.geburtsdatum)+' Jahre · ':''}<button class="authlink" onclick="viewPatients()">← andere Akte</button></p>
-  <div class="patlist" id="a-blist">Lade …</div>
-  <label>Neue Untersuchung</label>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:2px">
-   ${['OST','PHY','TRA','VM'].map(a=>`<button class="authbtn sec" style="flex:1;margin-top:0;min-width:60px" onclick="neueUntersuchung('${a}')">${a}</button>`).join('')}</div>`);
- const {data,error}=await SB.from('profiling_befund').select('id,abteilung,status,erstellt_am').eq('patient_id',p.id).order('erstellt_am',{ascending:false});
- const box=document.getElementById('a-blist');if(!box)return;
- if(error){box.innerHTML=`<div class="autherr on">${error.message}</div>`;return;}
- if(!data.length){box.innerHTML=`<p class="sub" style="margin:6px 0 0">Noch keine Profilings — unten eine Untersuchung starten.</p>`;return;}
- box.innerHTML=data.map(b=>`<div class="patrow" onclick="oeffneBefund('${b.id}')">
-   <b>${b.abteilung}</b><span class="meta">${new Date(b.erstellt_am).toLocaleDateString('de-DE')} · ${b.status==='abgeschlossen'?'abgeschlossen':'Entwurf'}</span></div>`).join('');
-}
-async function neueUntersuchung(abt){
- resetS(S_INIT);S.t0=Date.now();AUTH.abteilung=abt;
- const {data,error}=await SB.from('profiling_befund')
-   .insert({patient_id:AUTH.patient.id,abteilung:abt,daten:S,app_version:APP_VERSION,status:'entwurf',therapeut_id:AUTH.session.user.id})
-   .select('id').single();
- if(error){authErr(error.message);return;}
- AUTH.befundId=data.id;letzterSaveJson=JSON.stringify(S);
- await ladeAnamnese(AUTH.patient);
- closeGate();setTrack(ABT_TRACK[abt]||'osteo');renderSession();
-}
-async function oeffneBefund(id){
- const {data,error}=await SB.from('profiling_befund').select('*').eq('id',id).single();
- if(error||!data){authErr((error&&error.message)||'Befund nicht gefunden');return;}
- resetS(data.daten||{});AUTH.abteilung=data.abteilung;AUTH.befundId=data.id;letzterSaveJson=JSON.stringify(S);
- await ladeAnamnese(AUTH.patient);
- closeGate();setTrack(S.track||ABT_TRACK[data.abteilung]||'osteo');renderSession();
-}
-async function openPatientGate(){
- if(!SB||!AUTH.session)return;
- if(AUTH.befundId)await saveBefund();
- AUTH.befundId=null;AUTH.abteilung=null;AUTH.saveState='';
- viewPatients();
-}
-
-async function refreshAuthGate(){
- if(!AUTH.session){AUTH.patient=null;viewLogin();return;}
- if(!AUTH.profile){
-   const {data}=await SB.from('profiles').select('*').eq('id',AUTH.session.user.id).maybeSingle();
-   AUTH.profile=data;
- }
- const rolle=AUTH.profile?.rolle;
- if(rolle!=='therapeut'&&rolle!=='admin'){
-   gate(`<h2>Kein Therapeuten-Zugang</h2>
-    <p class="sub">Dieser Account (${AUTH.session.user.email}) hat die Rolle „${rolle||'patient'}". Das Profiling ist Therapeut:innen vorbehalten — die Rolle wird im Backend gesetzt.</p>
-    <button class="authbtn sec" onclick="doLogout()">Abmelden</button>`);
-   return;
- }
- // Therapeut-Kontext für den Header setzen (einmal nach Rollenprüfung)
- const disp=AUTH.profile?.full_name||AUTH.session.user.email||'Therapeut';
- SESSION.therapeut={id:AUTH.session.user.id,
-   kuerzel:disp.split(/[\s@.]+/).filter(Boolean).map(s=>s[0]).join('').slice(0,2).toUpperCase(),
-   name:disp, rolle:AUTH.profile?.rolle||'therapeut'};
- if(AUTH.patient){closeGate();return;}   // schon im Kontext — Gate nicht erneut öffnen
- viewPatients();
-}
-async function authBoot(){
- if(!SB){closeGate();return;}   // offline / CDN blockiert → App im Demo-Modus
- SB.auth.onAuthStateChange((_e,session)=>{AUTH.session=session;if(!session){AUTH.profile=null;AUTH.patient=null;AUTH.befundId=null;AUTH.abteilung=null;}refreshAuthGate();});
- setInterval(saveBefund,4000);                                  // Autosave alle 4 s bei Änderung
- window.addEventListener('beforeunload',()=>{try{saveBefund();}catch(e){}});
- const {data}=await SB.auth.getSession();
- AUTH.session=data.session||null;
- refreshAuthGate();
-}
-authBoot();
 </script>
 </body>
 </html>
