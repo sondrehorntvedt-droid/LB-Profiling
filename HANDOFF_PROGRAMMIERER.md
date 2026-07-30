@@ -1,0 +1,86 @@
+# Übergabe — Lindebergs Profiling (für die Programmierer)
+
+**Was das hier ist:** ein **interaktives Mockup**, kein Produkt. Eine einzelne
+`index.html` ohne Login, ohne Backend-Anbindung, mit Demo-Daten. Zweck: der
+klinische Inhalt, die Abläufe und das Design sind fertig durchdacht und
+begehbar — ihr baut daraus das echte Modul in Lindebergs OS.
+
+**Was ihr NICHT übernehmen müsst:** die App-Architektur. Kein Login, kein
+State-Handling, kein Supabase-Client im Mockup — das habt ihr in eurem Stack
+(Blazor) ohnehin sauberer. Das Mockup ist Referenz für *Inhalt + UX*, nicht für Code.
+
+---
+
+## 1. Im Repo
+
+| | |
+|---|---|
+| `index.html` | das Mockup (Design + alle Tests/Abläufe, Demo-Daten inline) |
+| `content/` | die 65 klinischen Datenbanken (Markdown) — Quelle der Katalog-Inhalte |
+| `serve.py` | lokaler Server nur zum Anschauen (`python3 serve.py`) |
+
+Zwei Stellen im Mockup sind die bewussten Platzhalter, die ihr durch echte Daten ersetzt:
+- **`SESSION`** (oben im `<script>`) — Therapeut + Patient. Kommt bei euch aus der Anmeldung.
+- **`ANAM`** — die Online-Anamnese des Patienten. Kommt bei euch aus der Anamnese-DB (s. u.).
+
+---
+
+## 2. Das Datenmodell — schon in Supabase angelegt (die eigentliche Spec)
+
+Alles liegt in der **gemeinsamen** Supabase-DB mit dem Anamnese-Modul
+(Projekt-Ref `fexkmpamofjmiysivzzy`). Ein Patient, eine Akte, beide Module
+hängen dran. Das leere Projekt `czaszqpnxwgdoakihmis` wird nicht gebraucht (kann weg).
+
+### `patients` — die Akte (Rückgrat)
+| Spalte | Typ | Hinweis |
+|---|---|---|
+| `id` | uuid PK | eigene ID der Akte |
+| `auth_user_id` | uuid, unique, → `auth.users`, nullable | Login-Verknüpfung; NULL = Laufkundschaft ohne Konto |
+| `vorname`, `nachname`, `geburtsdatum`, `notiz` | | Stammdaten |
+| `erstellt_von` | uuid → `auth.users` | welcher Therapeut angelegt hat |
+| `created_at`, `aktualisiert_am` | timestamptz | Trigger pflegt `aktualisiert_am` |
+
+### `profiling_befund` — versioniert je Patient / Abteilung / Zeitpunkt
+| Spalte | Typ | Hinweis |
+|---|---|---|
+| `id` | uuid PK | |
+| `patient_id` | uuid → `patients` (ON DELETE CASCADE) | |
+| `abteilung` | text, CHECK in (`OST`,`PHY`,`TRA`,`VM`) | **Kern der Versionierung** |
+| `daten` | jsonb | der komplette Befund-Zustand (im Mockup das Objekt `S`) |
+| `app_version`, `katalog_version` | text | welcher Inhaltsstand zugrunde lag |
+| `status` | text, CHECK in (`entwurf`,`abgeschlossen`) | |
+| `therapeut_id` | uuid → `auth.users` | |
+| `erstellt_am`, `aktualisiert_am` | timestamptz | Index auf `(patient_id, abteilung, erstellt_am desc)` |
+
+**Versionierungs-Prinzip:** *nicht* eine Zeile pro Patient, sondern eine pro
+Untersuchung. Ein Patient hat beliebig viele Befunde über die Jahre, getrennt
+je Abteilung. „Letztes Jahr OST, dieses Jahr wieder" = neue Zeile.
+
+### `profiling_katalog_versionen` — der versionierte Inhalt (analog `regelwerk_versionen` der Anamnese)
+`version` (PK) · `hash` · `abteilung` · `daten` jsonb · `beschreibung` · `veroeffentlicht_am`.
+Hier werden später die `content/`-Datenbanken als seedbare Katalog-Version abgelegt (noch offen).
+
+### RLS (Row Level Security)
+- **`patients` / `profiling_befund`:** Therapeut/Admin haben Vollzugriff; ein
+  Patient sieht nur die eigene Akte / eigene Befunde.
+- Der Rollen-Check läuft über `private.ist_therapeut()` (SECURITY DEFINER,
+  liest `public.profiles.rolle` ∈ {`therapeut`,`admin`}). Bewusst im Schema
+  `private`, damit nicht über die REST-API aufrufbar.
+- **`anamnese_stand`** (Tabelle des Anamnese-Moduls) hat zusätzlich eine
+  Therapeuten-Leseregel bekommen, damit das Profiling die Anamnese eines
+  Patienten lesen kann.
+
+### Anamnese → Profiling (die Verbindung)
+Der Patient füllt die Anamnese aus (`anamnese_stand`, keyed by `auth.users.id`).
+Das Profiling liest sie über `patients.auth_user_id → anamnese_stand.user_id`.
+Im Mockup ist das das `ANAM`-Objekt; die Demo zeigt die Struktur unter
+`anamnese_stand.daten.lindebergs_anamnese_v1.profiling` (Beispiel: Patient
+„Max Mustermann", inkl. Red Flag „Blutverdünner").
+
+---
+
+## 3. Was ihr baut
+Das echte Modul in Lindebergs OS: Anmeldung, Rechte, Persistenz, Anbindung an
+die o. g. Tabellen — professionell in eurem Stack. Der klinische Inhalt und die
+Abläufe sind hier fertig; das Datenmodell steht in Supabase. Fragen zum
+klinischen Teil klärt ihr mit Sondre.

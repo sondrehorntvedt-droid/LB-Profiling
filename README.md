@@ -1,19 +1,19 @@
 # Lindebergs Profiling
 
 Klinisches Profiling-Modul für Lindebergs OS (OST · PHY · TRA · VM).
-Single-File-Prototyp (`index.html`), der später von den Programmierern in
-Lindebergs OS integriert wird.
+**Interaktives Mockup** (`index.html`, kein Login) — Referenz für Inhalt und UX;
+die Programmierer bauen daraus das echte Modul. → **`HANDOFF_PROGRAMMIERER.md`**
 
 ## Aufbau
-- `index.html` — die App (Login, Patientenauswahl, Profiling, Persistenz)
+- `index.html` — das Mockup (Design + alle Tests/Abläufe, Demo-Daten inline)
 - `content/` — die 65 klinischen Datenbanken (Markdown), Quelle für die
   Katalog-Tabellen in Supabase. **Nicht öffentlich ausgeliefert** (`.vercelignore`).
-- `serve.py` — lokaler Dev-Server für Tests
+- `serve.py` — lokaler Server zum Anschauen
 
-## Backend
-Gemeinsame Supabase-Datenbank mit dem Anamnese-Modul (Lindebergs OS Database):
-- Login als Therapeut:in → Patient wählen → Profiling, versioniert je Abteilung/Zeit
-- Anamnese-Daten des Patienten fließen ins Profiling (read-only)
+## Datenmodell (Spec)
+In Supabase angelegt (gemeinsame DB mit dem Anamnese-Modul): `patients`,
+`profiling_befund` (versioniert je Abteilung/Zeit), `profiling_katalog_versionen`,
+RLS. Details in **`HANDOFF_PROGRAMMIERER.md`**.
 
 ## Deploy
 `~/Desktop/Lindebergs Profiling — Code hochladen.command` doppelklicken →
