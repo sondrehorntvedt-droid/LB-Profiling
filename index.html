@@ -286,11 +286,19 @@ tr.dnadet td{padding:0 8px 10px;background:transparent}
 .testwrap .test{margin-bottom:2px}
 .testwrap .tmore{margin-left:32px}
 /* ROM-Grad-Eingabe */
-.romgraderid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.romgraderid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px 14px}
 .romgrd label{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-bottom:3px}
 .romgrdin{display:flex;align-items:center;gap:5px}
 .romgrdin .rgs{font-size:10px;font-weight:700;color:var(--muted);width:10px}
-.romgrdin input{width:100%;min-width:0;border:1px solid var(--line-soft);border-radius:7px;padding:6px 7px;font-family:inherit;font-size:12.5px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.romgrdin input{width:100%;min-width:44px;border:1px solid var(--line-soft);border-radius:7px;padding:6px 7px;font-family:inherit;font-size:12.5px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums;text-align:center}
+/* ROM-Referenz: Normwert am Label, %-Ampel am Feld, Seitendifferenz darunter */
+.romnorm{margin-left:6px;font-size:10px;font-weight:400;color:var(--muted);letter-spacing:.02em;white-space:nowrap}
+.rompct{font-size:10px;font-weight:700;font-variant-numeric:tabular-nums;min-width:30px;text-align:right}
+.rompct.ok{color:var(--ok)} .rompct.warn{color:var(--warn)} .rompct.crit{color:var(--crit)}
+.romdiff{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px}
+.romdiff.ok{color:var(--ok);background:var(--ok-bg)}
+.romdiff.warn{color:var(--warn);background:var(--warn-bg)}
+.romdiff.crit{color:var(--crit);background:var(--crit-bg)}
 /* Safety Block A — Männchen links, Tests rechts */
 .safecols{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:start}
 @media(max-width:820px){.safecols{grid-template-columns:1fr}}
@@ -3347,30 +3355,75 @@ function regionFigure(){
 }
 const TESTHOWTO={"Spurling": "HWS in Extension + Lateralflexion/Rotation zur betroffenen Seite, dann sanfter axialer Druck auf den Scheitel. Positiv: reproduziert die radikuläre Ausstrahlung in den Arm.", "Distraktionstest": "Kopf umfassen (Occiput/Kinn), axialer Zug nach kranial. Positiv: radikuläre Symptome lassen nach (Entlastung der Nervenwurzel).", "PA-Gleiten cPA/uPA": "Bauchlage. Zentral (cPA, auf den Dornfortsatz) bzw. seitlich über der Facette (uPA) federnder Druck nach ventral. Beurteilt segmentale Beweglichkeit & Schmerz.", "PA-Gleiten uPA/cPA": "Bauchlage. Seitlich über der Facette (uPA) bzw. zentral auf den Dornfortsatz (cPA) federnder Druck nach ventral. Segmentale Beweglichkeit & Schmerz.", "CFRT (C1/C2)": "Rückenlage, HWS in maximale Flexion (verriegelt die untere HWS), dann nach beiden Seiten rotieren. Eingeschränkte/schmerzhafte Rotation → C1/C2 (zervikogener Kopfschmerz).", "PA-Springings segmental": "Bauchlage, federnder PA-Druck segmental über Dorn-/Querfortsatz. Beurteilt Hypo-/Hypermobilität und Schmerz je Segment.", "Rib-Spring / Costovertebral": "Bauchlage, federnder Druck auf die Rippe bzw. das Rippengelenk. Schmerz/Steifigkeit costovertebral.", "Jobe / Empty-Can": "Arm 90° abduziert, 30° horizontal adduziert (Skapulaebene), Daumen nach unten („leere Dose“). Widerstand nach unten. Schmerz/Schwäche = Supraspinatus.", "ER-Lag": "Ellbogen 90°, Schulter in fast maximale Außenrotation bringen und loslassen. Kann der Patient sie nicht halten (Lag) = Infraspinatus/Teres minor.", "Lift-off / Belly-Press": "Handrücken am LWS-Rücken vom Rücken abheben (Lift-off); oder flache Hand auf den Bauch drücken, Ellbogen nach vorn (Belly-Press). Schwäche = Subscapularis.", "Speed / Yergason": "Speed: Arm gestreckt, supiniert, ~60° gegen Widerstand anheben. Yergason: Ellbogen 90°, Supination gegen Widerstand. Schmerz im Sulcus = lange Bizepssehne.", "Apprehension / Relocation": "Rückenlage, Schulter 90° abduziert, langsam außenrotieren. Angstgefühl (Apprehension) = vordere Instabilität; dorsaler Druck auf den Humeruskopf (Relocation) nimmt es.", "Cross-Body / AC-Shear": "Arm horizontal zur Gegenseite adduzieren (Cross-Body); AC-Shear: Hände um das AC-Gelenk zusammendrücken. Schmerz über dem AC-Gelenk.", "O’Brien / Crank": "Arm 90° flektiert, 10° adduziert, max. innenrotiert (Daumen runter) gegen Widerstand — tiefer Schmerz, der bei Supination nachlässt = SLAP/Labrum.", "Scapular Assist/Reposition": "Untersucher unterstützt/repositioniert die Skapula während der Armelevation. Nehmen die Schmerzen ab / bessert sich der Rhythmus → skapuläre Dyskinesie beteiligt.", "ULNT Medianus": "Neurodynamik-Sequenz: Schultergürtel-Depression → Abduktion → Außenrotation → Ellbogen-/Handgelenkextension → Ellbogenstreckung. Reproduktion + Seitendifferenz; Differenzierung über HWS-Lateralflexion.", "Widerstand Flex/Ext": "Handgelenk-Flexion bzw. -Extension gegen isometrischen Widerstand. Schmerz = Tendinopathie der jeweiligen Sehnengruppe.", "Finkelstein": "Daumen in die Faust einschließen, Handgelenk nach ulnar abduzieren. Schmerz über dem Proc. styloideus radii = De Quervain.", "Watson": "Daumendruck auf das Tuberculum scaphoideum (palmar), Handgelenk von ulnar nach radial führen. Schmerzhafter Klick = skapholunäre Instabilität.", "CMC-1 Grind": "Axialer Druck + Rotation des 1. Mittelhandknochens im Daumensattelgelenk. Krepitation/Schmerz = Rhizarthrose.", "TFCC-Load / Fovea": "Handgelenk in Ulnarduktion + axiale Kompression/Rotation (Load); Fovea-Zeichen: Druck in die Grube zwischen Ulnakopf und Pisiforme/Triquetrum. Schmerz = TFCC.", "Ulnar Press": "Axialer ulnarer Druck / Abstützen mit ulnar deviiertem Handgelenk. Schmerz ulnokarpal.", "Phalen / Tinel Karpaltunnel": "Phalen: Handgelenke 60 s maximal flektiert aneinander. Tinel: Beklopfen über dem Karpaltunnel. Parästhesien im Medianusgebiet (D1–3).", "Tinel Guyon": "Beklopfen der Guyon-Loge (ulnar, über dem Os pisiforme). Parästhesien im Ulnarisgebiet (D4–5).", "Cozen": "Faust, Handgelenkextension + Radialduktion gegen Widerstand bei gestrecktem Ellbogen. Schmerz Epicondylus lateralis.", "Mill’s": "Passive Dehnung: Handgelenk/Finger flektieren, Unterarm pronieren, Ellbogen strecken. Schmerz Epicondylus lateralis.", "Maudsley": "Widerstand gegen Extension des Mittelfingers (ECRB). Schmerz Epicondylus lateralis.", "Valgus-Stress 0/30°": "Ellbogen in 0° und 30° Flexion, Valgusstress anlegen. Aufklappbarkeit/Schmerz medial = UCL.", "Varus-Stress 0/30°": "Ellbogen in 0° und 30° Flexion, Varusstress. Aufklappbarkeit/Schmerz lateral = RCL/LUCL.", "Moving Valgus": "Voller Valgusstress halten, dabei den Ellbogen schnell flektieren/extendieren. Schmerz im Bogen 70–120° = UCL.", "Tinel Cubitaltunnel": "Beklopfen des N. ulnaris im Sulkus hinter dem Epicondylus medialis. Parästhesien in D4–5.", "SLR ± Bragard": "Rückenlage, gestrecktes Bein anheben. Radikuläre Ausstrahlung bei 30–70° = neurogen; Bragard: zusätzliche Fuß-Dorsalextension verstärkt.", "Slump": "Sitz, HWS+BWS-Flexion (Slump), Knie strecken + Fuß dorsalflektieren. Reproduktion neuraler Symptome; Differenzierung über HWS-Extension.", "Extension-Rotation (Kemp)": "Stand/Sitz, Extension + Lateralflexion + Rotation zur Seite. Schmerz = Facette / foraminale Enge.", "Prone Instability Test": "Bauchlage, Beine am Boden: PA-Druck auf das schmerzhafte Segment; dann Beine anheben (Rumpf aktiv) und erneut. Schmerz nur bei entspannten Beinen = lumbale Instabilität.", "Thigh Thrust": "Rückenlage, Hüfte 90° flektiert, axialer Druck über das Femur nach dorsal (Scherkraft aufs ISG). Schmerz = ISG (Laslett-Cluster).", "Distraction": "Rückenlage, beidseits Druck auf die SIAS nach lateral-dorsal (öffnet das ISG ventral). Schmerz = ISG (Laslett-Cluster).", "Compression": "Seitenlage, Druck auf den Beckenkamm nach kaudal. Schmerz = ISG (Laslett-Cluster).", "Gaenslen": "Eine Hüfte maximal flektiert, das andere Bein über die Bankkante in Extension. Schmerz = ISG (Laslett-Cluster).", "Sacral Thrust": "Bauchlage, PA-Druck auf das Sakrumzentrum. Schmerz = ISG (Laslett-Cluster).", "FABER": "Rückenlage, Bein in Flexion-Abduktion-Außenrotation („4er-Figur“), Druck auf Knie + Gegenseite-SIAS. Leisten-/Hüftschmerz = intraartikulär; posteriorer Schmerz = ISG.", "FADIR": "Hüfte in Flexion-Adduktion-Innenrotation. Leisten-/vorderer Schmerz = femoroacetabuläres Impingement / Labrum.", "Scour": "Hüfte flektiert, axialer Druck + Kreisen (Ad-/Abduktion). Schmerz/Krepitation = intraartikulär.", "Log-Roll": "Rückenlage, gestrecktes Bein passiv innen-/außenrotieren (Roll des Femurs im Acetabulum). Schmerz/Klick = intraartikuläre Hüfte.", "Ober": "Seitenlage, oberes Bein abduziert + extendiert, dann absenken lassen. Bleibt es abduziert = verkürzter Tractus iliotibialis / TFL.", "Trigger-Palpation": "Gezielte Palpation muskulärer Triggerpunkte; Reproduktion des typischen Übertragungsschmerzes.", "Lachman / Vord. Schublade": "Lachman: Knie ~20–30° flektiert, Tibia gegen Femur nach ventral ziehen — vermehrte Translation/weiches Endgefühl = VKB. Vord. Schublade: Knie 90°, Tibia nach ventral.", "Post. Schublade": "Knie 90° flektiert, Tibia nach dorsal drücken. Vermehrte dorsale Translation = HKB.", "McMurray / Thessaly": "McMurray: Knie flektiert, Tibia rotieren + langsam strecken — Klick/Schmerz = Meniskus. Thessaly: Einbeinstand 20° Flexion, Rumpf rotieren.", "Varus/Valgus 0/30°": "Kollateralbänder in 0° und 30° prüfen. Aufklappbarkeit medial = MCL, lateral = LCL.", "Patella Apprehension/Compression": "Apprehension: Patella nach lateral schieben → Angstgefühl = Instabilität. Compression: Patella andrücken + Quadrizepskontraktion → Schmerz = patellofemoral.", "Windlass": "Großzehe passiv dorsalflektieren (Windlass-Mechanismus spannt die Plantarfaszie). Schmerz plantar/am Kalkaneus = Plantarfasziitis.", "Thompson": "Bauchlage, Wade zusammendrücken. Fehlende Plantarflexion des Fußes = Achillessehnenruptur.", "Talar Tilt": "Rückfuß in Inversion/Eversion kippen. Vermehrte Aufklappbarkeit = laterale Bandläsion (Lig. talofibulare/calcaneofibulare).", "Vord. Schublade OSG": "Ferse umfassen, Fuß nach ventral ziehen bei fixierter Tibia. Vermehrte Translation = Lig. talofibulare anterius.", "Squeeze / Kleiger": "Squeeze: Tibia+Fibula auf Wadenhöhe zusammendrücken. Kleiger: Fuß außenrotieren bei fixierter Tibia. Schmerz distal-ventral = Syndesmose.", "Morton": "Vorfuß transversal komprimieren ± Druck im Interdigitalraum. Klick (Mulder) + Schmerz/Parästhesie = Morton-Neurom.", "Tinel Tarsaltunnel": "Beklopfen hinter dem Malleolus medialis (N. tibialis). Parästhesien plantar.", "Kompression/Distraktion TMJ": "Axiale Kompression bzw. Distraktion des Kiefergelenks. Schmerz = intraartikulär.", "Widerstand Öffnung/Schluss": "Mundöffnung/-schluss gegen Widerstand. Schmerz/Schwäche = muskulär (Kaumuskulatur).", "Reziprokes Klick": "Öffnungs- und Schlussklick (reziprok) = anteriore Diskusverlagerung mit Reposition.", "Trigeminus-Kurzcheck": "Sensibilität V1–V3 + Kaumuskelkraft (Masseter/Temporalis) seitenvergleichend prüfen.", "Sternal Spring": "PA-federnder Druck auf das Sternum. Schmerz = sternal / costosternal.", "AP-Rippenkompression": "Thorax anterior-posterior komprimieren. Umschriebener Schmerz lokalisiert eine Rippenläsion. ⚠ Bei Trauma an Fraktur denken.", "Costosternal/-vertebral-Feder": "Federnder Druck am costosternalen bzw. costovertebralen Übergang. Schmerz/Steifigkeit des Rippengelenks."};
 /* ROM je Region — Grad direkt eintragbar (Mobee liefert das später automatisch). */
+/* ROM-Referenzwerte — Neutral-Null-Methode (Debrunner; AAOS/ISOM).
+   Format: [Bewegung, Einheit, Norm, Hinweis?]. Norm = Sollwert Erwachsener;
+   in der Literatur meist eine Spanne — hinterlegt ist der gängige Richtwert.
+   `inv:true` = weniger ist besser (Finger-Boden-Abstand).
+   Zirkumduktion ist eine Kombinationsbewegung (Flex→Abd→Ext→Add) und hat
+   in der Neutral-Null-Methode KEINEN eigenen Gradwert — daher bewusst nicht
+   als Messgröße geführt, sondern über die Einzelrichtungen abgebildet. */
 const ROM_MOVES={
- schulter:[['Flexion','°'],['Abduktion','°'],['Außenrotation','°'],['Innenrotation','°']],
- hand:[['Extension','°'],['Flexion','°'],['Radialduktion','°'],['Ulnarduktion','°']],
- ellenbogen:[['Flexion','°'],['Extension','°'],['Pronation','°'],['Supination','°']],
- hws:[['Flexion','°'],['Extension','°'],['Rotation','°'],['Lateralflexion','°']],
- bws:[['Rotation','°'],['Lateralflexion','°'],['Extension','°']],
- thorax:[['Atemexkursion (Umfang)','cm']],
- lws:[['Flexion (FBA)','cm'],['Extension','°'],['Lateralflexion','°']],
+ schulter:[['Flexion','°',170],['Extension','°',40],['Abduktion','°',180],['Adduktion','°',30],
+   ['Außenrotation','°',60,'Arm anliegend'],['Innenrotation','°',70,'Arm anliegend'],
+   ['ARO 90° Abd.','°',90],['IRO 90° Abd.','°',70],['Horizontaladduktion','°',130]],
+ hand:[['Extension','°',60,'Dorsalextension'],['Flexion','°',60,'Palmarflexion'],
+   ['Radialduktion','°',25],['Ulnarduktion','°',35],
+   ['Pronation','°',85],['Supination','°',85]],
+ ellenbogen:[['Flexion','°',150],['Extension','°',0,'0–10° Hyperext. möglich'],
+   ['Pronation','°',85],['Supination','°',85]],
+ hws:[['Flexion','°',45],['Extension','°',45],['Rotation','°',70],['Lateralflexion','°',45]],
+ bws:[['Rotation','°',35],['Lateralflexion','°',30],['Extension','°',25],
+   ['Ott-Zeichen','cm',3,'30 cm → +2–4 cm']],
+ thorax:[['Atemexkursion (Umfang)','cm',6,'Differenz In-/Exspiration']],
+ lws:[['Flexion (FBA)','cm',0,'0–10 cm; weniger = besser',true],
+   ['Schober','cm',5,'10 cm → +4–6 cm'],
+   ['Extension','°',25],['Lateralflexion','°',30],['Rotation','°',10]],
  becken:[['—','']],
- huefte:[['Flexion','°'],['Extension','°'],['Abduktion','°'],['Innenrotation','°'],['Außenrotation','°']],
- knie:[['Flexion','°'],['Extension','°']],
- fuss:[['Dorsalextension','°'],['Plantarflexion','°'],['Inversion','°'],['Eversion','°']],
- kiefer:[['Mundöffnung (SKD)','mm'],['Laterotrusion','mm']],
+ huefte:[['Flexion','°',130,'Knie gebeugt'],['Extension','°',15],
+   ['Abduktion','°',45],['Adduktion','°',30],
+   ['Innenrotation','°',40],['Außenrotation','°',45]],
+ knie:[['Flexion','°',140],['Extension','°',0,'0–10° Hyperext. möglich'],
+   ['IRO (90° Flex.)','°',10],['ARO (90° Flex.)','°',30]],
+ fuss:[['Dorsalextension','°',20,'OSG, Knie gestreckt'],['Plantarflexion','°',45],
+   ['Inversion','°',35,'USG/Supination'],['Eversion','°',20,'USG/Pronation'],
+   ['Großzehe Dorsalext.','°',70]],
+ kiefer:[['Mundöffnung (SKD)','mm',45,'≥ 40 mm'],['Laterotrusion','mm',10],['Protrusion','mm',7]],
 };
+/* Bewertung einer Messung gegen die Norm + Seitenvergleich.
+   Ampel: ≥90 % = frei · 75–90 % = leicht eingeschränkt · <75 % = eingeschränkt.
+   Seitendifferenz ≥10 % (bzw. ≥10°) gilt klinisch als relevant. */
+function romEval(val,norm,inv){
+ if(val===''||val==null||norm==null||norm==='')return null;
+ const v=parseFloat(val); if(isNaN(v))return null;
+ if(inv) return {d:v-norm, pct:null, kl:v<=norm+10?'ok':(v<=norm+20?'warn':'crit')};
+ if(norm===0) return {d:v, pct:null, kl:Math.abs(v)<=10?'ok':'warn'};
+ const pct=Math.round(v/norm*100);
+ return {d:v-norm, pct:pct, kl:pct>=90?'ok':(pct>=75?'warn':'crit')};
+}
 function setOrthoRom(k,v){S.orthoRom[k]=v; v!==''&&v!=null?stamp('orom|'+k):unstamp('orom|'+k); renderDock();}
 function orthoRomHTML(r){
  const moves=ROM_MOVES[r.id]||[]; if(!moves.length||moves[0][0]==='—')
    return `<div class="footnote" style="margin:0">Für diese Region ist ROM nachrangig — im Zweifel Seitenvergleich dokumentieren.</div>`;
  const bilat=r.group!=='Wirbelsäule'&&r.id!=='thorax';
- return `<div class="romgraderid">${moves.map(([m,u])=>`<div class="romgrd">
-    <label>${m}${u?' ('+u+')':''}</label>
-    <div class="romgrdin">${(bilat?['L','R']:['·']).map(s=>{const k=r.id+'|'+m+'|'+s;return `${bilat?`<span class="rgs">${s}</span>`:''}<input type="number" step="1" inputmode="decimal" value="${S.orthoRom[k]!==undefined?S.orthoRom[k]:''}" oninput="setOrthoRom('${k}',this.value)">`;}).join('')}</div>
-   </div>`).join('')}</div>
-  <div class="footnote" style="margin-top:8px">Grad/cm eintragen — <b>Seitenvergleich entscheidet</b>. Später automatisch aus <b>Mobee</b> (elektronisches Goniometer, für PHY · OST · TRA).</div>`;
+ return `<div class="romgraderid">${moves.map(([m,u,norm,hint,inv])=>{
+    const vals=(bilat?['L','R']:['·']).map(s=>S.orthoRom[r.id+'|'+m+'|'+s]);
+    const ev=vals.map(v=>romEval(v,norm,inv));
+    /* Seitendifferenz nur wenn beide Seiten gemessen */
+    let diff='';
+    if(bilat&&vals[0]!==undefined&&vals[1]!==undefined&&vals[0]!==''&&vals[1]!==''){
+      const a=parseFloat(vals[0]),b=parseFloat(vals[1]);
+      if(!isNaN(a)&&!isNaN(b)){const d=Math.abs(a-b);
+        const rel=norm?d/norm*100:d;
+        const kl=(d>=10||rel>=10)?'crit':(d>=5?'warn':'ok');
+        diff=`<span class="romdiff ${kl}">Δ ${d}${u}${d>=5?' · '+(a<b?'L':'R')+' geringer':''}</span>`;}
+    }
+    return `<div class="romgrd">
+    <label>${m}${u?' ('+u+')':''}${norm!=null&&norm!==''?`<span class="romnorm" ${hint?`data-tip="Normwert|${hint} — Neutral-Null-Methode"`:''}>Norm ${inv?'≤ ':''}${norm}${u}</span>`:''}</label>
+    <div class="romgrdin">${(bilat?['L','R']:['·']).map((s,i)=>{const k=r.id+'|'+m+'|'+s;const e=ev[i];
+      return `${bilat?`<span class="rgs">${s}</span>`:''}<input type="number" step="1" inputmode="decimal" value="${S.orthoRom[k]!==undefined?S.orthoRom[k]:''}" oninput="setOrthoRom('${k}',this.value)">${e&&e.pct!=null?`<span class="rompct ${e.kl}">${e.pct}%</span>`:''}`;}).join('')}</div>
+    ${diff}
+   </div>`;}).join('')}</div>
+  <div class="footnote" style="margin-top:8px">Norm nach <b>Neutral-Null-Methode</b> · % = Anteil der Norm · <b>Δ = Seitendifferenz</b> (ab 10 % bzw. 10° klinisch relevant). Später automatisch aus <b>Mobee</b>.</div>`;
 }
 /* Wiederverwendbar: „wie geht der Test?" + Video-Slot für JEDEN Test, überall.
    name → schlägt Durchführung in TESTHOWTO nach; vk = eindeutiger Video-Key. */
