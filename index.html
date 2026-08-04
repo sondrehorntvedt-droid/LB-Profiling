@@ -887,6 +887,13 @@ tr.vmdet>td{padding:0 8px 12px;background:transparent}
 .gdot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block;margin:auto}
 .gtick{color:var(--line);font-size:11px;font-weight:400}
 .goaitem.auff .gn{font-weight:700;color:var(--ink)}
+/* Diktat: gegliedert, damit man beim Sprechen sieht, was schon erfasst ist */
+.diktat{display:flex;flex-direction:column;gap:9px;background:var(--paper);
+ border-radius:8px;padding:10px 11px;max-height:290px;overflow-y:auto}
+.dkabs{display:flex;flex-direction:column;gap:2px}
+.dkh{font-family:var(--serif);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;
+ color:var(--muted);border-bottom:1px solid var(--line-soft);padding-bottom:2px}
+.dkt{font-size:12px;line-height:1.55;color:var(--ink)}
 .dockfig .figsil{color:var(--line)}
 .dockfig.leer .figsil{color:var(--line-soft)}
 .dockfig.leer svg{opacity:.35}
@@ -7747,7 +7754,7 @@ function dockBalken(){
 
 function dockEntscheidung(){
  const E=entscheidung();
- const auto=[safetyDictation(),typoDictation(),dictationText(),osbDiktat(),mapDictation()].filter(Boolean).join(' ');
+ const auto=diktatBloecke().length?'1':'';
  const karte=(nr,frage,d)=>'<button class="ent '+d.k+'" '+(d.go?'onclick="gotoTest(\''+d.go+'\',\''+frage+'\')"':'style="cursor:default"')+'>'
    +'<span class="ent-nr">'+nr+'</span>'
    +'<span class="ent-txt"><span class="ent-f">'+frage+'</span>'
@@ -7762,7 +7769,7 @@ function dockEntscheidung(){
    +(tOpen('dockdet')?'<div class="profcard" style="margin-top:6px">'+summaryKV()+'</div>'+riskCard():'')
    +'<button class="goainfo" onclick="toggleOpen(\'dockdik\')">'+(tOpen('dockdik')?'▾':'▸')+' Diktat'+((auto||S.dictate)?' <span class="dikn">•</span>':'')+'</button>'
    +(tOpen('dockdik')
-     ? '<div class="dictation-out profcard">'+(auto?'<span class="hl">'+auto+'</span>':'<span class="empty">Befund erscheint hier, sobald Tests markiert sind.</span>')+(S.dictate?'<br><br>'+S.dictate:'')+'</div>'
+     ? diktatBlock()
        +'<div class="dictate"><textarea id="dtext" placeholder="Freitext diktieren oder tippen…" oninput="S.dictate=this.value">'+S.dictate+'</textarea>'
        +'<div class="drow"><button class="mic" id="mic" onclick="toggleMic()"><span class="rd"></span><span id="micl">Diktieren</span></button>'
        +'<button class="btn" onclick="copyDictate()">Kopieren</button></div></div>'
@@ -7810,7 +7817,37 @@ function setStruct(s){S.struct=S.struct===s?null:s;renderMain();renderRail();ren
 function setSide(s){S.side=S.side===s?null:s;renderMain();renderDock()}
 function toggleSat(k){S.sat[k]=!S.sat[k];S.sat[k]?stamp('sat|'+k):unstamp('sat|'+k);renderMain();renderDock()}
 function toggleRoute(x){S.route=S.route||[];S.route.includes(x)?S.route=S.route.filter(y=>y!==x):S.route.push(x);renderMain();renderDock()}
-function copyDictate(){const t=([typoDictation(),dictationText(),mapDictation()].filter(Boolean).join(' ')+(S.dictate?'\n'+S.dictate:'')).trim();navigator.clipboard&&navigator.clipboard.writeText(t);const b=event.target;b.textContent='✓ Kopiert';setTimeout(()=>b.textContent='Kopieren',1200)}
+/* ---------- DIKTAT ----------
+   Vorher wurden fuenf Diktatquellen mit join(' ') zu einem Absatz verklebt —
+   unlesbar, und beim Diktieren sah man nicht, was schon erfasst war.
+   Jetzt gegliedert nach Herkunft. Jeder Abschnitt ist einzeln kopierbar. */
+function diktatBloecke(){
+ return [
+  ['Safety',            safetyDictation()],
+  ['Typologie & Haltung',typoDictation()],
+  ['Befund',            dictationText()],
+  ['Osteopathischer Befund', osbDiktat()],
+  ['Somatische Dysfunktion', mapDictation()],
+ ].filter(x=>x[1]);}
+
+/* Eine Quelle fuer Anzeige UND Zwischenablage — vorher liess copyDictate()
+   Safety und den osteopathischen Befund weg: kopiert wurde etwas anderes
+   als angezeigt. */
+function diktatText(){
+ const b=diktatBloecke().map(([t,x])=>t.toUpperCase()+'\n'+x);
+ if(S.dictate&&S.dictate.trim())b.push('NOTIZ\n'+S.dictate.trim());
+ return b.join('\n\n');}
+
+function diktatBlock(){
+ const bl=diktatBloecke();
+ if(!bl.length&&!(S.dictate||'').trim())
+   return '<div class="dictation-out profcard"><span class="empty">Befund erscheint hier, sobald Tests markiert sind.</span></div>';
+ return '<div class="diktat">'+bl.map(([t,x])=>
+   `<div class="dkabs"><div class="dkh">${t}</div><div class="dkt">${x}</div></div>`).join('')+'</div>';}
+
+function copyDiktatAbschnitt(i){const b=diktatBloecke()[i];if(!b)return;
+ navigator.clipboard&&navigator.clipboard.writeText(b[0].toUpperCase()+'\n'+b[1]);}
+function copyDictate(){const t=diktatText();navigator.clipboard&&navigator.clipboard.writeText(t);}
 function toggleTheme(){const r=document.documentElement;const cur=r.getAttribute('data-theme')|| (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');r.setAttribute('data-theme',cur==='dark'?'light':'dark')}
 
 /* ---------- DICTATION (Web Speech API) ---------- */
