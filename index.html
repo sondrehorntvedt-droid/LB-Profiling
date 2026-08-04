@@ -7173,7 +7173,7 @@ function sysVitalHTML(){
 function thoraxSVG(){
  const pt=(x,y,l,t,dir)=>{const lx=dir==='l'?x-11:x+11, an=dir==='l'?'end':'start';
    return `<circle cx="${x}" cy="${y}" r="7.5" fill="var(--accent)"/><text x="${x}" y="${y+2.6}" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">${l}</text><text x="${lx}" y="${y+2.6}" text-anchor="${an}" font-size="7.5" fill="var(--ink-2)">${t}</text>`;};
- return `<div class="ausc"><svg viewBox="0 0 250 185" role="img" aria-label="Herzauskultation & Lungenfelder">
+ return `<div class="ausc"><svg viewBox="0 0 250 185" role="img" aria-label="Herzauskultation — vier Punkte">
    <path d="M78,22 Q64,60 68,118 Q72,158 96,172 L154,172 Q178,158 182,118 Q186,60 172,22 Z" fill="var(--card)" stroke="var(--line)" stroke-width="1.4"/>
    <line x1="125" y1="26" x2="125" y2="150" stroke="var(--line-soft)" stroke-width="1" stroke-dasharray="3 3"/>
    ${[46,66,86,106].map(y=>`<path d="M84,${y} Q125,${y+7} 166,${y}" fill="none" stroke="var(--line-soft)" stroke-width="0.8"/>`).join('')}
