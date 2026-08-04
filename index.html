@@ -115,6 +115,42 @@ header>*{min-width:0}
 .bat-abt{font-size:9.5px;font-weight:700;letter-spacing:.06em;padding:1px 5px;border-radius:999px;
  background:var(--green);color:var(--accent)}
 .who-k{border-bottom:1px dotted var(--muted);cursor:help;font-weight:700;color:var(--ink-2)}
+/* ---------- TEST-DATENBANK ---------- */
+.tdb-bar{display:flex;gap:9px;align-items:center;margin-bottom:12px}
+.tdb-q{flex:1;min-width:0;padding:10px 13px;border:1px solid var(--line);border-radius:999px;
+ background:var(--card);color:var(--ink);font-family:inherit;font-size:13.5px}
+.tdb-q:focus{outline:none;border-color:var(--accent)}
+.tdb-adm{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;
+ font-family:var(--serif);font-size:11px;text-transform:uppercase;letter-spacing:.12em;
+ color:var(--muted);cursor:pointer;white-space:nowrap}
+.tdb-adm.on{background:var(--warn-bg);border-color:var(--warn);color:var(--warn);font-weight:700}
+.tdb-list{border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;background:var(--card)}
+.tdb-row+.tdb-row{border-top:1px solid var(--line-soft)}
+.tdb-row.off{opacity:.5}
+.tdb-head{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;
+ cursor:pointer;padding:11px 14px;font:inherit;font-size:13.5px;color:var(--ink)}
+.tdb-head:hover{background:var(--paper)}
+.tdb-n{flex:none;font-weight:600}
+.tdb-meta{flex:1;min-width:0;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tdb-ev{font-size:9.5px;font-weight:700;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;flex:none}
+.tdb-ev.A{background:var(--ok-bg);color:var(--ok)} .tdb-ev.B{background:var(--green);color:var(--accent)}
+.tdb-ev.C{background:var(--warn-bg);color:var(--warn)}
+.tdb-icd{font-size:10px;color:var(--muted);border:1px solid var(--line-soft);border-radius:5px;padding:1px 5px;flex:none}
+.tdb-tag{font-size:9px;font-weight:700;padding:1px 6px;border-radius:999px;letter-spacing:.04em}
+.tdb-tag.neu{background:var(--green);color:var(--accent)}
+.tdb-tag.off{background:var(--crit-bg);color:var(--crit)}
+.tdb-body{padding:4px 14px 14px 14px;background:var(--paper)}
+.tdb-f{display:flex;gap:12px;align-items:flex-start;padding:5px 0;font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+.tdb-f>span:last-child{flex:1;min-width:0}
+.tdb-admin{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tdb-neu{margin-bottom:12px}
+.tdb-form{border:1px solid var(--warn);background:var(--warn-bg);border-radius:14px;padding:14px}
+.tdb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;margin-bottom:9px}
+.tdb-form label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.tdb-form input,.tdb-form select,.tdb-form textarea{width:100%;box-sizing:border-box;margin-top:3px;
+ padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);
+ font-family:inherit;font-size:13px;font-weight:400;text-transform:none;letter-spacing:0}
+@media(max-width:620px){.tdb-meta{display:none}}
 .batadd{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-soft)}
 .bb-hint{margin-left:auto;font-size:11px;font-weight:700;color:var(--warn)}
 .basisbar.flag .bb-hint{color:var(--crit)}
@@ -6544,26 +6580,6 @@ function typoDictation(){const p=[];const trip=somatoTriplet();
  return s;}
 function postSymLabels(){const pt=S.posture&&POSTURE.find(x=>x.k===S.posture);if(!pt||!pt.sym)return [];
  return pt.sym.map((s,i)=>S.postSym[pt.k+'|'+i]?s[0]:null).filter(Boolean);}
-function viewAtlas(){
- const chip=t=>`<span class="chip" style="cursor:default">${t}</span>`;
- const neuroN=Object.values(NEURO).reduce((a,x)=>a+x.length,0);
- const orthoN=REGIONS.reduce((a,r)=>a+Object.values(r.tests).reduce((b,ts)=>b+ts.length,0),0);
- const total=SAFETY.length+neuroN+orthoN+OSTEOSPEC.length;
- let h=`<div class="eyebrow">Schulung · Referenz</div><h1 class="h1">Test-Atlas — alle Tests</h1>
-  `;
- h+=`<div class="grouplabel">1 · Safety (Ganzkörper)</div><div class="section"><div class="chips">${SAFETY.map(b=>chip(b.k+' '+b.t)).join('')}</div></div>`;
- h+=`<div class="grouplabel">2 · Neurologisches Screening</div>`;
- NEUROSECS.forEach(([t,p])=>{h+=`<div class="section"><div class="eyebrow" style="margin-bottom:8px">${t}</div><div class="chips">${NEURO[p].map(x=>chip(x[0])).join('')}</div></div>`;});
- h+=`<div class="grouplabel">3 · Orthopädische Basistests — je Region</div>`;
- REGIONS.forEach(r=>{const ts=Object.values(r.tests).flat();h+=`<div class="section"><div class="eyebrow" style="margin-bottom:8px">${r.name}</div><div class="chips">${ts.map(t=>chip(t[0]+' · '+t[2])).join('')}</div></div>`;});
- h+=`<div class="grouplabel">4 · Osteopathische Routine (Lindebergs · TART)</div><div class="section">${OSTEO.map(o=>`<div class="eyebrow" style="margin:8px 0 4px">${o.pos}</div><ul style="margin:0 0 6px;padding-left:18px;font-size:13px;color:var(--ink-2)">${o.items.map(i=>`<li>${i}</li>`).join('')}</ul>`).join('')}</div>`;
- h+=`<div class="grouplabel">5 · Spezifische Osteo-Tests</div><div class="section"><div class="chips">${OSTEOSPEC.map(o=>chip(o[0])).join('')}</div></div>`;
- h+=`<div class="grouplabel">6 · Lindebergs-Way-Satelliten — je Primärregion</div>`;
- REGIONS.filter(r=>r.sat&&r.sat.length).forEach(r=>{h+=`<div class="section"><div class="eyebrow" style="margin-bottom:8px">${r.name}</div><div class="chips">${r.sat.map(s=>chip(s[0])).join('')}</div></div>`;});
- h+=`<div class="footnote">≈ ${total} Kern-Tests (Safety ${SAFETY.length} · Neuro ${neuroN} · Ortho ${orthoN} · Osteo spezifisch ${OSTEOSPEC.length}) + Routine-Schritte & Satelliten. <b>ROM/Beweglichkeit</b> je Gelenk separat — Mobee-Schnittstelle (elektr. Goniometer) geplant.</div>`;
- return h;
-}
-/* Hirnnerven funktionell gruppiert — welche Gruppe wofür (klinische Standardeinteilung). */
 const HN_GROUPS=[
  {t:'Spezielle Sinne',d:'Riechen · Sehen · Hören & Gleichgewicht — rein sensorisch',idx:[0,1,7]},
  {t:'Augenbewegung',d:'die drei Augenmuskelnerven — Pupille, Lid, Blickrichtungen',idx:[2,3,5]},
@@ -6571,10 +6587,131 @@ const HN_GROUPS=[
  {t:'Rachen · Gaumen · Stimme',d:'Schlucken & Phonation — „bulbär"',idx:[8,9]},
  {t:'Hals & Zunge',d:'Kopf-/Schulterkraft (XI) · Zungenbewegung (XII)',idx:[10,11]},
 ];
+
 const ND_INTRO=`<div class="soundbox" style="margin:2px 0 12px"><div style="font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--accent);margin-bottom:4px">🧠 WOFÜR?</div>
  Nervengleittests prüfen die <b>Mechanosensitivität eines Nervs</b> — reagiert er auf Dehnung/Gleiten empfindlich? <b>Positiv = der Nerv ist beteiligt</b> (gereizt/komprimiert <i>irgendwo</i> auf seinem Weg).<br>
  <b>Wo genau, sagt erst die Kombination:</b> Dermatom + Myotom + Reflex passen zusammen → <b>Wurzel/Bandscheibe</b> (radikulär); nur der Nervengleittest + lokaler Tinel positiv → eher <b>periphere Engstelle</b> (Cubital-/Karpaltunnel, Thoracic Outlet, Piriformis).<br>
  <b>Die Sensibilisierung entscheidet:</b> ändert eine entfernte Bewegung (HWS-Seitneigung, Fuß-Dorsalextension) das Symptom → <b>neurogen</b>; ändert sie nichts → eher muskulär.</div>`;
+
+function viewAtlas(){ return viewTestDB(); }
+
+/* ============ TEST-DATENBANK — alle Tests, pflegbar ============
+   Ein Ort für den gesamten Testbestand: Kategorie, Region, Beschreibung,
+   Normwert, Evidenz, ICD-10, Quelle. Mit Admin-Rechten lassen sich Tests
+   ergaenzen und loeschen — z. B. wenn eine neuere Studienlage einen Test
+   entwertet. Entspricht 1:1 der Supabase-Tabelle `profiling_tests`.
+   Im Mockup wirken Aenderungen nur in dieser Sitzung (keine Persistenz). */
+let TESTDB=null;
+function testDB(){
+ if(TESTDB)return TESTDB;
+ const T=[];
+ SAFETY.forEach((b,bi)=>b.tests.forEach((t,i)=>T.push({id:'safety:'+b.k+'|'+i,n:t.n||t,kat:'safety',
+   abt:'BASIS',grp:b.n,pos:bi*10+i,how:t.how,look:t.look,kern:true})));
+ REGIONS.forEach(r=>{let p=0;Object.entries(r.tests||{}).forEach(([grp,arr])=>arr.forEach(x=>{p++;
+   T.push({id:'ortho:'+r.id+':'+x[0],n:x[0],kat:'ortho',abt:'BASIS',reg:r.name,grp:grp,pos:p,
+     look:x[1],icd:x[2],ev:x[3],how:(typeof TESTHOWTO!=='undefined')?TESTHOWTO[x[0]]:null,seiten:true});}));});
+ Object.entries(ROM_MOVES).forEach(([reg,arr])=>arr.forEach((m,i)=>{if(m[0]==='—')return;
+   const R=REGIONS.find(x=>x.id===reg);
+   T.push({id:'rom:'+reg+':'+m[0],n:m[0],kat:'ortho',abt:'BASIS',reg:R?R.name:reg,grp:'ROM',pos:i+1,
+     einheit:m[1],norm:m[2],normHint:m[3],quelle:'Neutral-Null-Methode',seiten:true});}));
+ if(typeof NEURO!=='undefined')Object.entries(NEURO).forEach(([grp,arr])=>arr.forEach((x,i)=>
+   T.push({id:'neuro:'+grp+':'+i,n:Array.isArray(x)?x[0]:x,kat:'neuro',abt:'BASIS',grp:grp,pos:i+1,
+     look:Array.isArray(x)?x[1]:''})));
+ GOA.forEach((ph,pi)=>ph.t.forEach((t,i)=>T.push({id:'goa:'+t.id,n:t.n,kat:'osteo_routine',abt:'OST',
+   grp:ph.n,pos:pi*20+i,lage:ph.n,how:t.how,look:t.look,quelle:'Fossum GOA'})));
+ VISZTEST.forEach((t,i)=>T.push({id:'visz:'+t.id,n:t.n,kat:'viszeral',abt:'OST',pos:i+1,
+   how:t.how,look:t.look,opt:t.o,kern:!!t.core,quelle:'Barral'}));
+ KRANF.forEach((t,i)=>T.push({id:'kran:'+t.id,n:t.n,kat:'kraniell',abt:'OST',pos:i+1,lage:t.lage,
+   how:t.how,look:t.look,opt:t.opt,quelle:t.aut}));
+ KIEFER.forEach((t,i)=>T.push({id:'kiefer:'+t.id,n:t.n,kat:'kiefer',abt:'OST',grp:t.ph,pos:i+1,
+   how:t.how,look:t.look,opt:t.opt,einheit:t.mm?'mm':null,quelle:'DC/TMD'}));
+ Object.entries(MODULE).forEach(([k,M])=>M.tests.forEach((t,i)=>T.push({id:k+':'+t.id,n:t.n,
+   kat:k==='paed'?'paediatrie':'gynuro',abt:'OST',grp:t.ph,pos:i+1,how:t.how,look:t.look,
+   opt:t.opt,kern:!!t.rf,quelle:k==='paed'?'OCC London':'Molinari'})));
+ T.forEach(t=>t.aktiv=t.aktiv!==false);
+ TESTDB=T; return TESTDB;
+}
+const TDB_KAT=[['safety','Safety'],['ortho','Orthopädisch'],['neuro','Neurologisch'],
+ ['osteo_routine','Osteo-Routine'],['viszeral','Viszeral'],['kraniell','Kraniell'],
+ ['kiefer','Kiefer & CMD'],['paediatrie','Säuglinge & Kinder'],['gynuro','Gyn & Uro']];
+function tdbSet(k,v){S.tdb=S.tdb||{};S.tdb[k]=v;renderMain();}
+function tdbToggleAdmin(){S.tdb=S.tdb||{};S.tdb.admin=!S.tdb.admin;renderMain();}
+function tdbOpen(id){S.tdb=S.tdb||{};S.tdb.open=S.tdb.open===id?null:id;renderMain();}
+function tdbDel(id){const db=testDB();const t=db.find(x=>x.id===id);if(!t)return;
+ t.aktiv=false;t.deaktiviert=new Date().toISOString().slice(0,10);renderMain();}
+function tdbRestore(id){const t=testDB().find(x=>x.id===id);if(t){t.aktiv=true;delete t.deaktiviert;}renderMain();}
+function tdbAdd(){
+ const g=id=>(document.getElementById(id)||{}).value||'';
+ const n=g('nt-n').trim(); if(!n){alert('Bitte einen Testnamen angeben.');return;}
+ testDB().push({id:'eigen:'+Date.now(),n:n,kat:g('nt-k')||'ortho',abt:g('nt-a')||'BASIS',
+   reg:g('nt-r'),grp:g('nt-g'),how:g('nt-how'),look:g('nt-look'),ev:g('nt-ev')||null,
+   icd:g('nt-icd'),quelle:g('nt-q'),pos:999,aktiv:true,eigen:true});
+ S.tdb.neu=false;renderMain();
+}
+function viewTestDB(){
+ S.tdb=S.tdb||{};const st=S.tdb, db=testDB();
+ const kat=st.kat||'alle', q=(st.q||'').toLowerCase(), admin=!!st.admin;
+ const zeigen=db.filter(t=>(admin||t.aktiv)
+   &&(kat==='alle'||t.kat===kat)
+   &&(!q||[t.n,t.reg,t.grp,t.how,t.look,t.icd,t.quelle].filter(Boolean).join(' ').toLowerCase().includes(q)));
+ const aktivN=db.filter(t=>t.aktiv).length, inaktivN=db.length-aktivN;
+ const zeile=t=>{const o=st.open===t.id;
+  return `<div class="tdb-row ${t.aktiv?'':'off'} ${o?'open':''}">
+   <button class="tdb-head" onclick="tdbOpen('${t.id}')">
+     <span class="tdb-n">${t.n}${t.eigen?' <span class="tdb-tag neu">eigen</span>':''}${t.aktiv?'':' <span class="tdb-tag off">deaktiviert</span>'}</span>
+     <span class="tdb-meta">${[t.reg,t.grp].filter(Boolean).join(' · ')}</span>
+     ${t.ev?`<span class="tdb-ev ${t.ev}">${t.ev}</span>`:''}
+     ${t.icd?`<span class="tdb-icd">${t.icd}</span>`:''}
+     <span class="gx">${o?'▾':'▸'}</span></button>
+   ${o?`<div class="tdb-body">
+     ${t.how?`<div class="tdb-f"><span class="vk">Ausführung</span><span>${t.how}</span></div>`:''}
+     ${t.look?`<div class="tdb-f"><span class="vk">Worauf achten</span><span>${t.look}</span></div>`:''}
+     ${t.norm!=null?`<div class="tdb-f"><span class="vk">Normwert</span><span>${t.norm}${t.einheit||''}${t.normHint?' · '+t.normHint:''}</span></div>`:''}
+     ${t.opt&&t.opt.length?`<div class="tdb-f"><span class="vk">Antworten</span><span>${t.opt.join(' · ')}</span></div>`:''}
+     ${t.quelle?`<div class="tdb-f"><span class="vk">Quelle</span><span>${t.quelle}</span></div>`:''}
+     <div class="tdb-f"><span class="vk">Schlüssel</span><span style="font-family:ui-monospace,monospace;font-size:11.5px">${t.id}</span></div>
+     ${admin?`<div class="tdb-admin">${t.aktiv
+        ? `<button class="btn" onclick="tdbDel('${t.id}')">Test deaktivieren</button>
+           <span class="kx">Deaktiviert statt gelöscht — der Befundverlauf bleibt lesbar.</span>`
+        : `<button class="btn gold" onclick="tdbRestore('${t.id}')">Wieder aktivieren</button>
+           <span class="kx">Seit ${t.deaktiviert||'—'} nicht mehr in den Testbatterien.</span>`}</div>`:''}
+   </div>`:''}</div>`;};
+ return `<div class="eyebrow">Referenz · Verwaltung</div>
+  <div class="rowhead"><h1 class="h1" style="margin:0">Test-Datenbank</h1>
+   <span class="badge" style="margin-left:auto">${aktivN} aktiv${inaktivN?` · ${inaktivN} deaktiviert`:''}</span></div>
+  <div class="tdb-bar">
+   <input class="tdb-q" placeholder="Test, Region, ICD-10 oder Stichwort suchen …" value="${(st.q||'').replace(/"/g,'&quot;')}" oninput="tdbSet('q',this.value)">
+   <button class="tdb-adm ${admin?'on':''}" onclick="tdbToggleAdmin()"
+     data-tip="Admin-Rechte|Tests ergänzen und deaktivieren. Im echten Modul an die Rolle 'admin' gebunden (Supabase-RLS); im Mockup ein Schalter.">${admin?'● Admin aktiv':'○ Admin'}</button>
+  </div>
+  <div class="chips" style="margin-bottom:12px">
+   <button class="chip sm" aria-pressed="${kat==='alle'}" onclick="tdbSet('kat','alle')">Alle ${db.length}</button>
+   ${TDB_KAT.map(([k,l])=>{const c=db.filter(t=>t.kat===k&&(admin||t.aktiv)).length;
+     return c?`<button class="chip sm" aria-pressed="${kat===k}" onclick="tdbSet('kat','${k}')">${l} ${c}</button>`:'';}).join('')}
+  </div>
+  ${admin?`<div class="tdb-neu">
+    ${st.neu?`<div class="tdb-form">
+      <div class="tdb-grid">
+        <label>Name<input id="nt-n" placeholder="z. B. Laslett-Cluster"></label>
+        <label>Kategorie<select id="nt-k">${TDB_KAT.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label>
+        <label>Abteilung<select id="nt-a">${['BASIS','PHY','OST','TRA','VM'].map(a=>`<option>${a}</option>`).join('')}</select></label>
+        <label>Region<input id="nt-r" placeholder="Schulter"></label>
+        <label>Gruppe<input id="nt-g" placeholder="Muskel/Sehne"></label>
+        <label>Evidenz<select id="nt-ev"><option value="">—</option><option>A</option><option>B</option><option>C</option></select></label>
+        <label>ICD-10<input id="nt-icd" placeholder="M75.1"></label>
+        <label>Quelle<input id="nt-q" placeholder="Autor, Jahr"></label>
+      </div>
+      <label>Ausführung<textarea id="nt-how" rows="2" placeholder="Wie wird der Test durchgeführt?"></textarea></label>
+      <label>Worauf achten<textarea id="nt-look" rows="2" placeholder="Was ist positiv, was bedeutet es?"></textarea></label>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn gold" onclick="tdbAdd()">Test aufnehmen</button>
+        <button class="btn" onclick="tdbSet('neu',false)">Abbrechen</button></div>
+     </div>`
+    :`<button class="btn gold" onclick="tdbSet('neu',true)">+ Test aufnehmen</button>`}
+   </div>`:''}
+  <div class="tdb-list">${zeigen.length?zeigen.map(zeile).join(''):'<div class="kx" style="padding:14px 4px">Kein Test gefunden.</div>'}</div>
+  <div class="footnote" style="margin-top:12px">Entspricht der Supabase-Tabelle <b>profiling_tests</b> — dort sind Kategorie, Region, <b>Position</b> (Reihenfolge), Normwert, Evidenz, ICD-10, Quelle und <b>aktiv</b> hinterlegt. Änderungen wirken hier nur in dieser Sitzung; im echten Modul schreibt der Admin in die Datenbank.</div>`;
+}
 function neuroRow(pre,i,x){const key=pre+i, v=S.neuro[key];
  return `<div class="testwrap"><div class="test">
    <span class="info"><span class="n">${x[0]}</span></span>
