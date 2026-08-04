@@ -869,7 +869,13 @@ tr.vmdet>td{padding:0 8px 12px;background:transparent}
 .phasedoc-h .chev{margin-left:auto;color:var(--muted)}
 .phasedoc-h .badge{margin-left:0}
 .goaitem{padding:5px 4px;border-bottom:1px dashed var(--line-soft);border-left:3px solid transparent;transition:border-color .12s}
-.goaitem.has{border-left-color:var(--accent);background:var(--paper)}
+.goaitem.has,.goaitem.auff{border-left-color:var(--accent);background:var(--paper)}
+.goaitem.auff .gres{color:var(--ink);font-weight:600}
+/* Unauffällig: erledigt, aber nicht laut — der Blick bleibt am Auffälligen hängen */
+.goaitem.ok{border-left-color:var(--line);background:transparent}
+.goaitem.ok .gn{color:var(--muted)}
+.goaitem.ok .gres{color:var(--muted);font-weight:500}
+.goaitem.ok .goanum{opacity:.45}
 /* Ergebnis in EINER festen Spalte — sonst wandert es mit der Länge des Testnamens und die Lage
    liest sich nicht als Bogen. „offen" macht Undokumentiertes sichtbar (Doku-Standard bei 30+ Therapeuten). */
 .goamain .gn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -4013,7 +4019,7 @@ function viewWay(){
  const r=REGIONS.find(x=>x.id===S.region);
  return `<div class="eyebrow">Schritt 3 · Physio</div><h1 class="h1">Lindebergs Way — Satelliten ${r.name}</h1>
   <div class="section"><div class="grouplabel">Ring — auffällige Satelliten markieren</div>
-   <div class="chips">${r.sat.map((s,i)=>{const k=r.id+'!'+i;return `<button class="chip sat" aria-pressed="${!!S.sat[k]}" onclick="toggleSat('${k}')">${s[0]}<span class="lk">${s[1]}</span></button>`}).join('')}</div>
+   <div class="chips">${r.sat.map((s,i)=>{const k=r.id+'!'+i;return `<button class="chip sat" aria-pressed="${!!S.sat[k]}" onclick="toggleSat('${k}')">${s[0]}<span class="lk">${s[1]}</span>${zuletztChip(k)}</button>`}).join('')}</div>
    <div class="footnote">Link: M mechanisch · N neurologisch · F fluid. Größte Restriktion probatorisch behandeln → bessert sich die Region sofort? = Treiber. <a class="src" href="#">→ Advisory Board</a></div>
   </div>
   <div class="grouplabel">Befundkarte — somatische Dysfunktion / Testergebnisse markieren</div>
@@ -4047,7 +4053,15 @@ function mapSVG(){
  };
  return `<svg viewBox="0 0 260 500" role="img" aria-label="Körperkarte – somatische Dysfunktionen markieren">${mapConnectors()}${BODY.sites.map(site).join('')}</svg>`;
 }
-function toggleMark(key){if(S.map[key])delete S.map[key];else S.map[key]={t:S.mapLayer==='myo'?'m':'s'};}
+/* Ein Ergebnis allein sagt nichts — erst „auffällig oder nicht" macht die Liste lesbar.
+   Vorher trug jede beantwortete Zeile dieselbe Farbe, auch die unauffälligen. */
+const OB_RE=/^(o\.?\s?b\.?|unauff|frei|negativ|regelrecht|symmetrisch|seitengleich|physiolog|normal|reizlos|kein|keine|nein|unbeeintr)/i;
+function istAuff(txt){ if(!txt)return false;
+ const teile=String(txt).split(/\s·\s|,\s*/).map(x=>x.trim()).filter(Boolean);
+ return teile.some(t=>!OB_RE.test(t)); }
+function toggleMark(key){
+ if(S.map[key]){delete S.map[key];unstamp('map|'+key);}
+ else{S.map[key]={t:S.mapLayer==='myo'?'m':'s'};stamp('map|'+key);}}
 /* Jede Region öffnet die Strukturauswahl — auch die Gelenke. Vorher wurden
    Gelenke mit einem Klick pauschal markiert, sodass Schulter, Ellbogen, Hand,
    Knie und Fuß im Gegensatz zur Wirbelsäule keine Teilstrukturen anboten. */
@@ -4926,14 +4940,14 @@ function viewOsteo(){
     ohne dass man 30 Felder aufklappen muss. */
  const res=(flds)=>flds.map(f=>osbFieldText(f).replace(/^[^:]*:\s*/,'')).filter(Boolean).join(' · ');
  const item=(t,num)=>{const open=S.goaHow[t.id],flds=(GOAF[t.id]||[]).map(osbFld).filter(Boolean);
-  const r=res(flds);
+  const r=res(flds); const st=r?(istAuff(r)?'auff':'ok'):'';
   const info=t.how?`<div class="goahow"><b>Ausführung</b> ${t.how}<br><b>Worauf achten</b> ${t.look}${vidSlot('goa:'+t.id)}</div>`:'';
   const vb=verbBlock(t.id,GOAV[t.id]);
   const body=!open?'':flds.length
     ?`<div class="goabody">${flds.map(f=>osbRender(f,flds.length===1)).join('')}<button class="goainfo" onclick="toggleGoaInfo('${t.id}')">${S.goaInfo[t.id]?'▾':'▸'} Wie geht der Test?</button>${S.goaInfo[t.id]?info:''}${vb}</div>`
     :`<div class="goabody">${info}${vb}</div>`;
   const mark=r?`<span class="gres">${r}</span>`:(flds.length?'<span class="gopen">offen</span>':'');
-  return `<div class="goaitem ${r?'has':''}"><button class="goamain" onclick="toggleGoaHow('${t.id}')"><span class="goanum">${num}</span><span class="gn" title="${t.n.replace(/"/g,'&quot;')}">${t.n}</span>${dokBadge(dokArt('goa',t.id))}${zuletztChip(t.id)}${mark}<span class="gx">${open?'▾':'▸'}</span></button>${body}</div>`;};
+  return `<div class="goaitem ${st}"><button class="goamain" onclick="toggleGoaHow('${t.id}')"><span class="goanum">${num}</span><span class="gn" title="${t.n.replace(/"/g,'&quot;')}">${t.n}</span>${dokBadge(dokArt('goa',t.id))}${zuletztChip(t.id)}${mark}<span class="gx">${open?'▾':'▸'}</span></button>${body}</div>`;};
  const extra=(f)=>{const open=S.goaHow[f.id],n=osbActive(f.id)?wtEntries(f).length:0;
   return `<div class="goaitem ${n?'has':''}"><button class="goamain" onclick="toggleGoaHow('${f.id}')"><span class="goanum">+</span><span class="gn">${f.l}</span>${n?`<span class="gfind">${n}</span>`:''}<span class="gx">${open?'▾':'▸'}</span></button>${open?`<div class="goabody">${osbField(f)}</div>`:''}</div>`;};
  const tail=(ph)=>{const rest=[];OSBEFUND.filter(g=>g.pos===ph).forEach(g=>g.t.forEach(f=>{if(!claimed[f.id])rest.push(f);}));
@@ -5701,6 +5715,16 @@ function kiText(t){const f=(S.kief||{})[t.id];if(!f)return '';
 function kiOsb(id){const f=(S.osb||{})[id];if(!f)return '';
  const t=osbFieldText(osbFld(id));return t?t.replace(/^[^:]*:\s*/,''):'';}
 function kiRoutine(ids){return ids.map(id=>[id,kiOsb(id)]).filter(x=>x[1]);}
+/* Der Lindebergs Way (Physio) dokumentiert über Satelliten-Chips in S.sat —
+   nicht über den Befundbogen. Ohne dieses Auslesen würde das Kiefer-Modul
+   dieselben Strukturen (CTÜ, 1. Rippe, obere BWS …) ein zweites Mal abfragen. */
+function kiSatelliten(muster){
+ const out=[];
+ Object.keys(S.sat||{}).forEach(k=>{ if(!S.sat[k])return;
+   const p=k.split('!'), r=REGIONS.find(x=>x.id===p[0]);
+   const nm=r&&r.sat&&r.sat[+p[1]]?r.sat[+p[1]][0]:k;
+   if(!muster||muster.test(nm))out.push([nm,r?r.name:'']);});
+ return out;}
 
 /* Aufsteigende Kette — das Bild von unten. Aus der Routine, nicht neu getastet. */
 const KI_UNTEN=[['fuss','Fuß'],['fibula','Tibia/Fibula'],['huefte','Hüfte'],
@@ -5970,7 +5994,8 @@ function viewKiefer(){
  const physio=S.track==='physio';
  /* Oberer Thorax: in OST aus der Routine ableiten, sofern dort etwas steht.
     In PHY (keine Routine) bleibt er ein echter Test — dort ist er der wichtigste. */
- const thoraxAusRoutine=!physio&&kiRoutine(KI_THORAX.map(x=>x[0])).length>0;
+ const thoraxSat=kiSatelliten(/CTÜ|Rippe|Inlet|BWS|Clavicula|Scapula|Schulter|HWS/i);
+ const thoraxAusRoutine=(!physio&&kiRoutine(KI_THORAX.map(x=>x[0])).length>0)||thoraxSat.length>0;
  const untenAusRoutine=!physio&&kiRoutine(KI_UNTEN.map(x=>x[0])).length>0;
  let nr=0;
  const phase=(ph,k)=>{
@@ -5980,7 +6005,13 @@ function viewKiefer(){
   const kopf=k!==0?'':
    kiHaltungBlock()
    +(thoraxAusRoutine
-     ?kiDerivBlock('Oberer Thorax · der hidden driver',KI_THORAX,'','Osteo · Routine')
+     ?(kiDerivBlock('Oberer Thorax · der hidden driver',KI_THORAX,'','Osteo · Routine')
+       +(thoraxSat.length?`<div class="goaitem has"><div class="goamain" style="cursor:default">
+          <span class="goanum">◈</span><span class="gn">Aus dem Lindebergs Way</span>
+          <span class="gres">${thoraxSat.length} Satellit${thoraxSat.length>1?'en':''}</span></div>
+          <div class="goabody"><div class="goahow verb">${thoraxSat.map(([n,reg])=>
+            `<div><span class="vk">${reg}</span><span style="flex:1;min-width:0">${n}</span></div>`).join('')}</div>
+          <div class="kx" style="padding:4px 4px 0">Übernommen aus <b>PHY · Lindebergs Way</b> — hier nicht erneut erheben.</div></div></div>`:''))
      :'')
    +(physio
      ?'<div class="kx" style="padding:8px 4px 2px">Ohne osteopathische Routine bleibt der Kontext auf den <b>oberen Thorax</b> begrenzt — das ist der Anteil mit dem grössten Ertrag.</div>'
@@ -7639,8 +7670,16 @@ function setTrack(t){S.track=t;
  renderRail();renderMain();renderDock()}
 /* setSafe (pauschales Block-Urteil) ist entfallen — Blöcke leiten sich jetzt aus den
    Einzeltests ab: setSafeT() markiert den Test, setSafeNA() markiert „nicht indiziert". */
-function pickRegion(id){S.region=id;S.marks={};S.struct=null;S.side=null;S.sat={};
- Object.keys(PROV).forEach(k=>{if(/^(mark|sat)\|/.test(k))unstamp(k);});
+/* Mehrere Regionen sind der Normalfall — Schulter UND HWS UND Thorax.
+   S.marks/S.sat sind mit der Region-Id geschlüsselt, bleiben also nebeneinander
+   erhalten. Früher wurde beim Wechsel alles gelöscht; Befunde gingen verloren. */
+function pickRegion(id){S.region=(S.region===id?null:id);S.struct=null;S.side=null;
+ renderMain();renderRail();renderDock();renderSession();}
+/* Nur explizit: eine Region samt Befunden verwerfen */
+function clearRegion(id){
+ Object.keys(S.marks).forEach(k=>{if(k.indexOf(id+'|')===0){delete S.marks[k];unstamp('mark|'+k);}});
+ Object.keys(S.sat).forEach(k=>{if(k.indexOf(id+'!')===0){delete S.sat[k];unstamp('sat|'+k);}});
+ if(S.region===id)S.region=null;
  renderMain();renderRail();renderDock();renderSession();}
 /* Therapeut + Datum kommen aus der Sitzung, nicht aus einem Eingabefeld. */
 function renderSession(){
