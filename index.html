@@ -2875,36 +2875,59 @@ const FAKTOREN=[
 /* Objektive Gegenprobe je Faktor — aus dem, was dieses Modul misst.
    Liefert {auff:bool, txt:string} oder null, wenn nichts erhoben ist. */
 function faktorObjektiv(k){
- const A=[];
+ const A=[]; let auff=false;
+ /* RELIEF — Schmerz: Schmerzskala (Anamnese) + Provokations- und Neurotests */
  if(k==='RLF'){
    const p=(typeof positives==='function')?positives():[];
-   if(p.length)A.push(p.length+' positive Provokationstests');
-   const sd=Object.keys(S.osb||{}).length; if(sd)A.push(sd+' dokumentierte Regionen');
-   return A.length?{auff:!!p.length,txt:A.join(' · ')}:null;
+   if(p.length){A.push(p.length+' positive Provokationstests');auff=true;}
+   const nf=(typeof neuroFlagged==='function')?neuroFlagged():'';
+   if(nf){A.push('Neuro: '+nf);auff=true;}
+   const sf=(typeof safeFlagged==='function')?safeFlagged():[];
+   if(sf.length){A.push(sf.length+' Sicherheitsbefund'+(sf.length>1?'e':''));auff=true;}
+   return A.length?{auff,txt:A.join(' · ')}:null;
  }
+ /* RANGE — Mobilität · Stabilität · Kraft · Ausdauer:
+    somatische Dysfunktionen (OST) + ROM (Mobee) + Kraft (ForceFrame/Biodex/Volt) + Haltung */
  if(k==='RNG'){
-   /* Range = Mobilität + Stabilität + Kraft + Ausdauer — nicht nur ROM */
+   const sd=Object.keys(S.osb||{}).filter(x=>S.osb[x]&&Object.keys(S.osb[x]).length).length;
+   if(sd){A.push(sd+' somatische Dysfunktion'+(sd>1?'en':''));auff=true;}
+   const mk=Object.keys(S.map||{}).filter(x=>S.map[x]).length;
+   if(mk)A.push(mk+' Befund'+(mk>1?'e':'')+' auf der Körperkarte');
    const rom=Object.entries(S.orthoRom||{}).filter(([,v])=>v!==''&&v!=null);
    let einge=0;
-   rom.forEach(([key,v])=>{const [reg,mv]=key.split('|');
-     const def=(ROM_MOVES[reg]||[]).find(m=>m[0]===mv);
+   rom.forEach(([key,v])=>{const t=key.split('|');
+     const def=(ROM_MOVES[t[0]]||[]).find(m=>m[0]===t[1]);
      if(def&&def[2]&&!def[4]&&Number(v)<def[2]*0.9)einge++;});
-   if(rom.length)A.push(rom.length+' ROM-Werte'+(einge?', '+einge+' unter Norm':''));
-   const kr=[S.traKraft&&S.traKraft.kL,S.traKraft&&S.traKraft.kR].filter(Boolean);
-   if(kr.length)A.push('Kraft '+kr.join('/'));
-   if(S.traNotes&&S.traNotes.kraft)A.push('Kraftbefund dokumentiert');
-   return A.length?{auff:einge>0,txt:A.join(' · ')}:null;
+   if(rom.length){A.push(rom.length+' ROM-Werte'+(einge?', '+einge+' unter Norm':''));if(einge)auff=true;}
+   const kr=[(S.traKraft||{}).kL,(S.traKraft||{}).kR].filter(Boolean);
+   if(kr.length)A.push('Kraft '+kr.join('/')+' (ForceFrame/Biodex)');
+   if(S.posture)A.push('Haltung: '+S.posture);
+   if(S.somato)A.push(S.somato);
+   return A.length?{auff,txt:A.join(' · ')}:null;
  }
- if(k==='RHY'){ if(S.vital&&S.vital.hrv)return {auff:false,txt:'HRV '+S.vital.hrv+' ms'}; return null; }
+ /* RHYTHM · REGULATION · RE-ENERGIZE — teilweise Blutbild, sonst Anamnese */
+ const vmAuff=(typeof VMW!=='undefined')?VMW.filter(w=>{
+   if(!w.ref)return false; const v=+w.v; return v<w.ref[0]||v>w.ref[1];}):[];
+ if(k==='RHY'){
+   if(S.vital&&S.vital.hrv)A.push('HRV '+S.vital.hrv+' ms');
+   if(vmAuff.length)A.push(vmAuff.length+' Laborwerte außerhalb der Referenz');
+   return A.length?{auff:false,txt:A.join(' · ')+' · sonst Anamnese'}:null;
+ }
  if(k==='REG'){
-   const t=[]; if(S.pressure)t.push('Druckgradient '+S.pressure);
-   if(S.posture)t.push(S.posture);
+   if(S.pressure){A.push('Druckgradient '+S.pressure);
+     if(/reduziert|aufgehoben/.test(S.pressure))auff=true;}
    const sysF=(typeof sysFlagged==='function')?sysFlagged():'';
-   if(sysF)t.push('Systemcheck: '+sysF);
-   return t.length?{auff:!!sysF||/reduziert|aufgehoben/.test(S.pressure||''),txt:t.join(' · ')}:null;
+   if(sysF){A.push('Systemcheck: '+sysF);auff=true;}
+   if(vmAuff.length)A.push(vmAuff.length+' Laborwerte auffällig');
+   return A.length?{auff,txt:A.join(' · ')}:null;
  }
- if(k==='REN'){ if(S.vital&&S.vital.puls)return {auff:false,txt:'Ruhepuls '+S.vital.puls+'/min'}; return null; }
- return null;   /* REL und RIS misst dieses Modul nicht — bleibt Anamnese */
+ if(k==='REN'){
+   if(S.vital&&S.vital.puls)A.push('Ruhepuls '+S.vital.puls+'/min');
+   if(vmAuff.length)A.push(vmAuff.length+' Laborwerte auffällig (Energie/Mitochondrien im VM-Track)');
+   return A.length?{auff:false,txt:A.join(' · ')}:null;
+ }
+ /* RELATIONS und RISE misst dieses Modul nicht — bleiben Anamnese und Gespräch. */
+ return null;
 }
 function faktorenBlock(){
  const A=(typeof ANAM!=='undefined'&&ANAM.faktoren)?ANAM.faktoren:null;
