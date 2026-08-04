@@ -504,6 +504,14 @@ main{grid-area:main;overflow-y:auto;padding:26px 30px 60px}
 .screen{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--ink-2)}
 .screen b{color:var(--ink)}
 .test{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line-soft);border-radius:12px;margin-bottom:8px;background:var(--paper)}
+/* Ergebnis färbt die GANZE Kachel — auf einen Blick erfassbar, statt nur den
+   angetippten Knopf. Bewusst getönt und nicht knallig: bei 20 Tests
+   untereinander soll die Liste ruhig bleiben. Linke Kante trägt das Signal. */
+.test.r-pos{background:var(--crit-bg);border-color:var(--crit);box-shadow:inset 3px 0 0 var(--crit)}
+.test.r-neg{background:var(--ok-bg);border-color:var(--ok);box-shadow:inset 3px 0 0 var(--ok)}
+.test.r-unklar{background:var(--warn-bg);border-color:var(--warn);box-shadow:inset 3px 0 0 var(--warn)}
+.test.r-pos .n{color:var(--crit)}
+.test.r-unklar .n{color:var(--warn)}
 .test .info{flex:1;min-width:0}
 .test .n{font-weight:600;font-size:14px}
 .test .meta{font-size:12px;color:var(--muted);margin-top:1px}
@@ -3699,7 +3707,7 @@ function viewBasis(){
   <div class="section"><div class="eyebrow" style="margin-bottom:8px">Beweglichkeit · ROM — Grad eintragen</div>${orthoRomHTML(r)}</div>
   <div class="section"><h3>Provokation — auffällig heißt: der Test reproduziert die Beschwerde</h3>
    ${Object.entries(r.tests).map(([grp,ts])=>`<div class="grouplabel">${grp}</div>
-     ${ts.map((t,i)=>{const key=r.id+'|'+grp+'|'+i;const v=S.marks[key]||'';return `<div class="testwrap"><div class="test">
+     ${ts.map((t,i)=>{const key=r.id+'|'+grp+'|'+i;const v=S.marks[key]||'';return `<div class="testwrap"><div class="test ${v==='+'?'r-pos':v==='-'?'r-neg':v==='o'?'r-unklar':''}">
         <span class="ev ${t[3]}">${t[3]}</span>
         <span class="info"><span class="n">${t[0]}</span><span class="meta">${t[1]} · <span class="badge icd">${t[2]}</span></span></span>
         <span class="marks3">
@@ -6750,7 +6758,7 @@ function viewTestDB(){
   <div class="footnote" style="margin-top:12px">Entspricht der Supabase-Tabelle <b>profiling_tests</b> — dort sind Kategorie, Region, <b>Position</b> (Reihenfolge), Normwert, Evidenz, ICD-10, Quelle und <b>aktiv</b> hinterlegt. Änderungen wirken hier nur in dieser Sitzung; im echten Modul schreibt der Admin in die Datenbank.</div>`;
 }
 function neuroRow(pre,i,x){const key=pre+i, v=S.neuro[key];
- return `<div class="testwrap"><div class="test">
+ return `<div class="testwrap"><div class="test ${v==='flag'?'r-pos':v==='ok'?'r-neg':''}">
    <span class="info"><span class="n">${x[0]}</span></span>
    <span class="marks3">
     <button data-v="+" class="${v==='flag'?'on':''}" onclick="setNeuro('${pre}',${i},'flag')">auffällig</button>
@@ -6814,7 +6822,7 @@ function viewSyscheck(){
     ${open?`<div class="sbb" style="padding-top:10px">
       ${pre==='hk'?sysVitalHTML()+thoraxSVG():pre==='lu'?thoraxSVG():pre==='abd'?abdSVG():''}
       ${items.map((x,i)=>{const key=pre+i, v=S.sys[key];
-      return `<div class="testwrap"><div class="test">
+      return `<div class="testwrap"><div class="test ${v==='flag'?'r-pos':v==='ok'?'r-neg':''}">
         <span class="info"><span class="n">${x[0]}</span></span>
         <span class="marks3">
          <button data-v="+" class="${v==='flag'?'on':''}" onclick="setSys('${pre}',${i},'flag')">auffällig</button>
