@@ -93,6 +93,25 @@ header>*{min-width:0}
 .bb-item.todo .bb-dot{background:var(--warn)} .bb-item.todo{color:var(--warn);font-weight:700}
 .bb-item.flag .bb-dot{background:var(--crit)} .bb-item.flag{color:var(--crit);font-weight:700}
 .bb-v{opacity:.62;font-size:10.5px}
+.bb-more{border:0;background:none;cursor:pointer;padding:3px 9px;border-radius:999px;font:inherit;
+ font-size:11.5px;color:var(--accent);white-space:nowrap;margin-left:2px}
+.bb-more:hover,.bb-more.on{background:var(--green);color:var(--ink)}
+.bb-more b{font-variant-numeric:tabular-nums}
+/* Testbatterie — Vorschlag · Historie · Re-Test */
+.batpanel{margin:-8px 0 16px;padding:12px 14px;border:1px solid var(--line-soft);border-radius:14px;background:var(--paper)}
+.bat-h{font-family:var(--serif);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+ color:var(--muted);margin-bottom:6px;display:flex;align-items:center;gap:7px}
+.bat-ki{font-family:var(--font);font-size:9px;letter-spacing:.08em;padding:1px 6px;border-radius:999px;
+ background:var(--green);color:var(--accent);font-weight:700;cursor:help}
+.bat-row{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:0;cursor:pointer;
+ background:none;padding:7px 8px;border-radius:9px;font:inherit;font-size:13px;color:var(--ink)}
+.bat-row:hover{background:var(--card)}
+.bat-i{width:14px;flex:none;text-align:center;font-size:12px;color:var(--muted)}
+.bat-row.due .bat-i{color:var(--warn)}
+.bat-row.ok .bat-i{color:var(--ok)}
+.bat-n{flex:1;min-width:0}
+.bat-m{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.batadd{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-soft)}
 .bb-hint{margin-left:auto;font-size:11px;font-weight:700;color:var(--warn)}
 .basisbar.flag .bb-hint{color:var(--crit)}
 @media(max-width:700px){.bb-v,.bb-hint{display:none}}
@@ -3091,12 +3110,70 @@ function basisBar(){
  const items=basisStatus();
  const offen=items.filter(x=>x.pflicht&&x.st==='todo').length;
  const flags=items.filter(x=>x.st==='flag');
+ const bat=batterie(), faellig=bat.filter(b=>b.faellig).length;
  return `<div class="basisbar ${flags.length?'flag':(offen?'todo':'')}">
    <span class="bb-lbl">Basis</span>
    ${items.map(x=>`<button class="bb-item ${x.st}" onclick="goto('base','${x.step}')"
      data-tip="${x.n}|${x.st==='todo'?'Noch nicht erhoben — vor der Behandlung klären.':x.st==='idle'?'Nicht erhoben. Nur machen, wenn die Beschwerde es nahelegt.':x.st==='flag'?'Auffälliger Befund — ansehen.':'Erhoben und unauffällig.'}">
      <span class="bb-dot"></span>${x.n}<span class="bb-v">${x.txt}</span></button>`).join('')}
+   <button class="bb-more ${S.batOpen?'on':''}" onclick="toggleBat()"
+     data-tip="Testbatterie|Was ist vorgeschlagen, was wurde wann von wem getestet, was ist erneut fällig.">${S.batOpen?'▾':'▸'} Batterie${faellig?` <b>${faellig}</b>`:''}</button>
    <span class="bb-hint">${flags.length?'⚠ auffälliger Basisbefund':(offen?'Safety vor der Behandlung klären':'')}</span>
+  </div>
+  ${S.batOpen?batteriePanel(bat):''}`;
+}
+function toggleBat(){S.batOpen=!S.batOpen;renderMain();}
+
+/* ============ TESTBATTERIE — Vorschlag · Historie · Re-Test ============
+   Beantwortet drei Fragen auf einen Blick: Was ist vorgeschlagen? Was wurde
+   wann von wem mit welchem Ergebnis getestet? Was ist jetzt erneut fällig?
+   Die Fälligkeit kommt aus GUELTIG (Safety 1 Tag · Ortho 42 Tage · Typologie 365).
+   Der Vorschlag ist im Mockup regelbasiert — im echten Modul liefert ihn die KI
+   aus Risikoprofil + Anamnese. Der Therapeut kann jederzeit ergänzen. */
+function tageHer(t){return Math.floor((Date.now()-t)/86400000);}
+function batEintrag(key,n,katKey,step){
+ const p=PROV[key]; const g=GUELTIG[katKey]||{tage:42};
+ if(!p)return {n,step,key,nie:true,faellig:true,wann:'nie getestet',wer:'',erg:''};
+ const d=tageHer(p.t), faellig=d>=g.tage;
+ return {n,step,key,faellig,alter:d,
+   wann:d===0?'heute':(d<30?`vor ${d} Tg.`:`vor ${Math.round(d/30)} Mon.`),
+   wer:p.by||'', erg:p.erg||''};
+}
+function batterie(){
+ const B=[];
+ /* 1) Immer: Safety — gilt nur für die aktuelle Sitzung */
+ B.push(batEintrag('safety|block','Safety-Screen','saf','safety'));
+ /* 2) Aus dem Risikoprofil / der Anamnese abgeleitet */
+ const anamTxt=[(typeof ANAM!=='undefined')?ANAM.haupt:'',(typeof ANAM!=='undefined')?(ANAM.rotflags||[]).join(' '):''].join(' ').toLowerCase();
+ if(/taub|kribbel|ausstrahl|radikul|schwäch/.test(anamTxt))
+   B.push(batEintrag('neuro|screen','Neuro Mini-Screen','neuro','neuro'));
+ if(/schwindel|hws|nacken|kopfschmerz/.test(anamTxt))
+   B.push(batEintrag('safety|B|3','Obere HWS · Manipulationssicherheit','saf','safety'));
+ if(/bauch|oberbauch|viszeral|verdauung/.test(anamTxt))
+   B.push(batEintrag('sys|screen','Viszeraler Kurz-Screen','sys','sys'));
+ /* 3) Typologie — Grundlage jeder Betrachtung, ändert sich langsam */
+ B.push(batEintrag('typo|somato','Typologie & Haltung','somato','typo'));
+ /* 4) Ortho zur Zielregion, falls gewählt */
+ if(S.region){const r=REGIONS.find(x=>x.id===S.region);
+   if(r)B.push(batEintrag('mark|'+r.id,'Ortho '+r.name,'mark','basis'));}
+ return B;
+}
+function batteriePanel(B){
+ const faellig=B.filter(b=>b.faellig), gueltig=B.filter(b=>!b.faellig);
+ const zeile=b=>`<button class="bat-row ${b.faellig?'due':'ok'}" onclick="goto('base','${b.step}')">
+   <span class="bat-i">${b.nie?'○':(b.faellig?'⟳':'✓')}</span>
+   <span class="bat-n">${b.n}</span>
+   <span class="bat-m">${b.wann}${b.wer?' · '+b.wer:''}${b.erg?' · '+b.erg:''}</span></button>`;
+ return `<div class="batpanel">
+   <div class="bat-h">Vorgeschlagen — aus Anamnese & Risikoprofil
+     <span class="bat-ki" data-tip="Vorschlag|Im Mockup regelbasiert. Im echten Modul schlägt die KI die Batterie aus Risikoprofil + Anamnese vor — der Therapeut kann jederzeit ergänzen.">KI</span></div>
+   ${faellig.length?faellig.map(zeile).join(''):'<div class="kx" style="padding:6px 2px">Nichts fällig.</div>'}
+   ${gueltig.length?`<div class="bat-h" style="margin-top:10px">Noch gültig — kein Re-Test nötig</div>${gueltig.map(zeile).join('')}`:''}
+   <button class="goainfo" style="margin-top:10px" onclick="toggleOpen('batadd')">${tOpen('batadd')?'▾':'▸'} Test selbst ergänzen</button>
+   ${tOpen('batadd')?`<div class="batadd">
+     ${[['safety','Safety'],['basis','Ortho-Screening'],['neuro','Neuro'],['typo','Typologie'],['sys','Systemcheck']]
+       .map(([s,n])=>`<button class="chip sm" onclick="goto('base','${s}')">${n}</button>`).join('')}
+     <div class="kx" style="margin-top:7px">Der Vorschlag ist ein Leitfaden, keine Vorschrift — hier geht es direkt in jeden Bereich.</div></div>`:''}
   </div>`;
 }
 function viewVerlauf(){
