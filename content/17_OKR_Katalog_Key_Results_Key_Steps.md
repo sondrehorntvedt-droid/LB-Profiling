@@ -43,19 +43,24 @@ Aufbau je Zeile: **Region · Struktur/System · KR-Kürzel · Bedeutung · Abrec
 | KNIE | 6 |
 | UNTERSCHENKEL–FUSS | 26 |
 
-### Die Gruppe SYSTEME — beginnt mit den 7 R
+### Die Gruppe SYSTEME — beginnt mit den 7 Faktoren
 
-Das Lindebergs-eigene 7-R-Modell steht **an erster Stelle** des Katalogs:
+⚠ **Nicht verwechseln (Korrektur):** Diese sieben sind die **7 Faktoren für
+Gesundheit & Vitalität** (Fossum/Lindebergs) — **nicht** die „7 R des Trainings"
+(Release, Reset, Reprogram …), die ein eigenes System der Trainingsabteilung sind.
+Die 7 Faktoren werden in der **Anamnese** als Selbsteinschätzung erhoben
+(`A04_sieben_faktoren.js`, VAS 0–10 je Faktor) und stehen hier **an erster Stelle**
+des Key-Result-Katalogs:
 
 | KR | System |
 |---|---|
-| **RLF** | Relief — Schmerzfreiheit / Entlastung |
-| **RNG** | Range — Mobilität / Stabilität / Kraft |
-| **RHY** | Rhythm — Schlaf / Wach / Zyklus / vegetativ |
-| **REG** | Regulation — Stress / ANS / Homöostase |
-| **REN** | Re-Energize — Energie / Mitochondrien |
-| **REL** | Relations — Verbundenheit / Bedeutung |
-| **RIS** | Rise — Lernen / Wachstum / Resilienz |
+| **RLF** | Relief — Wohlbefinden & Schmerzfreiheit |
+| **RNG** | Range — Beweglichkeit & Bewegungsfreiheit |
+| **RHY** | Rhythm — Lebensrhythmus & Erholung |
+| **REG** | Regulation — Selbstregulation & inneres Gleichgewicht |
+| **REN** | Re-Energize — Energie & Vitalität |
+| **REL** | Relations — Soziale Verbindungen & Beziehungen |
+| **RIS** | Rise — Lebenssinn, Motivation & Wachstum |
 
 Danach die Organ-/Funktionssysteme: **BIO** biomechanisch · **POS** postural
 (inkl. **POS-ANT** Anteriorer/Inspirationstyp und **POS-POST** Posteriorer/
