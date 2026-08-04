@@ -111,6 +111,10 @@ header>*{min-width:0}
 .bat-row.ok .bat-i{color:var(--ok)}
 .bat-n{flex:1;min-width:0}
 .bat-m{font-size:11.5px;color:var(--muted);white-space:nowrap}
+/* Abteilungs-Herkunft + auflösbares Kürzel — Befunde sind abteilungsübergreifend */
+.bat-abt{font-size:9.5px;font-weight:700;letter-spacing:.06em;padding:1px 5px;border-radius:999px;
+ background:var(--green);color:var(--accent)}
+.who-k{border-bottom:1px dotted var(--muted);cursor:help;font-weight:700;color:var(--ink-2)}
 .batadd{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-soft)}
 .bb-hint{margin-left:auto;font-size:11px;font-weight:700;color:var(--warn)}
 .basisbar.flag .bb-hint{color:var(--crit)}
@@ -997,8 +1001,25 @@ const ANAM={
  medikamente:['gelegentlich Ibuprofen'],
  rotflags:[],   // aus dem Fragebogen automatisch geprüfte Red-Flag-Fragen
 };
-const PROV={};   /* key → {t, by} — die Herkunft jedes einzelnen Befundes */
-function stamp(key){PROV[key]={t:Date.now(),by:SESSION.therapeut.kuerzel};return key;}
+/* TEAM — Kürzel auflösen. Befunde sind abteilungsübergreifend sichtbar: der
+   Osteopath sieht, was der Physio vor einer Woche getestet hat. Das Kürzel
+   allein genügt dafür nicht — deshalb hier Vollname, Rolle und Abteilung,
+   die per Tooltip am Kürzel hängen. Im echten Modul kommt das aus `profiles`. */
+const TEAM={
+ SH:{name:'Sondre Horntvedt',rolle:'Osteopath · Physiotherapeut · Heilpraktiker',abt:'OST'},
+ AM:{name:'A. Muster',rolle:'Physiotherapeut',abt:'PHY'},
+ KB:{name:'K. Berg',rolle:'Osteopathin',abt:'OST'},
+ DL:{name:'D. Lang',rolle:'Trainer',abt:'TRA'},
+ VM:{name:'V. Mohr',rolle:'Vitalmedizin',abt:'VM'},
+};
+function teamInfo(k){return TEAM[k]||{name:k,rolle:'',abt:''};}
+/* Kürzel mit Tooltip → Vollname · Rolle · Abteilung */
+function whoChip(k,abt){const t=teamInfo(k);
+ return `<span class="who-k" data-tip="${t.name}|${[t.rolle,(abt||t.abt)?'Abteilung '+(abt||t.abt):''].filter(Boolean).join(' · ')}">${k}</span>`;}
+
+const PROV={};   /* key → {t, by, abt} — die Herkunft jedes einzelnen Befundes */
+function stamp(key){PROV[key]={t:Date.now(),by:SESSION.therapeut.kuerzel,
+  abt:({physio:'PHY',osteo:'OST',tra:'TRA',vm:'VM',base:'BASIS'})[S.track]||''};return key;}
 function unstamp(key){delete PROV[key];}
 function prov(key){return PROV[key];}
 
@@ -3069,7 +3090,7 @@ function verlaufTests(id){
 /* Therapeut · Datum eines einzelnen Befundes — genau das, was je Test sichtbar sein soll. */
 function provStamp(key){const p=key&&PROV[key];if(!p)return '';const d=new Date(p.t);
  const ds=('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+String(d.getFullYear()).slice(-2);
- return `${p.by} · ${ds}${veraltet(key)?' · überholt':''}`;}
+ return `${whoChip(p.by,p.abt)}${p.abt?' <span class="bat-abt">'+p.abt+'</span>':''} · ${ds}${veraltet(key)?' · überholt':''}`;}
 function verlaufBereich(b){
  const keys=Object.keys(PROV).filter(k=>b.pre.includes(provKat(k)));
  if(!keys.length)return {...b,count:0};
@@ -3133,11 +3154,11 @@ function toggleBat(){S.batOpen=!S.batOpen;renderMain();}
 function tageHer(t){return Math.floor((Date.now()-t)/86400000);}
 function batEintrag(key,n,katKey,step){
  const p=PROV[key]; const g=GUELTIG[katKey]||{tage:42};
- if(!p)return {n,step,key,nie:true,faellig:true,wann:'nie getestet',wer:'',erg:''};
+ if(!p)return {n,step,key,nie:true,faellig:true,wann:'nie getestet',wer:'',abt:'',erg:''};
  const d=tageHer(p.t), faellig=d>=g.tage;
  return {n,step,key,faellig,alter:d,
    wann:d===0?'heute':(d<30?`vor ${d} Tg.`:`vor ${Math.round(d/30)} Mon.`),
-   wer:p.by||'', erg:p.erg||''};
+   wer:p.by||'', abt:p.abt||teamInfo(p.by).abt, erg:p.erg||''};
 }
 function batterie(){
  const B=[];
@@ -3163,7 +3184,7 @@ function batteriePanel(B){
  const zeile=b=>`<button class="bat-row ${b.faellig?'due':'ok'}" onclick="goto('base','${b.step}')">
    <span class="bat-i">${b.nie?'○':(b.faellig?'⟳':'✓')}</span>
    <span class="bat-n">${b.n}</span>
-   <span class="bat-m">${b.wann}${b.wer?' · '+b.wer:''}${b.erg?' · '+b.erg:''}</span></button>`;
+   <span class="bat-m">${b.wann}${b.abt?` <span class="bat-abt">${b.abt}</span>`:''}${b.wer?' '+whoChip(b.wer,b.abt):''}${b.erg?' · '+b.erg:''}</span></button>`;
  return `<div class="batpanel">
    <div class="bat-h">Vorgeschlagen — aus Anamnese & Risikoprofil
      <span class="bat-ki" data-tip="Vorschlag|Im Mockup regelbasiert. Im echten Modul schlägt die KI die Batterie aus Risikoprofil + Anamnese vor — der Therapeut kann jederzeit ergänzen.">KI</span></div>
@@ -6975,7 +6996,7 @@ function renderSession(){
     deshalb hier an der Patientenzeile statt in der Bereichs-Navigation. */
  el.innerHTML=`<span class="dot"></span> <b>${SESSION.patient.name}${SESSION.patient.alter?' · '+SESSION.patient.alter:''}</b>
   <button class="sesslink" onclick="setTrack('verlauf')" data-tip="Verlauf|Was wurde wann von wem getestet — und was ist durch ein Ereignis überholt.">Verlauf</button>
-  <span class="dot"></span> <span class="who" title="${t.name} — ${t.rolle}. Angemeldet in Lindebergs OS.">${t.kuerzel}</span>
+  <span class="dot"></span> <span class="who" data-tip="${t.name}|${t.rolle} · angemeldet in Lindebergs OS">${t.kuerzel}</span>
   <span title="${d.toLocaleString('de-DE')}">${d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})}</span>
   <span class="sd-detail"><span class="dot"></span> <span${S.region?'':' style="color:var(--muted)"'}>${S.region?REGIONS.find(r=>r.id===S.region).name:'Zielregion offen'}</span></span>
   ${ev?`<span class="dot"></span> <span style="color:var(--warn);font-weight:700" title="Befunde vor dem Ereignis gelten als überholt">⚠ ${ev} Ereignis${ev>1?'se':''}</span>`:''}`;}
