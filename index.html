@@ -115,6 +115,25 @@ header>*{min-width:0}
 .bat-abt{font-size:9.5px;font-weight:700;letter-spacing:.06em;padding:1px 5px;border-radius:999px;
  background:var(--green);color:var(--accent)}
 .who-k{border-bottom:1px dotted var(--muted);cursor:help;font-weight:700;color:var(--ink-2)}
+/* Verlaufstabelle — derselbe Test über Jahre, wie ein Laborverlauf */
+.httwrap{overflow-x:auto;margin-top:4px}
+.htt{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
+.htt th{font-family:var(--serif);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+ color:var(--muted);font-weight:400;padding:6px 9px;text-align:center;white-space:nowrap;
+ border-bottom:1px solid var(--line)}
+.htt th.ht-n,.htt td.ht-n{text-align:left;position:sticky;left:0;background:var(--card);z-index:1;
+ min-width:150px;max-width:190px}
+.htt td{padding:8px 9px;text-align:center;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.htt td.ht-n{font-weight:600;color:var(--ink)}
+.ht-z{border-radius:8px}
+.ht-z.pos{background:var(--crit-bg)} .ht-z.neg{background:var(--ok-bg)} .ht-z.unklar{background:var(--warn-bg)}
+.ht-v{display:block;font-weight:700;font-variant-numeric:tabular-nums}
+.ht-z.pos .ht-v{color:var(--crit)} .ht-z.neg .ht-v{color:var(--ok)} .ht-z.unklar .ht-v{color:var(--warn)}
+.ht-w{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+.ht-leer{color:var(--line)}
+.ht-t{white-space:nowrap}
+.ht-tr{font-size:11px;font-weight:700;color:var(--muted)}
+.ht-tr.up{color:var(--ok)} .ht-tr.down{color:var(--crit)}
 /* ---------- TEST-DATENBANK ---------- */
 .tdb-bar{display:flex;gap:9px;align-items:center;margin-bottom:12px}
 .tdb-q{flex:1;min-width:0;padding:10px 13px;border:1px solid var(--line);border-radius:999px;
@@ -1016,6 +1035,7 @@ tr.vmdet>td{padding:0 8px 12px;background:transparent}
         <button id="tVM" aria-pressed="false" onclick="setTrack('vm')" title="Vitalmedizin">VM</button>
         <span class="tracksep"></span>
         <button id="tGes" aria-pressed="false" onclick="setTrack('gesamt')" title="Abteilungsübergreifende Zusammenfassung — was die anderen wissen müssen">Zusammenfassung</button>
+        <button id="tDB" aria-pressed="false" onclick="setTrack('datenbank')" title="Test-Datenbank — alle Tests mit Beschreibung; mit Admin-Rechten pflegbar">Datenbank</button>
       </div>
     </div>
   </header>
@@ -2899,11 +2919,11 @@ function d2n(k){const d=xDept();return d[k]?d[k].n:0;}
 /* ---------- RENDER ---------- */
 /* Jeder Step deklariert seine Tracks selbst — keine Sonderfälle mehr. */
 function stepsForTrack(){
- if(S.track==='gesamt'||S.track==='verlauf')return [];
+ if(S.track==='gesamt'||S.track==='verlauf'||S.track==='datenbank')return [];
  return STEPS.filter(s=>s.tr&&s.tr.indexOf(S.track)>=0);
 }
-const TRACK_START={base:'safety',physio:'ov-phys',osteo:'ov-osteo',tra:'ov-tra',vm:'vm-kreis',gesamt:'gesamt',verlauf:'verlauf'};
-const TRACK_ZIEL={base:'Ziel ≤ 15 Min',physio:'Ziel 20–30 Min',osteo:'Ziel ≤ 45 Min',tra:'Ziel ≤ 60 Min',vm:'Laborbefunde',gesamt:'Übergabe',verlauf:'wer · was · wann'};
+const TRACK_START={base:'safety',physio:'ov-phys',osteo:'ov-osteo',tra:'ov-tra',vm:'vm-kreis',gesamt:'gesamt',verlauf:'verlauf',datenbank:'atlas'};
+const TRACK_ZIEL={base:'Ziel ≤ 15 Min',physio:'Ziel 20–30 Min',osteo:'Ziel ≤ 45 Min',tra:'Ziel ≤ 60 Min',vm:'Laborbefunde',gesamt:'Übergabe',verlauf:'wer · was · wann',datenbank:'alle Tests'};
 /* Die Verlauf-Rail springt in die Bereiche — nach Herkunfts-Status eingefärbt. */
 function railVerlauf(){
  return `<div class="railgrp">Test-Historie</div>`+VERLAUF_BEREICHE.map(b=>{
@@ -3003,6 +3023,7 @@ function renderMainInner(){
  const m=document.getElementById('main');
  if(S.track==='gesamt')return m.innerHTML=viewGesamt();
  if(S.track==='verlauf')return m.innerHTML=viewVerlauf();
+ if(S.track==='datenbank')return m.innerHTML=viewTestDB();
  if(S.step==='safety')return m.innerHTML=viewSafety();
  if(S.step==='typo')return m.innerHTML=viewTypo();
  if(S.step==='basis')return m.innerHTML=viewBasis();
@@ -3278,6 +3299,68 @@ function batteriePanel(B){
      <div class="kx" style="margin-top:7px">Der Vorschlag ist ein Leitfaden, keine Vorschrift — hier geht es direkt in jeden Bereich.</div></div>`:''}
   </div>`;
 }
+/* ============ TEST-VERLAUF ÜBER DIE ZEIT ============
+   Wie in der Labormedizin: derselbe Test über Jahre nebeneinander, damit man
+   sieht, ob es besser oder schlechter wird — mit Datum, Ergebnis und wer
+   getestet hat. PROV hält nur den letzten Stand; HIST hält die Reihe.
+   Im echten Modul kommt sie aus `profiling_befund` (je Sitzung ein Datensatz). */
+const HIST={};
+function histAdd(key,n,kat,t,erg,by,abt,wert){
+ (HIST[key]=HIST[key]||{n,kat,reihe:[]}).reihe.push({t,erg,by,abt,wert});}
+function histDemo(){
+ if(Object.keys(HIST).length)return;
+ const J=86400000, T=Date.now();
+ const A=(k,n,kat,punkte)=>punkte.forEach(p=>histAdd(k,n,kat,T-p[0]*J,p[1],p[2],p[3],p[4]));
+ A('mark|schulter|Jobe','Jobe / Empty-Can','ortho',[
+   [790,'auffällig','AM','PHY'],[540,'auffällig','AM','PHY'],[190,'unklar','KB','OST'],[7,'o. B.','KB','OST']]);
+ A('orom|schulter|ARO','Schulter Außenrotation','ortho',[
+   [790,'',' AM','PHY',35],[540,'','AM','PHY',42],[190,'','KB','OST',52],[7,'','KB','OST',58]]);
+ A('neuro|ULNT','ULNT Medianus','neuro',[
+   [790,'auffällig','AM','PHY'],[190,'o. B.','KB','OST'],[7,'o. B.','KB','OST']]);
+ A('saf|B3','Obere HWS · Sharp-Purser','safety',[
+   [540,'o. B.','AM','PHY'],[190,'o. B.','KB','OST'],[7,'o. B.','KB','OST']]);
+ A('sys|hk0','Herzauskultation','sys',[
+   [790,'o. B.','VM','VM'],[190,'auffällig','VM','VM'],[7,'o. B.','VM','VM']]);
+}
+function histDatum(t){const d=new Date(t);
+ return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+String(d.getFullYear()).slice(-2);}
+function histKlasse(e){return /auffällig/i.test(e)?'pos':/unklar|grenz/i.test(e)?'unklar':/o\. ?B\.|frei|negativ/i.test(e)?'neg':'';}
+function histTabelle(){
+ histDemo();
+ const keys=Object.keys(HIST); if(!keys.length)return '';
+ /* Alle Zeitpunkte einsammeln und auf Sitzungen (Tagesgenauigkeit) verdichten */
+ const tage=[...new Set(keys.flatMap(k=>HIST[k].reihe.map(r=>new Date(r.t).toDateString())))]
+   .map(d=>new Date(d).getTime()).sort((a,b)=>b-a);
+ const spalten=tage.slice(0,8);
+ const zelle=(k,tag)=>{
+   const r=HIST[k].reihe.find(x=>new Date(x.t).toDateString()===new Date(tag).toDateString());
+   if(!r)return `<td class="ht-leer">—</td>`;
+   const txt=r.wert!=null?r.wert+'°':r.erg;
+   return `<td class="ht-z ${histKlasse(r.erg)}">
+     <span class="ht-v">${txt}</span>
+     <span class="ht-w">${whoChip((r.by||'').trim(),r.abt)}</span></td>`;};
+ /* Trend aus der Reihe: bei Zahlen die Richtung, bei Befunden die Verbesserung */
+ const trend=k=>{const R=HIST[k].reihe.slice().sort((a,b)=>a.t-b.t);
+   if(R.length<2)return '';
+   const a=R[0],b=R[R.length-1];
+   if(a.wert!=null&&b.wert!=null){const d=b.wert-a.wert;
+     return d>0?`<span class="ht-tr up">▲ +${d}°</span>`:d<0?`<span class="ht-tr down">▼ ${d}°</span>`:`<span class="ht-tr">→</span>`;}
+   const rang=e=>/auffällig/i.test(e)?2:/unklar/i.test(e)?1:0;
+   const d=rang(b.erg)-rang(a.erg);
+   return d<0?`<span class="ht-tr up">▲ besser</span>`:d>0?`<span class="ht-tr down">▼ schlechter</span>`:`<span class="ht-tr">→ gleich</span>`;};
+ return `<div class="section"><div class="rowhead"><div class="grouplabel" style="margin:0">Verlauf über die Zeit</div>
+    <span class="badge icd" style="margin-left:auto">${keys.length} Tests · ${spalten.length} Sitzungen</span></div>
+   <div class="httwrap"><table class="htt">
+     <thead><tr><th class="ht-n">Test</th>${spalten.map(t=>`<th>${histDatum(t)}</th>`).join('')}<th class="ht-t">Trend</th></tr></thead>
+     <tbody>${keys.map(k=>`<tr>
+       <td class="ht-n">${HIST[k].n}</td>
+       ${spalten.map(t=>zelle(k,t)).join('')}
+       <td class="ht-t">${trend(k)}</td></tr>`).join('')}</tbody>
+   </table></div>
+   <div class="footnote" style="margin-top:8px">Neueste Sitzung links. <b>▲</b> = Verbesserung gegenüber der ersten Messung. Kürzel = wer getestet hat (rübergehen zeigt den Namen), daneben die Abteilung. Im echten Modul kommt die Reihe aus den gespeicherten Befunden je Sitzung.</div>
+  </div>`;
+}
+
 function viewVerlauf(){
  const bs=VERLAUF_BEREICHE.map(b=>({b,rows:verlaufTests(b.id)}));
  const total=bs.reduce((a,x)=>a+x.rows.length,0);
@@ -3286,6 +3369,8 @@ function viewVerlauf(){
  return `<div class="eyebrow">Modulweit</div><h1 class="h1">Verlauf</h1>
 
   ${gesEreignisse()}
+
+  ${histTabelle()}
 
   <div class="section"><div class="rowhead"><div class="grouplabel" style="margin:0">Erhoben</div>
     <span class="badge icd" style="margin-left:auto">${total} Tests${posTotal?` · ${posTotal} auffällig`:''}</span></div>
@@ -7156,12 +7241,12 @@ function renderDock(){
 
 /* ---------- ACTIONS ---------- */
 function setTrack(t){S.track=t;
- [['tBase','base'],['tPhysio','physio'],['tOsteo','osteo'],['tTra','tra'],['tVM','vm'],['tGes','gesamt'],['tVerl','verlauf']]
+ [['tBase','base'],['tPhysio','physio'],['tOsteo','osteo'],['tTra','tra'],['tVM','vm'],['tGes','gesamt'],['tVerl','verlauf'],['tDB','datenbank']]
    .forEach(([id,k])=>{const el=document.getElementById(id); if(el)el.setAttribute('aria-pressed',t===k);});
  document.getElementById('target').textContent=TRACK_ZIEL[t]||'';
  /* Schritt behalten, wenn er zum Track gehört — sonst auf den Startschritt.
     Ersetzt die alte Kaskade aus Sonderfällen (war die Quelle zweier Bugs). */
- const gueltig=t==='gesamt'?['gesamt']:stepsForTrack().map(s=>s.id);
+ const gueltig=t==='gesamt'?['gesamt']:t==='datenbank'?['atlas']:t==='verlauf'?['verlauf']:stepsForTrack().map(s=>s.id);
  if(!S.step||gueltig.indexOf(S.step)<0)S.step=TRACK_START[t];
  renderRail();renderMain();renderDock()}
 /* setSafe (pauschales Block-Urteil) ist entfallen — Blöcke leiten sich jetzt aus den
