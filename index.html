@@ -764,8 +764,15 @@ tr.vmdet>td{padding:0 8px 12px;background:transparent}
 .vmdet-gen{margin-top:7px;font-size:12px}
 .dnares{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--accent-bg,var(--card));border:1px solid var(--accent);font-size:12px;line-height:1.5}
 .dnagt{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-variant-numeric:tabular-nums}
-.goaphase{margin-bottom:16px}
-.goaph-h{display:flex;align-items:center;gap:10px;margin:18px 0 8px;padding:8px 12px;background:var(--paper);border-radius:10px}
+.goaphase{margin-bottom:28px}
+/* Der Kopf trug dieselbe Flaeche wie eine Befundzeile (beide --paper, beide rund)
+   und las sich als deren Geschwister statt als Ebene darueber. Jetzt: Marcellus wie
+   jede andere Ueberschrift, durchgezogene Ink-Linie, und sticky — die Position muss
+   waehrend der Arbeit sichtbar bleiben, sonst weiss man bei „Vorlauftest" nicht,
+   ob man im Stehen oder im Sitzen ist. */
+.goaph-h{display:flex;align-items:baseline;gap:12px;position:sticky;top:0;z-index:3;
+ margin:0 0 4px;padding:15px 0 7px;background:var(--bg);border-bottom:1px solid var(--ink)}
+.goaph-h b{font-family:var(--serif);font-size:19px;font-weight:400;letter-spacing:.02em}
 .goaph-h b{font-size:16.5px;font-weight:700;letter-spacing:-.01em}
 .goaph-h .kx{margin-left:2px}
 .goaph-no{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;flex:none}
@@ -873,6 +880,13 @@ tr.vmdet>td{padding:0 8px 12px;background:transparent}
 /* Befundübersicht im Dock — räumlich statt tabellarisch */
 .dockfig{margin:8px 0 4px;padding:6px 4px;background:var(--paper);border-radius:6px}
 .dockfig svg{width:100%;max-width:118px;display:block;margin:0 auto}
+.freewrap.short{display:flex;gap:4px;align-items:center}
+.freewrap.short .osbfree{flex:1;min-width:0}
+.freewrap.short .fmic{flex:0 0 auto;padding:3px 7px;font-size:12px;line-height:1.2}
+/* Eine Spalte, die man hinunterlesen kann: Ziffer offen · Haken o.B. · Punkt Befund */
+.gdot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block;margin:auto}
+.gtick{color:var(--line);font-size:11px;font-weight:400}
+.goaitem.auff .gn{font-weight:700;color:var(--ink)}
 .dockfig .figsil{color:var(--line)}
 .dockfig.leer .figsil{color:var(--line-soft)}
 .dockfig.leer svg{opacity:.35}
@@ -898,10 +912,17 @@ tr.vmdet>td{padding:0 8px 12px;background:transparent}
 /* Ergebnis in EINER festen Spalte — sonst wandert es mit der Länge des Testnamens und die Lage
    liest sich nicht als Bogen. „offen" macht Undokumentiertes sichtbar (Doku-Standard bei 30+ Therapeuten). */
 .goamain .gn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.gres,.gopen{flex:0 0 42%;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:10px}
+.gres{flex:0 1 auto;max-width:46%;margin-left:auto;padding-left:14px;text-align:right;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* „OFFEN" belegte 42% der Zeilenbreite, um nichts zu sagen — der Testname wurde
+   dadurch auf ~21 Zeichen gekuerzt und verlor genau den Klammerzusatz, der ihn
+   von seinem Zwilling unterscheidet („Vorlauftest im Sitzen (mit Differenzierung)").
+   Der offene Zustand steht jetzt in der Nummernspalte. */
+.gopen{display:none}
+.gx{display:none}
 .gres{font-size:12px;font-weight:600;color:var(--accent)}
 .gopen{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);opacity:.5}
-@media(max-width:620px){.gres,.gopen{flex-basis:38%}}
+
 .gres+.gx,.gopen+.gx{margin-left:8px}
 /* Vegetative Verknüpfung: Zeile = Indikation, aufklappbar die Bahn (Plexus/Parasympathikus/Projektion). */
 .ansrow{border-bottom:1px dashed var(--line-soft)}
@@ -4292,7 +4313,7 @@ const OSBEFUND=[
  {grp:'Bauch & Thorax',pos:'Rückenlage',t:[
    {id:'bauchlisten',l:'Local Listening — Zugrichtung',opt:['nach kranial','nach kaudal','rechter Oberbauch','linker Oberbauch','rechter Unterbauch','linker Unterbauch','periumbilikal','kein Zug']},
    {id:'bauchquad',l:'Quadrantenpalpation — druckdolent',opt:['RUQ · Leber/Galle','LUQ · Magen/Milz','RLQ · Zökum/Appendix','LLQ · Sigma','periumbilikal','unauffällig']},
-   {id:'thorax',l:'Thorax · Inlet · Zwerchfell',opt:['Inlet restriktiv li','Inlet restriktiv re','Sternum restriktiv','Rippen inspir. fixiert','Rippen exspir. fixiert'],side:1},
+   {id:'thorax',l:'Thorax · Inlet · Zwerchfell',opt:['Inlet restriktiv li','Inlet restriktiv re','Sternum restriktiv','Rippen inspir. fixiert','Rippen exspir. fixiert','Zwerchfellschenkel hyperton li','Zwerchfellschenkel hyperton re'],side:1},
  ]},
  {grp:'Myofaszial · Bauch / Becken / Bein',pos:'Rückenlage',t:[
    {id:'wt-rueck',l:'Myofaszialer Hypertonus',wt:1,myo:1,regs:['RUMPF','BECKEN','HUEFTE','KNIE','FUSS'],only:['RUMPF|DIA-T','RUMPF|OM-MM','RUMPF|M-QL','BECKEN|M-ILI','BECKEN|M-PSO','BECKEN|M-ILP','BECKEN|M-OBT','BECKEN|MM-GLU','BECKEN|DIA-P','HUEFTE|MM-QUA','HUEFTE|M-SART','HUEFTE|M-TENS','HUEFTE|TIT','HUEFTE|MM-ADD','HUEFTE|M-HAM','KNIE|M-POP','FUSS|M-TIB','FUSS|MM-PER','FUSS|PLF','FUSS|MM-GAS','FUSS|M-SOL']},
@@ -4636,8 +4657,11 @@ function osbField(fld,hideL){const f=(S.osb||{})[fld.id]||{},active=osbActive(fl
     ${fld.num?`<input class="osbnum" type="number" step="0.1" inputmode="decimal" placeholder="${fld.num}" value="${f.num||''}" oninput="osbNum('${fld.id}',this.value)">`:''}
     ${fld.side?`<span class="sidesel">${['L','R','bds'].map(s=>`<button class="${f.side===s?'on':''}" onclick="osbSide('${fld.id}','${s}')">${s}</button>`).join('')}</span>`:''}
     ${fld.free?(fld.long
-      ?`<div class="freewrap"><textarea class="osbfree long" id="fx-${fld.id}" rows="3" placeholder="${fld.free}" oninput="osbFree('${fld.id}',this.value)">${(f.free||'').replace(/</g,'&lt;')}</textarea><button class="fmic" id="fm-${fld.id}" onclick="fieldMic('${fld.id}')" data-tip="Diktieren|Spricht direkt in dieses Feld. Chrome erforderlich.">🎙 Diktieren</button></div>`
-      :`<input class="osbfree" placeholder="${fld.free}" value="${(f.free||'').replace(/"/g,'&quot;')}" oninput="osbFree('${fld.id}',this.value)">`):''}
+      ?`<div class="freewrap"><textarea class="osbfree long" id="fx-${fld.id}" rows="3" placeholder="${fld.free}" oninput="osbFree('${fld.id}',this.value)">${(f.free||'').replace(/</g,'&lt;')}</textarea><button class="fmic" id="fm-${fld.id}" onclick="fieldMic('${fld.id}')" data-ruhe="🎙 Diktieren" data-tip="Diktieren|Spricht direkt in dieses Feld. Chrome erforderlich.">🎙 Diktieren</button></div>`
+      /* Auch kurze Freitextfelder brauchen das Mikrofon: der Therapeut hat bei
+         der Palpation beide Hände am Patienten — Kontakt lösen und tippen kostet
+         mehr als der Eintrag wert ist. Vorher trug nur `long` ein Mikro. */
+      :`<div class="freewrap short"><input class="osbfree" id="fx-${fld.id}" placeholder="${fld.free}" value="${(f.free||'').replace(/"/g,'&quot;')}" oninput="osbFree('${fld.id}',this.value)"><button class="fmic" id="fm-${fld.id}" onclick="fieldMic('${fld.id}')" data-ruhe="🎙" data-tip="Diktieren|Spricht direkt in dieses Feld. Chrome erforderlich.">🎙</button></div>`):''}
    </div>
  </div>`;}
 function osbTwinBwsRip(){
@@ -4966,7 +4990,8 @@ function viewOsteo(){
     ?`<div class="goabody">${flds.map(f=>osbRender(f,flds.length===1)).join('')}<button class="goainfo" onclick="toggleGoaInfo('${t.id}')">${S.goaInfo[t.id]?'▾':'▸'} Wie geht der Test?</button>${S.goaInfo[t.id]?info:''}${vb}</div>`
     :`<div class="goabody">${info}${vb}</div>`;
   const mark=r?`<span class="gres">${r}</span>`:(flds.length?'<span class="gopen">offen</span>':'');
-  return `<div class="goaitem ${st}"><button class="goamain" onclick="toggleGoaHow('${t.id}')"><span class="goanum">${num}</span><span class="gn" title="${t.n.replace(/"/g,'&quot;')}">${t.n}</span>${dokBadge(dokArt('goa',t.id))}${zuletztChip(t.id)}${mark}<span class="gx">${open?'▾':'▸'}</span></button>${body}</div>`;};
+  const glyph=st==='auff'?'<span class="gdot"></span>':st==='ok'?'<span class="gtick">\u2713</span>':num;
+  return `<div class="goaitem ${st}"><button class="goamain" onclick="toggleGoaHow('${t.id}')"><span class="goanum">${glyph}</span><span class="gn" title="${t.n.replace(/"/g,'&quot;')}">${t.n}</span>${dokBadge(dokArt('goa',t.id))}${zuletztChip(t.id)}${mark}<span class="gx">${open?'▾':'▸'}</span></button>${body}</div>`;};
  const extra=(f)=>{const open=S.goaHow[f.id],n=osbActive(f.id)?wtEntries(f).length:0;
   return `<div class="goaitem ${n?'has':''}"><button class="goamain" onclick="toggleGoaHow('${f.id}')"><span class="goanum">+</span><span class="gn">${f.l}</span>${n?`<span class="gfind">${n}</span>`:''}<span class="gx">${open?'▾':'▸'}</span></button>${open?`<div class="goabody">${osbField(f)}</div>`:''}</div>`;};
  const tail=(ph)=>{const rest=[];OSBEFUND.filter(g=>g.pos===ph).forEach(g=>g.t.forEach(f=>{if(!claimed[f.id])rest.push(f);}));
@@ -7801,8 +7826,10 @@ function fieldMic(fid){
  if(fRec&&fRecId===fid){try{fRec.stop()}catch(e){}return;}
  if(fRec){try{fRec.stop()}catch(e){}}
  fRec=new SR();fRecId=fid;fRec.lang='de-DE';fRec.continuous=true;fRec.interimResults=false;
- fRec.onstart=()=>{const b=document.getElementById('fm-'+fid);if(b){b.classList.add('rec');b.textContent='● Zuhören …';}};
- fRec.onend=()=>{const b=document.getElementById('fm-'+fid);if(b){b.classList.remove('rec');b.textContent='🎙 Diktieren';}fRec=null;fRecId=null;};
+ fRec.onstart=()=>{const b=document.getElementById('fm-'+fid);
+  if(b){b.classList.add('rec');b.textContent=b.dataset.ruhe==='🎙'?'●':'● Zuhören …';}};
+ fRec.onend=()=>{const b=document.getElementById('fm-'+fid);
+  if(b){b.classList.remove('rec');b.textContent=b.dataset.ruhe||'🎙 Diktieren';}fRec=null;fRecId=null;};
  /* Bei Fehler MUSS der Zeiger freigegeben werden — sonst blockiert ein toter
     Recognition-Zeiger jedes weitere Diktat und die App wirkt eingefroren. */
  fRec.onerror=()=>{const b=document.getElementById('fm-'+fid);if(b)b.textContent='Mikrofon ✗';
