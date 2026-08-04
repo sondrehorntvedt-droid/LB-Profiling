@@ -115,6 +115,16 @@ header>*{min-width:0}
 .bat-abt{font-size:9.5px;font-weight:700;letter-spacing:.06em;padding:1px 5px;border-radius:999px;
  background:var(--green);color:var(--accent)}
 .who-k{border-bottom:1px dotted var(--muted);cursor:help;font-weight:700;color:var(--ink-2)}
+/* Wegweiser nach dem Sprung aus der Batterie — nennt den Vorschlag und macht
+   klar, dass die volle Routine darunter frei wählbar bleibt. */
+.fokusbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:9px 14px;
+ border:1px solid var(--accent-soft);background:var(--green);border-radius:999px;font-size:12.5px}
+.fokusbar b{color:var(--ink)}
+.fb-l{font-family:var(--serif);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.fb-r{color:var(--muted);font-size:11.5px}
+.fb-x{margin-left:auto;border:0;background:none;color:var(--muted);cursor:pointer;font-size:17px;line-height:1;padding:0 2px}
+.fb-x:hover{color:var(--ink)}
+@media(max-width:700px){.fb-r{display:none}}
 /* Verlaufstabelle — derselbe Test über Jahre, wie ein Laborverlauf */
 .httwrap{overflow-x:auto;margin-top:4px}
 .htt{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
@@ -3201,6 +3211,26 @@ function verlaufBereich(b){
  return {...b,count:keys.length,last,bys,alt};
 }
 function goto(track,step){setTrack(track); if(step){S.step=step; renderRail();renderMain();renderDock();}}
+/* Aus der Batterie in den Bereich springen: Der Therapeut sieht die VOLLE
+   Routine des Bereichs — der vorgeschlagene Test ist darin nur hervorgehoben.
+   Vorschlag als Wegweiser, nicht als Scheuklappe. */
+function gotoTest(step,name){
+ S.fokus={step,name,t:Date.now()};
+ goto('base',step);
+ setTimeout(()=>{const el=document.querySelector('#main .fokus-treffer')||document.querySelector('#main .fokusbar');
+   if(el)el.scrollIntoView({block:'center',behavior:'smooth'});},60);
+}
+function fokusWeg(){S.fokus=null;renderMain();}
+/* Banner im Zielbereich: nennt den Vorschlag und macht klar, dass der Rest
+   der Routine frei wählbar darunter steht. */
+function fokusBar(){
+ const f=S.fokus; if(!f||f.step!==S.step)return '';
+ return `<div class="fokusbar">
+   <span class="fb-l">Aus der Batterie</span>
+   <b>${f.name}</b>
+   <span class="fb-r">Die vollständige Routine dieses Bereichs steht darunter — frei wählbar.</span>
+   <button class="fb-x" onclick="fokusWeg()" aria-label="Hinweis schließen">×</button></div>`;
+}
 
 /* ============ BASIS-STATUS IN DER ABTEILUNG ============
    Die Basistests sind kein Pflicht-Vorlauf mehr, sondern ein ZUSTAND, den
@@ -3236,7 +3266,7 @@ function basisBar(){
  const bat=batterie(), faellig=bat.filter(b=>b.faellig).length;
  return `<div class="basisbar ${flags.length?'flag':(offen?'todo':'')}">
    <span class="bb-lbl">Basis</span>
-   ${items.map(x=>`<button class="bb-item ${x.st}" onclick="goto('base','${x.step}')"
+   ${items.map(x=>`<button class="bb-item ${x.st}" onclick="gotoTest('${x.step}','${x.n}')"
      data-tip="${x.n}|${x.st==='todo'?'Noch nicht erhoben — vor der Behandlung klären.':x.st==='idle'?'Nicht erhoben. Nur machen, wenn die Beschwerde es nahelegt.':x.st==='flag'?'Auffälliger Befund — ansehen.':'Erhoben und unauffällig.'}">
      <span class="bb-dot"></span>${x.n}<span class="bb-v">${x.txt}</span></button>`).join('')}
    <button class="bb-more ${S.batOpen?'on':''}" onclick="toggleBat()"
@@ -3283,7 +3313,7 @@ function batterie(){
 }
 function batteriePanel(B){
  const faellig=B.filter(b=>b.faellig), gueltig=B.filter(b=>!b.faellig);
- const zeile=b=>`<button class="bat-row ${b.faellig?'due':'ok'}" onclick="goto('base','${b.step}')">
+ const zeile=b=>`<button class="bat-row ${b.faellig?'due':'ok'}" onclick="gotoTest('${b.step}','${(b.n||'').replace(/'/g,"\\'")}')">
    <span class="bat-i">${b.nie?'○':(b.faellig?'⟳':'✓')}</span>
    <span class="bat-n">${b.n}</span>
    <span class="bat-m">${b.wann}${b.abt?` <span class="bat-abt">${b.abt}</span>`:''}${b.wer?' '+whoChip(b.wer,b.abt):''}${b.erg?' · '+b.erg:''}</span></button>`;
@@ -3578,7 +3608,7 @@ function viewSafety(){
  const stat=(st,b)=>st==='flag'?'⛔ auffällig':st==='ok'?'✓ o. B.':st==='na'?'nicht indiziert'
    :st==='teil'?`${b.tests.filter((t,i)=>S.safetyT[b.k+'|'+i]).length}/${b.tests.length}`:'offen';
  const alt=provVeraltet().filter(x=>/^(saf|bone)\|/.test(x.k));
- return `<div class="eyebrow">Schritt 1 · nur bei Bedarf</div><h1 class="h1">Safety First</h1>
+ return `${fokusBar()}<div class="eyebrow">Schritt 1 · nur bei Bedarf</div><h1 class="h1">Safety First</h1>
   ${letztesEreignisObj()?`<button class="safebar flag" style="width:100%;text-align:left;cursor:pointer" onclick="goto('verlauf')"><b>⚠ Ereignis „${letztesEreignisObj().n}" — betrifft das ganze Modul.</b> Reaktivierung & Testhistorie → <b>Verlauf ▶</b></button>`:''}
   ${alt.length?`<div class="safebar flag"><b>⚠ ${alt.length} Safety-Befund${alt.length>1?'e':''} nicht mehr gültig.</b>
     ${alt[0].v.grund==='ereignis'?`Erhoben vor „${alt[0].v.e.n}".`:'Safety gilt nur für die aktuelle Sitzung.'}
@@ -3774,7 +3804,7 @@ function howtoRow(vk,name,howtoOverride){
 function viewBasis(){
  if(!S.region){
   const groups=[...new Set(REGIONS.map(r=>r.group))];
-  return `<div class="eyebrow">Schritt 2</div><h1 class="h1">Betroffene Region wählen</h1>
+  return `${fokusBar()}<div class="eyebrow">Schritt 2</div><h1 class="h1">Betroffene Region wählen</h1>
    <div class="regionpick">
      <div class="bonefig" style="margin:0">${regionFigure()}</div>
      <div>
@@ -6671,7 +6701,7 @@ function viewTypo(){
  const som=S.somato&&SOMATO.find(x=>x.k===S.somato);
  const pos=S.posture&&POSTURE.find(x=>x.k===S.posture);
  const trip=somatoTriplet();
- return `<div class="eyebrow">Schritt 4 · Inspektion im Stehen</div><h1 class="h1">Typologie & Haltung</h1>
+ return `${fokusBar()}<div class="eyebrow">Schritt 4 · Inspektion im Stehen</div><h1 class="h1">Typologie & Haltung</h1>
   <div class="typorow">
    <div><div class="grouplabel" style="margin-top:0">Somatotyp <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)">· Sheldon</span></div>
     <div class="chips">${SOMATO.map(s=>`<button class="chip" aria-pressed="${S.somato===s.k}" onclick="setSomato('${s.k}')">${s.k}</button>`).join('')}</div>
@@ -6914,7 +6944,7 @@ function viewSyscheck(){
          <button data-v="-" class="${v==='ok'?'on':''}" onclick="setSys('${pre}',${i},'ok')">o.&nbsp;B.</button></span></div>
        ${howtoRow('sys|'+key,x[0],x[1])}</div>`;}).join('')}</div>`:''}
    </div>`;};
- return `<div class="eyebrow">Basis · optional</div><h1 class="h1">Systemcheck</h1>
+ return `${fokusBar()}<div class="eyebrow">Basis · optional</div><h1 class="h1">Systemcheck</h1>
   <div class="soundbox" style="margin-bottom:12px"><div style="font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--accent);margin-bottom:4px">🩺 WANN & WOZU?</div>
    Der Systemcheck fragt: <b>Ist es überhaupt ein Bewegungsproblem — oder steckt ein Organsystem dahinter?</b> Er ist <b>kein Routine-Schritt</b> (selten nötig), aber im Verdachtsfall entscheidend. Auffälliges → <b>ärztliche Abklärung</b>, nicht behandeln.<br>
    Überschneidungen mit Safety (Nierenlager, Carotis, AAA) und Neuro (Pupillen) sind gewollt — hier stehen sie im Zusammenhang der Systemuntersuchung.</div>
@@ -6938,7 +6968,7 @@ function viewNeuro(){
      <span class="chev">▶</span></button>
     ${open?`<div class="sbb" style="padding-top:6px">${body}</div>`:''}
    </div>`;};
- return `<div class="eyebrow">Schritt 3 · Ganzkörper</div><h1 class="h1">Neurologisches Screening</h1>
+ return `${fokusBar()}<div class="eyebrow">Schritt 3 · Ganzkörper</div><h1 class="h1">Neurologisches Screening</h1>
   ${flag?`<div class="safebar flag" style="margin-bottom:14px"><b>${flag} ${flag>1?'auffällige':'auffälliger'} Neuro-Befund${flag>1?'e':''}</b> — fließt ins Profil.</div>`:''}
   ${NEUROSECS.map(([t,p])=>block(t,p)).join('')}
   <div class="footnote">Auffälliges fließt automatisch ins Profil (Dock). Referenz: <a class="src" href="#">Neuro_Referenz</a>.</div>`;
