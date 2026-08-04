@@ -115,6 +115,12 @@ header>*{min-width:0}
 .bat-abt{font-size:9.5px;font-weight:700;letter-spacing:.06em;padding:1px 5px;border-radius:999px;
  background:var(--green);color:var(--accent)}
 .who-k{border-bottom:1px dotted var(--muted);cursor:help;font-weight:700;color:var(--ink-2)}
+/* Dokumentationspflicht — leise, aber vor dem Test sichtbar */
+.dokb{font-size:9px;letter-spacing:.06em;padding:2px 7px;border-radius:999px;white-space:nowrap;
+ cursor:help;flex:none;margin-left:8px;font-weight:700}
+.dokb.pf{background:var(--green);color:var(--accent)}
+.dokb.au{background:transparent;color:var(--muted);border:1px dashed var(--line);font-weight:400}
+@media(max-width:760px){.dokb.au{display:none}}
 /* 7 Faktoren — Selbsteinschätzung gegen objektiven Befund */
 .fktab{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;margin-top:4px}
 .fktab th{font-family:var(--serif);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;
@@ -3968,7 +3974,7 @@ function viewBasis(){
    ${Object.entries(r.tests).map(([grp,ts])=>`<div class="grouplabel">${grp}</div>
      ${ts.map((t,i)=>{const key=r.id+'|'+grp+'|'+i;const v=S.marks[key]||'';return `<div class="testwrap"><div class="test ${v==='+'?'r-pos':v==='-'?'r-neg':v==='o'?'r-unklar':''}">
         <span class="ev ${t[3]}">${t[3]}</span>
-        <span class="info"><span class="n">${t[0]}</span><span class="meta">${t[1]} · <span class="badge icd">${t[2]}</span></span></span>
+        <span class="info"><span class="n">${t[0]}</span><span class="meta">${t[1]} · <span class="badge icd">${t[2]}</span></span></span>${dokBadge(true)}
         <span class="marks3">
           <button data-v="+" class="${v==='+'?'on':''}" onclick="mark('${key}','+')">auffällig</button>
           <button data-v="o" class="${v==='o'?'on':''}" onclick="mark('${key}','o')">unklar</button>
@@ -4726,6 +4732,50 @@ const GOAV={
  'bl-segm':{mit:'<b>Region</b> TLÜ als Schlüsselzone, Zwerchfellcrura an L1–L3, Psoas, QL, Niere. <b>Etage</b> T12–L3 — hier entspringen die unteren Splanchnici und liegt der Übergang zwischen thorakaler und lumbaler Mechanik.',ket:'<b>Der TLÜ ist die meistbelastete Übergangszone</b>: Wechsel der Facettenstellung, Ansatz der Crura, Durchtritt der Splanchnici, Auflage der Niere. Ein Befund hier hat fast immer eine viszerale oder respiratorische Mitkomponente. <b>Referral:</b> T12/L1 zieht in die Leiste und über den Beckenkamm — wird regelmäßig für ISG gehalten.',arzt:'<b>Verweisen bei</b> Nachtschmerz, Gewichtsverlust, Tumoranamnese, Fieber, plötzlichem Schmerz nach Bagatelltrauma bei Osteoporose (Sinterungsfraktur) → <b>Hausarzt / Orthopädie</b>, Bildgebung.'},
 };
 
+/* ============ DOKUMENTATIONSPFLICHT ============
+   Grundsatz (Sondre, 04.08.2026): Nicht jeder Test muss dokumentiert werden.
+   Der Aufwand darf den Nutzen nicht übersteigen — sonst verpufft die Tiefe im
+   Arbeitsalltag.
+
+   PFLICHT   — das Ergebnis ändert eine Entscheidung ODER muss rechtlich
+               belegt sein. Auch ein „o. B." wird dokumentiert.
+   BEI AUFF. — der Test steuert die AUFMERKSAMKEIT. Ist er unauffällig, wird
+               nichts eingetragen; nur die Abweichung wird festgehalten.
+
+   Beispiel Global Listening: bleibt in der Routine (jeder Therapeut macht ihn),
+   aber sein „unauffällig" ändert nichts — also keine Dokumentation. */
+const DOK_PFLICHT=new Set([
+ /* SAFETY — vollständig pflichtig: Dass geprüft wurde, muss belegt sein.
+    „nicht indiziert (n. i.)" gilt dabei als dokumentiert. */
+ 'safety:*',
+ /* Osteo-Routine — nur was eine Entscheidung trägt */
+ 'si-sotohall',   /* Thoracic Outlet — Gefäß/Nerv, sicherheitsrelevant */
+ 'rl-zink',       /* Zink-Muster — kompensiert/nicht kompensiert steuert das Vorgehen */
+ 'rl-thorax',     /* Inlet/Zwerchfell — Abfluss, trägt die Ketten */
+ 'si-viszscreen', /* Murphy — viszerale Weiche */
+ 'rl-kopf',       /* Kiefer/Schädel — Weiche ins CMD-Modul */
+ /* Kraniell/Viszeral: die Kernbefunde */
+ 'kran:k-sbs','kran:k-oa',
+ /* Kiefer: Richtungsentscheidung + Funktionskern */
+ 'kiefer:ki-richtung','kiefer:ki-oeffnung',
+ /* Pädiatrie: Red Flags sind immer pflichtig */
+ 'paed:p-akut','paed:p-gedeih','paed:p-struk','paed:p-schutz',
+]);
+/* Ortho-Provokationstests der GEWÄHLTEN Region sind pflichtig — sie sind der
+   Grund, warum die Region untersucht wird. Neuro nur bei Red-Flag-Gruppen. */
+function dokPflicht(art,id){
+ if(art==='safety')return true;
+ if(art==='ortho')return true;                 /* nur die gewählte Region wird gezeigt */
+ if(art==='neuro')return /umn|red/i.test(id||'');
+ return DOK_PFLICHT.has(id);
+}
+/* Anzeige-Kürzel an der Testzeile */
+function dokBadge(pflicht){
+ return pflicht
+  ? `<span class="dokb pf" data-tip="Dokumentationspflichtig|Das Ergebnis ändert eine Entscheidung oder muss belegt sein — auch ein unauffälliger Befund wird eingetragen.">Doku</span>`
+  : `<span class="dokb au" data-tip="Nur bei Auffälligkeit|Dieser Test steuert die Aufmerksamkeit. Ist er unauffällig, wird nichts eingetragen — das spart Zeit, ohne Information zu verlieren.">nur bei Auff.</span>`;
+}
+
 /* ---------- VIDEO-REGISTRY ----------
    Je Test ein kurzes Video (10–20 s), das die Ausführung zeigt. Der Text sagt WAS,
    das Video zeigt WIE — zusammen ersetzen sie die Einweisung am Patienten.
@@ -4800,7 +4850,7 @@ function viewOsteo(){
     ?`<div class="goabody">${flds.map(f=>osbRender(f,flds.length===1)).join('')}<button class="goainfo" onclick="toggleGoaInfo('${t.id}')">${S.goaInfo[t.id]?'▾':'▸'} Wie geht der Test?</button>${S.goaInfo[t.id]?info:''}${vb}</div>`
     :`<div class="goabody">${info}${vb}</div>`;
   const mark=r?`<span class="gres">${r}</span>`:(flds.length?'<span class="gopen">offen</span>':'');
-  return `<div class="goaitem ${r?'has':''}"><button class="goamain" onclick="toggleGoaHow('${t.id}')"><span class="goanum">${num}</span><span class="gn" title="${t.n.replace(/"/g,'&quot;')}">${t.n}</span>${mark}<span class="gx">${open?'▾':'▸'}</span></button>${body}</div>`;};
+  return `<div class="goaitem ${r?'has':''}"><button class="goamain" onclick="toggleGoaHow('${t.id}')"><span class="goanum">${num}</span><span class="gn" title="${t.n.replace(/"/g,'&quot;')}">${t.n}</span>${dokBadge(dokPflicht('goa',t.id))}${mark}<span class="gx">${open?'▾':'▸'}</span></button>${body}</div>`;};
  const extra=(f)=>{const open=S.goaHow[f.id],n=osbActive(f.id)?wtEntries(f).length:0;
   return `<div class="goaitem ${n?'has':''}"><button class="goamain" onclick="toggleGoaHow('${f.id}')"><span class="goanum">+</span><span class="gn">${f.l}</span>${n?`<span class="gfind">${n}</span>`:''}<span class="gx">${open?'▾':'▸'}</span></button>${open?`<div class="goabody">${osbField(f)}</div>`:''}</div>`;};
  const tail=(ph)=>{const rest=[];OSBEFUND.filter(g=>g.pos===ph).forEach(g=>g.t.forEach(f=>{if(!claimed[f.id])rest.push(f);}));
@@ -4810,9 +4860,15 @@ function viewOsteo(){
  return `<div class="eyebrow">Schritt 3 · Osteo</div>
   <div class="rowhead"><h1 class="h1" style="margin:0">Osteopathische Routine</h1><span class="badge" style="margin-left:auto">${summ.length} Befund${summ.length===1?'':'e'}</span></div>
 
-  ${GOA.map((p,pi)=>{const dok=p.t.filter(t=>res((GOAF[t.id]||[]).map(osbFld).filter(Boolean))).length;
-    const soll=p.t.filter(t=>(GOAF[t.id]||[]).length).length;
-    return `<div class="goaphase"><div class="goaph-h"><span class="goaph-no">${pi+1}</span><b>${p.ph}</b>${soll?`<span class="phprog"><b>${dok}</b>/${soll} dokumentiert</span>`:''}</div>${p.t.map((t,ti)=>item(t,ti+1)).join('')}${tail(p.ph)}</div>`;}).join('')}
+  ${GOA.map((p,pi)=>{
+    /* Der Zähler zählt nur PFLICHTIGE Tests — sonst suggeriert er, dass jeder
+       Test dokumentiert werden müsste. Befunde aus 'nur bei Auffälligkeit'
+       werden zusätzlich ausgewiesen, gehen aber nicht ins Soll ein. */
+    const pflicht=p.t.filter(t=>(GOAF[t.id]||[]).length&&dokPflicht('goa',t.id));
+    const dok=pflicht.filter(t=>res((GOAF[t.id]||[]).map(osbFld).filter(Boolean))).length;
+    const extra=p.t.filter(t=>!dokPflicht('goa',t.id)&&res((GOAF[t.id]||[]).map(osbFld).filter(Boolean))).length;
+    const soll=pflicht.length;
+    return `<div class="goaphase"><div class="goaph-h"><span class="goaph-no">${pi+1}</span><b>${p.ph}</b>${(soll||extra)?`<span class="phprog">${soll?`<b>${dok}</b>/${soll} pflichtig`:''}${extra?`${soll?' · ':''}<b>${extra}</b> Befund${extra>1?'e':''}`:''}</span>`:''}</div>${p.t.map((t,ti)=>item(t,ti+1)).join('')}${tail(p.ph)}</div>`;}).join('')}
 
   ${(()=>{const h=viszHinweise(),w=ansWege();if(!h.length&&!w.length)return '';
     const flags=w.filter(x=>x.flag);
@@ -7018,7 +7074,7 @@ function viewTestDB(){
 }
 function neuroRow(pre,i,x){const key=pre+i, v=S.neuro[key];
  return `<div class="testwrap"><div class="test ${v==='flag'?'r-pos':v==='ok'?'r-neg':''}">
-   <span class="info"><span class="n">${x[0]}</span></span>
+   <span class="info"><span class="n">${x[0]}</span>${dokBadge(dokPflicht('neuro',pre))}</span>
    <span class="marks3">
     <button data-v="+" class="${v==='flag'?'on':''}" onclick="setNeuro('${pre}',${i},'flag')">auffällig</button>
     <button data-v="-" class="${v==='ok'?'on':''}" onclick="setNeuro('${pre}',${i},'ok')">o.&nbsp;B.</button></span></div>
@@ -7082,7 +7138,7 @@ function viewSyscheck(){
       ${pre==='hk'?sysVitalHTML()+thoraxSVG():pre==='lu'?thoraxSVG():pre==='abd'?abdSVG():''}
       ${items.map((x,i)=>{const key=pre+i, v=S.sys[key];
       return `<div class="testwrap"><div class="test ${v==='flag'?'r-pos':v==='ok'?'r-neg':''}">
-        <span class="info"><span class="n">${x[0]}</span></span>
+        <span class="info"><span class="n">${x[0]}</span>${dokBadge(false)}</span>
         <span class="marks3">
          <button data-v="+" class="${v==='flag'?'on':''}" onclick="setSys('${pre}',${i},'flag')">auffällig</button>
          <button data-v="-" class="${v==='ok'?'on':''}" onclick="setSys('${pre}',${i},'ok')">o.&nbsp;B.</button></span></div>
