@@ -115,6 +115,24 @@ header>*{min-width:0}
 .bat-abt{font-size:9.5px;font-weight:700;letter-spacing:.06em;padding:1px 5px;border-radius:999px;
  background:var(--green);color:var(--accent)}
 .who-k{border-bottom:1px dotted var(--muted);cursor:help;font-weight:700;color:var(--ink-2)}
+/* Entscheidungs-Dock: drei Fragen, die zur Behandlung führen */
+.entblock{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.ent{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;cursor:pointer;
+ border:1px solid var(--line);background:var(--card);border-radius:13px;padding:11px 13px;font:inherit}
+.ent:hover{border-color:var(--accent-soft)}
+.ent-nr{flex:none;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;
+ font-size:11px;font-weight:700;background:var(--bg);color:var(--muted);margin-top:1px}
+.ent-txt{display:flex;flex-direction:column;min-width:0;gap:1px}
+.ent-f{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-family:var(--serif)}
+.ent-a{font-size:14.5px;line-height:1.25;color:var(--ink)}
+.ent-s{font-size:11.5px;color:var(--muted);line-height:1.45}
+.ent.ja{background:var(--ok-bg);border-color:var(--ok)} .ent.ja .ent-nr{background:var(--ok);color:#fff} .ent.ja .ent-a{color:var(--ok)}
+.ent.nein,.ent.stopp{background:var(--crit-bg);border-color:var(--crit)}
+.ent.nein .ent-nr,.ent.stopp .ent-nr{background:var(--crit);color:#fff}
+.ent.nein .ent-a,.ent.stopp .ent-a{color:var(--crit)}
+.ent.warn{background:var(--warn-bg);border-color:var(--warn)} .ent.warn .ent-nr{background:var(--warn);color:#fff} .ent.warn .ent-a{color:var(--warn)}
+.ent.ok{background:var(--green);border-color:var(--accent-soft)} .ent.ok .ent-nr{background:var(--accent);color:#0E1919}
+.dikn{color:var(--accent);font-size:15px;line-height:0}
 /* Wegweiser nach dem Sprung aus der Batterie — nennt den Vorschlag und macht
    klar, dass die volle Routine darunter frei wählbar bleibt. */
 .fokusbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:9px 14px;
@@ -1055,7 +1073,7 @@ tr.vmdet>td{padding:0 8px 12px;background:transparent}
   <main id="main"></main>
 
   <aside class="dock">
-    <div class="dock-h"><div class="eyebrow">Profil · Diktat</div></div>
+    <div class="dock-h"><div class="eyebrow">Entscheidung</div></div>
     <div class="dock-body" id="dock"></div>
   </aside>
 </div>
@@ -1117,7 +1135,7 @@ function prov(key){return PROV[key];}
 const GUELTIG={
  saf:{tage:1,n:'Safety',warum:'Gilt nur für die aktuelle Sitzung — ob wir heute behandeln dürfen, sagt ein alter Befund nicht.'},
  bone:{tage:1,n:'Frakturscreen',warum:'Wie Safety.'},
- cad:{tage:42,n:'CAD-Risikofaktor',warum:'Infekt, Bagatelltrauma und neuer Kopfschmerz sind Momentaufnahmen — nach 6 Wochen neu erfragen.'},
+ cad:{tage:42,n:'Gefäßrisiko HWS',warum:'Infekt, Bagatelltrauma und neuer Kopfschmerz sind Momentaufnahmen — nach 6 Wochen neu erfragen.'},
  mark:{tage:42,n:'Ortho-Befund',warum:'Befund der laufenden Behandlungsserie.'},
  neuro:{tage:42,n:'Neuro',warum:'Befund der laufenden Behandlungsserie.'},
  sat:{tage:42,n:'Satellit'},map:{tage:42,n:'Somatische Dysfunktion'},
@@ -1203,7 +1221,7 @@ const FRAKTURREGEL={
    DISSEKTION: Riss in der Gefäßwand. Jung, Frauen früher, Migräne, Infekt, Bagatelltrauma.
    ARTERIOSKLEROSE: Plaque/Stenose. Alt, Rauchen, Lipide, Diabetes.
    ⚠ Die klassischen Gefäßrisikofaktoren verhalten sich bei der Dissektion INVERS:
-     CAD-Patienten haben SELTENER Hypercholesterinämie und Übergewicht als Vergleichspersonen.
+     Patienten mit Dissektion haben SELTENER Hypercholesterinämie und Übergewicht als Vergleichspersonen.
      Wer beides in einen Topf wirft, sucht beim Falschen nach dem Falschen.
    ⚠ KEIN validierter Score — die Faktoren erhöhen die Vortestwahrscheinlichkeit, entscheiden nichts.
 
@@ -1217,7 +1235,7 @@ const RISIKO_TYP={
 const CAD_RISIKO=[
  /* ---- DISSEKTION ---- */
  {id:'alter',typ:'diss',g:'Demografie',n:'Alter etwa 30–50',e:'A',von:'anam',
-  d:'Altersgipfel der Dissektion im Mittel <b>~44 Jahre</b>. CAD ist die häufigste Schlaganfallursache bei unter 45-Jährigen — bei Älteren dominiert die Arteriosklerose. <b>Auch der Anteil der Vertebralis-Dissektion ist bei Jüngeren am höchsten</b> und sinkt mit dem Alter zugunsten der Carotis. Für die HWS-Manipulation ist genau die Vertebralis die relevante.'},
+  d:'Altersgipfel der Dissektion im Mittel <b>~44 Jahre</b>. Die Dissektion der Halsschlagader ist die häufigste Schlaganfallursache bei unter 45-Jährigen — bei Älteren dominiert die Arteriosklerose. <b>Auch der Anteil der Vertebralis-Dissektion ist bei Jüngeren am höchsten</b> und sinkt mit dem Alter zugunsten der Carotis. Für die HWS-Manipulation ist genau die Vertebralis die relevante.'},
  {id:'frau_jung',typ:'diss',g:'Demografie',n:'Frau, jünger als ~45',e:'A',von:'anam',
   d:'<b>Insgesamt sind mehr Männer betroffen</b> (57 % vs. 43 %) — <b>aber Frauen erkranken rund 5 Jahre früher</b> (42,5 vs. 47,5 J.). „Die jüngsten Patienten waren überwiegend Frauen, die ältesten Männer." Im jungen Altersband kehrt sich das Verhältnis um. Zusätzlich bei Frauen häufiger: <b>Mehrfachdissektionen</b> (18 % vs. 10 %) und <b>Tinnitus</b> (16 % vs. 8 %).'},
  {id:'migraene',typ:'diss',g:'Anamnese',n:'Migräne — besonders mit Aura',e:'B',von:'anam',
@@ -1276,7 +1294,7 @@ const SAFETY=[
   ],
   regel:'<b>Positiv oder unsicher ⇒ keine Manipulation, keine Belastung, Bildgebung/Abklärung.</b>'},
 
- {k:'B',t:'Obere HWS — Manipulationssicherheit (ZAD/CAD)',w:'vor jeder HWS-Manipulation · nach HWS-Trauma · Kopfschmerz/Schwindel/neurologische Symptome',
+ {k:'B',t:'Obere HWS — Manipulationssicherheit (Gefäßrisiko)',w:'vor jeder HWS-Manipulation · nach HWS-Trauma · Kopfschmerz/Schwindel/neurologische Symptome',
   frage:'Dürfen wir an der HWS manipulieren?',
   risiko:true,
   hinweis:'<b>Zwei verschiedene Fragen — nicht verwechseln:</b> Das <b>Risikoprofil</b> sagt, wie wahrscheinlich eine Dissektion bei diesem Menschen überhaupt ist. <b>5D+3N</b> sagt, ob gerade eine <b>läuft</b>. Das eine erhöht den Verdacht, das andere ist der Notfall.',
@@ -1304,7 +1322,7 @@ const SAFETY=[
     pos:'Auffällig: Schwindel, Nystagmus, Übelkeit, vegetative Reaktion.',e:'C',q:'READ §1'},
   ],
   warnung:'<b>KEINE provokativen Endrange-Gefäßtests.</b> Rotation/Extension bis zum Anschlag vermeiden — Safety ist <b>Ausschluss, nicht Provokation</b>. Die alten Vertebralis-Tests haben keine belegte Aussagekraft und bergen selbst Risiko.',
-  regel:'<b>Positiv oder unsicher ⇒ keine HWS-HVLA, ärztliche Abklärung.</b> Bei ZAD/CAD-Verdacht: <b>sofort</b> — das ist ein Notfall.'},
+  regel:'<b>Positiv oder unsicher ⇒ keine HWS-HVLA, ärztliche Abklärung.</b> Bei ZAD/Verdacht auf Dissektion: <b>sofort</b> — das ist ein Notfall.'},
 
  {k:'C',t:'Neuro Red-Flag Mini-Screen',w:'neuer/ungewöhnlicher Kopfschmerz · Ataxie · progrediente Schwäche/Taubheit · Gangstörung · Blasen-/Mastdarmstörung',
   frage:'Gibt es ein neurologisches Warnzeichen?',
@@ -3127,7 +3145,7 @@ function safetyDictation(){
  if(bones.length)p.push(`Frakturscreen ${bones.map(b=>boneFinding(b.id)).join(', ')}.`);
  const cad=cadAktiv();
  if(cad.length){const st=cadStark();
-  p.push(`CAD-Risikoprofil: ${cad.map(r=>r.n.replace(/ —.*/,'')).join(', ')}${st.length>=2?' — mehrere starke Faktoren, Vortestwahrscheinlichkeit erhöht':''}.`);}
+  p.push(`Gefäßrisiko HWS (Dissektionsrisiko vor Manipulation): ${cad.map(r=>r.n.replace(/ —.*/,'')).join(', ')}${st.length>=2?' — mehrere starke Faktoren, Vortestwahrscheinlichkeit erhöht':''}.`);}
  if(fl.length)p.push(`Safety auffällig: ${fl.map(x=>x.t.n+(x.side?' '+SIDE_LBL[x.side]:'')).join(', ')} → keine Manipulation, Abklärung.`);
  else{const done=SAFETY.filter(b=>safeBlock(b)==='ok').length, na=SAFETY.filter(b=>safeBlock(b)==='na').length;
   if(done+na===SAFETY.length)p.push('Safety o. B.'+(na?` (${na} ${na===1?'Block':'Blöcke'} nicht indiziert)`:'')+'.');}
@@ -3169,7 +3187,7 @@ function verlaufTests(id){
  if(id==='safety'){
   SAFETY.forEach(b=>b.tests.forEach((t,i)=>{const kk=b.k+'|'+i,v=S.safetyT[kk];if(v)R.push({n:t.n,s:v==='flag'?'pos':'neg',key:'saf|'+kk});}));
   safeBones().forEach(b=>R.push({n:'Frakturverdacht '+(b.name||b.id),s:'pos',key:'bone|'+b.id}));
-  cadAktiv().forEach(r=>R.push({n:'CAD-Risiko: '+r.n.replace(/ —.*/,''),s:'pos',key:'cad|'+r.id}));
+  cadAktiv().forEach(r=>R.push({n:'Gefäßrisiko HWS: '+r.n.replace(/ —.*/,''),s:'pos',key:'cad|'+r.id}));
  } else if(id==='ortho'){
   Object.keys(S.marks).forEach(k=>{const v=S.marks[k];if(!v)return;const pp=k.split('|');const r=REGIONS.find(x=>x.id===pp[0]);const t=r&&r.tests[pp[1]]&&r.tests[pp[1]][+pp[2]];R.push({n:(t?t[0]:k)+(r?' · '+r.name:''),s:v==='+'?'pos':v==='o'?'unklar':'neg',key:'mark|'+k});});
  } else if(id==='neuro'){
@@ -7176,7 +7194,7 @@ function renderDockVerlauf(){
    Frage: Was kann bei DIESER Behandlung schiefgehen — und was folgt daraus?
    Nicht: Wie gesund ist der Patient langfristig (das ist der VM-Track).
    WICHTIG: rein abgeleitet. Nichts wird hier eingegeben — alles kommt aus Safety-Modul,
-   CAD-Risikokatalog, Neuro-/Systemcheck, Vitalwerten, Befunden und (später) der Anamnese.
+   Gefäßrisiko-Katalog, Neuro-/Systemcheck, Vitalwerten, Befunden und (später) der Anamnese.
    Bis zu 80% der Patienten mit akutem Kreuzschmerz haben mindestens eine rote Flagge, aber
    unter 1% eine ernste Pathologie — ein einzelner schwacher Punkt eskaliert deshalb nicht. */
 function riskProfile(){
@@ -7191,12 +7209,12 @@ function riskProfile(){
  const bones=(typeof safeBones==='function')?safeBones():[];
  if(bones.length){hits.push({t:'Frakturverdacht',d:bones.map(b=>b.name||b.id).join(', '),c:'rot'});klaeren=true;}
 
- /* 3 — CAD-Risikoprofil (eigener Katalog, teils automatisch aus Labor/Genetik) */
+ /* 3 — Gefäßrisiko HWS (eigener Katalog, teils automatisch aus Labor/Genetik) */
  const cad=(typeof cadAktiv==='function')?cadAktiv():[];
  const cadS=(typeof cadStark==='function')?cadStark():[];
  if(cad.length){
   const schwer=cadS.length>=2;
-  hits.push({t:'CAD-Risikoprofil',d:cad.map(r=>r.n.replace(/ —.*/,'')).join(', ')+(schwer?' — mehrere starke Faktoren':''),c:schwer?'rot':'orange'});
+  hits.push({t:'Gefäßrisikoprofil HWS',d:cad.map(r=>r.n.replace(/ —.*/,'')).join(', ')+(schwer?' — mehrere starke Faktoren':''),c:schwer?'rot':'orange'});
   if(schwer)mod=true;
  }
 
@@ -7243,7 +7261,7 @@ function riskCard(){const r=riskProfile();
    ${r.hits.length?`<div class="riskfac">${r.hits.map(h=>`<span class="rf"><span class="dot ${h.c}"></span><b>${h.t}</b> — ${h.d}</span>`).join('')}</div>`:''}
    ${r.offen.length?`<div class="riskoffen">Noch nicht erhoben: ${r.offen.join(' · ')} <button class="rlink" onclick="goto('base','safety')">→ Basisuntersuchung</button></div>`:''}
    ${r.mods.length?`<div class="kx" style="margin-top:5px">${r.mods.join(' · ')}</div>`:''}
-   <div class="kx" style="margin-top:6px;opacity:.75">Entsteht aus Safety, CAD-Profil, Neuro, Systemcheck, Vitalwerten und Befunden — nichts wird hier separat eingetragen. Anamnese-Faktoren folgen über die Schnittstelle.</div>
+   <div class="kx" style="margin-top:6px;opacity:.75">Entsteht aus Safety, Gefäßrisiko, Neuro, Systemcheck, Vitalwerten und Befunden — nichts wird hier separat eingetragen. Anamnese-Faktoren folgen über die Schnittstelle.</div>
  </div>`;}
 function renderDock(){
  if(S.track==='verlauf')renderDockVerlauf();
@@ -7251,22 +7269,74 @@ function renderDock(){
  else if(S.track==='vm')renderDockVM();
  else if(S.track==='tra')renderDockTRA();
  else {
-  const d=document.getElementById('dock');
-  const auto=[safetyDictation(),typoDictation(),dictationText(),osbDiktat(),mapDictation()].filter(Boolean).join(' ');
-  d.innerHTML=`
-  <div class="profcard"><div class="eyebrow" style="margin-bottom:8px">Live-Befund</div>${summaryKV()}</div>
-  <div class="eyebrow" style="margin:4px 0 6px">Diktat</div>
-  <div class="dictation-out profcard">${auto?`<span class="hl">${auto}</span>`:'<span class="empty">Befund erscheint hier, sobald Tests markiert sind.</span>'}${S.dictate?'<br><br>'+S.dictate:''}</div>
-  <div class="dictate">
-    <textarea id="dtext" placeholder="Freitext diktieren oder tippen…" oninput="S.dictate=this.value">${S.dictate}</textarea>
-    <div class="drow">
-      <button class="mic" id="mic" onclick="toggleMic()"><span class="rd"></span><span id="micl">Diktieren</span></button>
-      <button class="btn" onclick="copyDictate()">Kopieren</button>
-    </div>
-  </div>`;
+  document.getElementById('dock').innerHTML=dockEntscheidung();
  }
- const dk=document.getElementById('dock');
- if(dk)dk.insertAdjacentHTML('afterbegin',riskCard());
+}
+
+/* ============ DAS DOCK BEANTWORTET DIE BEHANDLUNGSENTSCHEIDUNG ============
+   Grundsatz: Ein Test hat nur dann Wert, wenn er eine Entscheidung verändert.
+   Deshalb ist das Dock keine Befundliste, sondern die Kette
+   1) Dürfen wir behandeln?  2) Was behandeln wir?  3) Wie intensiv?
+   Die Rohbefunde stehen darunter — aufklappbar, nicht im Weg. */
+function entscheidung(){
+ const flags=safeFlagged(), bones=safeBones();
+ const geprueft=SAFETY.filter(b=>['ok','na'].indexOf(safeBlock(b))>=0).length;
+ const alleGeprueft=geprueft===SAFETY.length;
+ const cad=(typeof cadStark==='function')?cadStark():[];
+ const neuroF=neuroFlagged(), sysF=sysFlagged();
+
+ /* 1 — Dürfen wir behandeln? */
+ let d1={k:'offen',t:'Sicherheit noch offen',s:geprueft+'/'+SAFETY.length+' Blöcke geprüft',go:'safety'};
+ if(flags.length||bones.length)
+   d1={k:'nein',t:'Nicht ohne Abklärung',
+       s:[bones.length?bones.length+'× Frakturverdacht':'',flags.length?flags.length+' auffälliger Sicherheitsbefund':''].filter(Boolean).join(' · '),go:'safety'};
+ else if(alleGeprueft)
+   d1={k:'ja',t:'Behandlung frei',s:'Alle Sicherheitsblöcke geprüft, ohne Befund',go:'safety'};
+
+ /* 2 — Was behandeln wir? */
+ const r=S.region?REGIONS.find(x=>x.id===S.region):null;
+ const pos=positives();
+ let d2={k:pos.length?'ok':'offen',
+   t:r?r.name+(S.side?' '+S.side:''):'Zielregion offen',
+   s:S.struct?S.struct+(pos.length?' · '+pos.length+' positiv':''):(pos.length?pos.length+' positive Tests — Struktur noch offen':'Noch kein positiver Test'),
+   go:'basis'};
+
+ /* 3 — Wie intensiv?  Leitet sich aus Sicherheit, Gefäßrisiko, Neuro und Stadium ab. */
+ let d3={k:'ok',t:'Volle Belastung möglich',s:'Keine dämpfenden Faktoren'};
+ const daempfer=[];
+ if(cad.length)daempfer.push('Gefäßrisiko HWS');
+ if(neuroF)daempfer.push('neurologisch auffällig');
+ if(sysF)daempfer.push('systemisch auffällig');
+ if(S.stage==='akut')daempfer.push('akutes Stadium');
+ if(flags.length||bones.length)
+   d3={k:'stopp',t:'Erst abklären',s:'Sicherheitsbefund offen — keine Manipulation, keine Belastungsprobe'};
+ else if(daempfer.length)
+   d3={k:'warn',t:daempfer.indexOf('Gefäßrisiko HWS')>=0?'Keine HWS-Manipulation':'Reduziert dosieren',s:daempfer.join(' · ')};
+ else if(!alleGeprueft)
+   d3={k:'offen',t:'Dosierung noch offen',s:'Sicherheit zuerst klären'};
+ return {d1,d2,d3};
+}
+function dockEntscheidung(){
+ const E=entscheidung();
+ const auto=[safetyDictation(),typoDictation(),dictationText(),osbDiktat(),mapDictation()].filter(Boolean).join(' ');
+ const karte=(nr,frage,d)=>'<button class="ent '+d.k+'" '+(d.go?'onclick="gotoTest(\''+d.go+'\',\''+frage+'\')"':'style="cursor:default"')+'>'
+   +'<span class="ent-nr">'+nr+'</span>'
+   +'<span class="ent-txt"><span class="ent-f">'+frage+'</span>'
+   +'<b class="ent-a">'+d.t+'</b><span class="ent-s">'+d.s+'</span></span></button>';
+ return '<div class="entblock">'
+   +karte(1,'Dürfen wir behandeln?',E.d1)
+   +karte(2,'Was behandeln wir?',E.d2)
+   +karte(3,'Wie intensiv?',E.d3)
+   +'</div>'
+   +'<button class="goainfo" onclick="toggleOpen(\'dockdet\')">'+(tOpen('dockdet')?'▾':'▸')+' Befund im Detail</button>'
+   +(tOpen('dockdet')?'<div class="profcard" style="margin-top:6px">'+summaryKV()+'</div>'+riskCard():'')
+   +'<button class="goainfo" onclick="toggleOpen(\'dockdik\')">'+(tOpen('dockdik')?'▾':'▸')+' Diktat'+((auto||S.dictate)?' <span class="dikn">•</span>':'')+'</button>'
+   +(tOpen('dockdik')
+     ? '<div class="dictation-out profcard">'+(auto?'<span class="hl">'+auto+'</span>':'<span class="empty">Befund erscheint hier, sobald Tests markiert sind.</span>')+(S.dictate?'<br><br>'+S.dictate:'')+'</div>'
+       +'<div class="dictate"><textarea id="dtext" placeholder="Freitext diktieren oder tippen…" oninput="S.dictate=this.value">'+S.dictate+'</textarea>'
+       +'<div class="drow"><button class="mic" id="mic" onclick="toggleMic()"><span class="rd"></span><span id="micl">Diktieren</span></button>'
+       +'<button class="btn" onclick="copyDictate()">Kopieren</button></div></div>'
+     : '');
 }
 
 /* ---------- ACTIONS ---------- */
