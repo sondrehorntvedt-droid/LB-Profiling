@@ -420,6 +420,20 @@ tr.dnadet td{padding:0 8px 10px;background:transparent}
 .vtile input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .vtile .rr{display:flex;align-items:center;gap:4px}
 .vtile .rr input{text-align:center;min-width:0}
+/* Vitalwert-Feld mit eigenen Stufen-Knöpfen — die Browser-Pfeile sind zu klein
+   und starten bei 1; diese starten beim typischen Ausgangswert (RR 120/80). */
+.vnum{display:inline-flex;align-items:stretch;gap:0;border:1px solid var(--line);border-radius:10px;
+ background:var(--card);overflow:hidden;min-width:0;flex:1}
+.vnum input{border:0!important;background:none!important;text-align:center;min-width:0;width:100%;
+ padding:8px 2px;font-family:inherit;font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink);
+ -moz-appearance:textfield}
+.vnum input::-webkit-outer-spin-button,.vnum input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.vnum input:focus{outline:none}
+.vnum:focus-within{border-color:var(--accent)}
+.vstep{border:0;background:var(--paper);color:var(--muted);cursor:pointer;font-size:16px;line-height:1;
+ padding:0 12px;flex:none;font-family:inherit;user-select:none}
+.vstep:hover{background:var(--green);color:var(--accent)}
+.vstep:active{background:var(--accent);color:#0E1919}
 .vtile.wide{grid-column:span 2}
 @media (max-width:520px){.vtile.wide{grid-column:span 1}}
 .vsrc{font-size:8px;font-weight:800;border:1px solid var(--line);border-radius:3px;padding:0 3px;color:var(--accent)}
@@ -2640,6 +2654,29 @@ function xDepsAktiv(){const set=new Set();
      universellen Normwert (stark alters- & methodenabhängig) → bewusst ohne Ampel. */
 const VITAL_LAB=['CRP hochsensitiv','25-OH-Vitamin D','Homocystein','Omega-3-Index'];
 function setVital(k,v){S.vital[k]=v;v!==''&&v!=null?stamp('vital|'+k):unstamp('vital|'+k);renderMain();renderDock();}
+/* Vitalwert-Stepper: startet beim typischen Ausgangswert statt bei 0/1.
+   Wichtig: das Feld wird NICHT vorbelegt — ein nie gemessener Wert darf nicht
+   als Messwert im Befund stehen. Erst der Klick setzt den Startwert. */
+const VITAL_START={rrSys:120,rrDia:80,puls:70,hrv:50,groesse:175,gewicht:75};
+const VITAL_GRENZ={rrSys:[60,260],rrDia:[30,160],puls:[30,220],hrv:[0,200],groesse:[50,230],gewicht:[2,300]};
+function vitalStep(k,d){
+ const cur=S.vital[k], start=VITAL_START[k]||0, g=VITAL_GRENZ[k]||[0,999];
+ let v=(cur===''||cur==null)?start:Math.round(Number(cur))+d;
+ if(isNaN(v))v=start;
+ v=Math.min(g[1],Math.max(g[0],v));
+ setVital(k,String(v));
+}
+/* Zahlenfeld mit eigenen, gut treffbaren Stufen-Knöpfen. */
+function vitalNum(k,ph){
+ const st=VITAL_START[k]||'';
+ return `<span class="vnum">
+   <button class="vstep" tabindex="-1" onclick="vitalStep('${k}',-1)" aria-label="weniger">−</button>
+   <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="${ph||st}"
+     value="${S.vital[k]!==undefined?S.vital[k]:''}"
+     oninput="setVital('${k}',this.value.replace(/[^0-9]/g,''))">
+   <button class="vstep" tabindex="-1" onclick="vitalStep('${k}',1)" aria-label="mehr">+</button>
+  </span>`;
+}
 function vBMI(){const h=+S.anthro.h,w=+S.anthro.w; if(!h||!w)return null; return w/Math.pow(h/100,2);}
 /* WHO-Klassifikation. Bewusst mit Vorbehalt: bei muskulösem/mesomorphem Bau überschätzt
    der BMI das Risiko — deshalb steht der Hinweis direkt daneben. */
@@ -2675,9 +2712,9 @@ function gesVital(){
    ${tile('BMI',bmi?bmi.toFixed(1).replace('.',','):'—','',vBMIStat(bmi),bmi?'Norm 18,5 – 24,9':'braucht Größe + Gewicht','ber.')}
    ${tile('Körperfett',a.bodyFat?nfmt(+a.bodyFat):'—','%','',a.bodyFat?'':'aus dem Scan','Scan')}
    <div class="vtile wide ${vRRStat()}"><div class="vl">Blutdruck</div>
-    <div class="rr"><input type="number" inputmode="numeric" placeholder="—" value="${S.vital.rrSys||''}" oninput="setVital('rrSys',this.value)">
+    <div class="rr">${vitalNum('rrSys')}
      <span style="color:var(--muted);font-weight:700">/</span>
-     <input type="number" inputmode="numeric" placeholder="—" value="${S.vital.rrDia||''}" oninput="setVital('rrDia',this.value)"></div>
+     ${vitalNum('rrDia')}</div>
     <div class="vr">mmHg · ${vRRText()}</div></div>
    ${inp('Puls','puls','','—',vPulsStat(),'/min · Ruhe 60 – 100')}
    ${inp('HRV','hrv','','—','','ms · kein Normwert → Verlauf')}
@@ -6731,12 +6768,12 @@ function sysFlagged(){return Object.keys(S.sys).filter(k=>S.sys[k]==='flag').map
 function sysVitalHTML(){
  return `<div class="vitalgrid" style="margin:0 0 12px">
    <div class="vtile wide ${vRRStat()}"><div class="vl">Blutdruck (RR)</div>
-    <div class="rr"><input type="number" inputmode="numeric" placeholder="—" value="${S.vital.rrSys||''}" oninput="setVital('rrSys',this.value)">
+    <div class="rr">${vitalNum('rrSys')}
      <span style="color:var(--muted);font-weight:700">/</span>
-     <input type="number" inputmode="numeric" placeholder="—" value="${S.vital.rrDia||''}" oninput="setVital('rrDia',this.value)"></div>
+     ${vitalNum('rrDia')}</div>
     <div class="vr">mmHg · ${vRRText()}</div></div>
    <div class="vtile ${vPulsStat()}"><div class="vl">Puls</div>
-    <input type="number" inputmode="numeric" placeholder="—" value="${S.vital.puls||''}" oninput="setVital('puls',this.value)">
+    ${vitalNum('puls')}
     <div class="vr">/min · Ruhe 60 – 100</div></div>
   </div>`;}
 /* Thorax — Herzauskultationspunkte (Betrachteransicht: Patient-rechts = Bild-links) + Lungenfelder. */
