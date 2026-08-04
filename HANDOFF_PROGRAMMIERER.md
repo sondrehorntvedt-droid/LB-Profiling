@@ -84,3 +84,43 @@ Das echte Modul in Lindebergs OS: Anmeldung, Rechte, Persistenz, Anbindung an
 die o. g. Tabellen — professionell in eurem Stack. Der klinische Inhalt und die
 Abläufe sind hier fertig; das Datenmodell steht in Supabase. Fragen zum
 klinischen Teil klärt ihr mit Sondre.
+
+---
+
+## 4. Test-Katalog — die pflegbare Test-Datenbank
+
+Ziel: Tests **hinzufügen, entfernen und umsortieren, ohne Code anzufassen**.
+
+### Tabelle `profiling_tests` (in Supabase angelegt)
+| Feld | Zweck |
+|---|---|
+| `schluessel` (unique) | stabiler Code, z. B. `goa:rl-psoas`, `ortho:schulter:Jobe / Empty-Can` |
+| `name` | Anzeigename |
+| `kategorie` | safety · ortho · neuro · typologie · systemcheck · osteo_routine · viszeral · kraniell · kiefer · paediatrie · gynuro · training · vitalmedizin |
+| `abteilung` | BASIS · PHY · OST · TRA · VM |
+| `region` | schulter, hws, leber … |
+| `gruppe` | Phase/Untergruppe (z. B. „Muskel/Sehne", „Stehen", „Red Flags") |
+| **`position`** | **Reihenfolge im Workflow** |
+| `ausgangslage` · `ausfuehrung` · `worauf_achten` | „wie geht der Test?" |
+| `optionen` (jsonb) | Antwortmöglichkeiten (Chips) |
+| `seiten` | L/R relevant? |
+| `einheit` · `normwert` · `norm_hinweis` | ROM-Referenzwerte (Neutral-Null) |
+| `evidenz` (A/B/C) · `icd10` · `quelle` | Einordnung, Autorität |
+| `kern` | Kerntest (immer) vs. optional |
+| `indikation` | wann ist der Test indiziert (Andockstelle für die KI-Empfehlung) |
+| `video_url` | Video je Test (geplant) |
+| **`aktiv`** | **ausschalten ohne löschen** |
+
+**RLS:** lesen = jeder Angemeldete · schreiben = nur `rolle='admin'`.
+Die Admin-Oberfläche (Tests pflegen) baut ihr — die Tabelle ist dafür ausgelegt.
+
+### Datenbestand
+- **`tests_export.json`** — alle **232 Tests** aus dem Mockup, maschinenlesbar
+  (150 mit Ausführungstext, 51 mit ROM-Normwert).
+- **`seed_tests.sql`** — dieselben 232 Tests als fertiges INSERT-Skript.
+  Im Supabase SQL-Editor ausführen (nach der Migration `profiling_test_katalog`);
+  `on conflict (schluessel) do nothing`, also gefahrlos wiederholbar.
+- In der DB liegt bereits eine **Auswahl über alle 8 Kategorien** als Funktionsnachweis.
+
+**Aufteilung:** safety 30 · ortho 117 (inkl. 51 ROM-Messgrößen) · osteo_routine 29 ·
+viszeral 9 · kraniell 11 · kiefer 10 · paediatrie 16 · gynuro 10.
