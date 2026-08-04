@@ -2020,7 +2020,6 @@ const STEPS=[
  {id:'dev-multiscan',no:'◈',t:'Multiscan Pro',s:'Körperkomposition · tiefe Analyse',tr:['base'],grp:'Digitale Basis · vor dem Therapeuten',soon:1},
  {id:'dev-mobee',no:'◈',t:'Mobee',s:'ROM in Grad · alle Gelenke',tr:['base'],grp:'Digitale Basis · vor dem Therapeuten',soon:1},
  {id:'kreis',no:'◉',t:'Überblick',s:'Zirkel · was ist untersucht?',tr:['base'],grp:'Übersicht & Schulung'},
- {id:'atlas',no:'✦',t:'Test-Atlas',s:'Alle Tests · Schulung',tr:['base'],grp:'Übersicht & Schulung'},
  /* Ab hier: nur noch das, was die Abteilung ausmacht. */
  {id:'ov-phys',no:'◉',t:'Überblick',s:'Zirkel · was ist untersucht?',tr:['physio']},
  {id:'way',no:'1',t:'Lindebergs Way',s:'Satelliten · der hidden driver',tr:['physio']},
@@ -3427,6 +3426,7 @@ function basisBar(){
    ${items.map(x=>`<button class="bb-item ${x.st}" onclick="gotoTest('${x.step}','${x.n}')"
      data-tip="${x.n}|${x.st==='todo'?'Noch nicht erhoben — vor der Behandlung klären.':x.st==='idle'?'Nicht erhoben. Nur machen, wenn die Beschwerde es nahelegt.':x.st==='flag'?'Auffälliger Befund — ansehen.':'Erhoben und unauffällig.'}">
      <span class="bb-dot"></span>${x.n}<span class="bb-v">${x.txt}</span></button>`).join('')}
+   <button class="bb-more" onclick="openDB()" data-tip="Test-Datenbank|Alle Tests dieses Bereichs — ergänzen, deaktivieren, Reihenfolge ändern. Ein Ort für den ganzen Bestand.">Tests ⚙</button>
    <button class="bb-more ${S.batOpen?'on':''}" onclick="toggleBat()"
      data-tip="Testbatterie|Was ist vorgeschlagen, was wurde wann von wem getestet, was ist erneut fällig.">${S.batOpen?'▾':'▸'} Batterie${faellig?` <b>${faellig}</b>`:''}</button>
    <span class="bb-hint">${flags.length?'⚠ auffälliger Basisbefund':(offen?'Safety vor der Behandlung klären':'')}</span>
@@ -3434,6 +3434,10 @@ function basisBar(){
   ${S.batOpen?batteriePanel(bat):''}`;
 }
 function toggleBat(){S.batOpen=!S.batOpen;renderMain();}
+/* Ein Ort für den Testbestand, aber kontextueller Zugang: aus der Abteilung
+   heraus springt man in die Datenbank mit passendem Vorfilter. */
+const TRACK_KAT={osteo:'osteo_routine',physio:'ortho',base:'safety',tra:'alle',vm:'alle'};
+function openDB(kat){S.tdb=S.tdb||{};S.tdb.kat=kat||TRACK_KAT[S.track]||'alle';setTrack('datenbank');}
 
 /* ============ TESTBATTERIE — Vorschlag · Historie · Re-Test ============
    Beantwortet drei Fragen auf einen Blick: Was ist vorgeschlagen? Was wurde
@@ -7177,8 +7181,30 @@ function thoraxSVG(){
    ${pt(138,50,'P','Pulmonalis · 2. ICR li','r')}
    ${pt(134,86,'T','Trikuspidal · 4. ICR li','r')}
    ${pt(146,106,'M','Mitral/Apex · 5. ICR MCL','r')}
-   <text x="125" y="140" text-anchor="middle" font-size="7" fill="var(--muted)">Lunge seitengleich · vorne &amp; hinten</text>
-  </svg><div class="footnote" style="margin:0">Herz an 4 Punkten · Lunge seitenvergleichend (Ein-/Ausatmung).</div></div>`;}
+  </svg><div class="footnote" style="margin:0">Herz an <b>vier Punkten</b>: Aorta (2. ICR rechts) · Pulmonalis (2. ICR links) · Trikuspidal (4. ICR links) · Mitral/Apex (5. ICR Medioklavikularlinie). Auffällig: Herzgeräusch, Arrhythmie, Extratöne.</div></div>`;}
+/* Lunge — Auskultationsfelder ventral und dorsal, seitenvergleichend.
+   Eigene Grafik: die Herzpunkte gehören zum Herz-Block, nicht hierher. */
+function lungeSVG(){
+ const feld=(x,y,l,t)=>`<circle cx="${x}" cy="${y}" r="6.5" fill="var(--accent)"/>
+   <text x="${x}" y="${y+2.4}" text-anchor="middle" font-size="6.5" font-weight="800" fill="#fff">${l}</text>`;
+ const umriss=(ox)=>`<path d="M${ox+22},18 Q${ox+8},52 ${ox+11},96 Q${ox+14},128 ${ox+34},138 L${ox+62},138 Q${ox+82},128 ${ox+85},96 Q${ox+88},52 ${ox+74},18 Z"
+   fill="var(--card)" stroke="var(--line)" stroke-width="1.3"/>`;
+ return `<div class="ausc"><svg viewBox="0 0 250 200" role="img" aria-label="Lungen-Auskultationsfelder ventral und dorsal">
+   <text x="60" y="12" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--muted)">VENTRAL</text>
+   <text x="188" y="12" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--muted)">DORSAL</text>
+   ${umriss(12)}${umriss(140)}
+   <line x1="60" y1="20" x2="60" y2="132" stroke="var(--line-soft)" stroke-width="1" stroke-dasharray="3 3"/>
+   <line x1="188" y1="20" x2="188" y2="132" stroke="var(--line-soft)" stroke-width="1" stroke-dasharray="3 3"/>
+   ${feld(42,42,'1')}${feld(78,42,'1')}
+   ${feld(42,74,'2')}${feld(78,74,'2')}
+   ${feld(42,106,'3')}${feld(78,106,'3')}
+   ${feld(170,44,'4')}${feld(206,44,'4')}
+   ${feld(170,80,'5')}${feld(206,80,'5')}
+   ${feld(170,116,'6')}${feld(206,116,'6')}
+   <text x="125" y="160" text-anchor="middle" font-size="7" fill="var(--muted)">im Seitenvergleich · tiefe Ein- und Ausatmung durch den offenen Mund</text>
+   <text x="125" y="174" text-anchor="middle" font-size="6.5" fill="var(--muted)">1–3 ventral: Oberfeld · Mittelfeld · Unterfeld  ·  4–6 dorsal: apikal · interskapulär · basal</text>
+  </svg><div class="footnote" style="margin:0">Je Feld <b>seitenvergleichend</b> auskultieren. Auffällig: abgeschwächtes oder fehlendes Atemgeräusch, Rasseln (feucht/trocken), Giemen/Brummen, verlängertes Exspirium, Pleurareiben. <b>Basal beidseits nicht vergessen</b> — Erguss und Stauung zeigen sich dort zuerst.</div></div>`;}
+
 /* Bauch — 4 Quadranten mit den Leitorganen. */
 function abdSVG(){
  const q=(x,y,ti,o1,o2)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="9" font-weight="800" fill="var(--accent)">${ti}</text><text x="${x}" y="${y+12}" text-anchor="middle" font-size="6.5" fill="var(--muted)">${o1}</text><text x="${x}" y="${y+21}" text-anchor="middle" font-size="6.5" fill="var(--muted)">${o2}</text>`;
@@ -7201,7 +7227,7 @@ function viewSyscheck(){
      <span class="badge ${fl?'':'icd'}" style="${fl?'color:var(--crit);border-color:var(--crit)':(done===items.length?'color:var(--ok);border-color:var(--ok)':'')}">${fl?fl+' auffällig':(done===items.length?'o. B.':'offen')}</span>
      <span class="chev">▶</span></button>
     ${open?`<div class="sbb" style="padding-top:10px">
-      ${pre==='hk'?sysVitalHTML()+thoraxSVG():pre==='lu'?thoraxSVG():pre==='abd'?abdSVG():''}
+      ${pre==='hk'?sysVitalHTML()+thoraxSVG():pre==='lu'?lungeSVG():pre==='abd'?abdSVG():''}
       ${items.map((x,i)=>{const key=pre+i, v=S.sys[key];
       return `<div class="testwrap"><div class="test ${v==='flag'?'r-pos':v==='ok'?'r-neg':''}">
         <span class="info"><span class="n">${x[0]}</span>${dokBadge('orient')}${zuletztChip(key)}</span>
