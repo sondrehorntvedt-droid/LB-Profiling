@@ -4048,13 +4048,27 @@ function mapSVG(){
  return `<svg viewBox="0 0 260 500" role="img" aria-label="Körperkarte – somatische Dysfunktionen markieren">${mapConnectors()}${BODY.sites.map(site).join('')}</svg>`;
 }
 function toggleMark(key){if(S.map[key])delete S.map[key];else S.map[key]={t:S.mapLayer==='myo'?'m':'s'};}
-function siteClick(id){const s=BODY.sites.find(x=>x.id===id);if(s.t==='joint')toggleMark(id);else S.mapRegion=(S.mapRegion===id?null:id);renderMain();renderDock();}
+/* Jede Region öffnet die Strukturauswahl — auch die Gelenke. Vorher wurden
+   Gelenke mit einem Klick pauschal markiert, sodass Schulter, Ellbogen, Hand,
+   Knie und Fuß im Gegensatz zur Wirbelsäule keine Teilstrukturen anboten. */
+function siteClick(id){S.mapRegion=(S.mapRegion===id?null:id);renderMain();renderDock();}
+/* Gelenk-Region → Strukturkatalog (Knochen/Gelenke der Region) */
+const SITE_STRUKTUR={shL:'SCHULTER',shR:'SCHULTER',elL:'ELLBOGEN',elR:'ELLBOGEN',
+ haL:'HAND',haR:'HAND',knL:'KNIE',knR:'KNIE',anL:'FUSS',anR:'FUSS',
+ hiL:'HUEFTE',hiR:'HUEFTE',tmj:'KOPF',cranium:'KOPF'};
 function setLayer(l){S.mapLayer=l;renderMain();renderDock();}
 function setMapSide(x){S.mapSide=x;renderMain();}
-function mapItems(s){if(S.mapLayer==='myo')return BODY.muscles[s.id]||['Muskulatur','Faszie'];if(s.t==='ribs')return BODY.ribs;return BODY.segs[s.id]||['—'];}
+function mapItems(s){
+ if(S.mapLayer==='myo')return BODY.muscles[s.id]||['Muskulatur','Faszie'];
+ if(s.t==='ribs')return BODY.ribs;
+ if(BODY.segs[s.id])return BODY.segs[s.id];
+ /* Gelenke: Teilstrukturen aus dem Strukturkatalog (SC, AC, Glenohumeral …) */
+ const R=STRUKTUR[SITE_STRUKTUR[s.id]];
+ if(R&&(R.k||[]).length)return R.k.map(x=>x[1]);
+ return ['—'];}
 function toggleSeg(id,it){const s=BODY.sites.find(x=>x.id===id);const needSide=(s.t==='spine'||s.t==='pelvis')&&!s.side;toggleMark(id+'|'+it+(needSide?'|'+S.mapSide:''));renderMain();renderDock();}
 function mapPicker(){
- if(!S.mapRegion)return `<div class="empty">Struktur auf der Karte antippen. <b>Gelenke = 1 Tipp.</b> Wirbelsäule/Rippen: Region tippen → Segment wählen.</div>`;
+ if(!S.mapRegion)return `<div class="empty">Region auf der Karte antippen → dann die Struktur wählen. Wirbelsäule und Rippen bieten Segmente, Gelenke ihre Teilstrukturen (z. B. Schulter: SC · AC · Glenohumeral · Skapula).</div>`;
  const s=BODY.sites.find(x=>x.id===S.mapRegion);const myo=S.mapLayer==='myo';const needSide=(s.t==='spine'||s.t==='pelvis')&&!s.side;
  const sideRow=needSide?`<div class="chips" style="margin-bottom:8px">${['L','R','bds'].map(x=>`<button class="chip" aria-pressed="${S.mapSide===x}" onclick="setMapSide('${x}')">${x}</button>`).join('')}</div>`:'';
  return `<div style="font-weight:600;margin-bottom:8px">${s.l}${myo?' · Muskeln/Faszien':''}</div>${sideRow}
