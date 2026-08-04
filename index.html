@@ -869,6 +869,25 @@ tr.vmdet>td{padding:0 8px 12px;background:transparent}
 .phasedoc-h .chev{margin-left:auto;color:var(--muted)}
 .phasedoc-h .badge{margin-left:0}
 .goaitem{padding:5px 4px;border-bottom:1px dashed var(--line-soft);border-left:3px solid transparent;transition:border-color .12s}
+
+/* Befundübersicht im Dock — räumlich statt tabellarisch */
+.dockfig{margin:8px 0 4px;padding:6px 4px;background:var(--paper);border-radius:6px}
+.dockfig svg{width:100%;max-width:118px;display:block;margin:0 auto}
+.dockfig .figsil{color:var(--line)}
+.dockfig.leer .figsil{color:var(--line-soft)}
+.dockfig.leer svg{opacity:.35}
+.figleer{text-align:center;font-size:11px;color:var(--muted);margin-top:2px;font-style:italic}
+.figlg{display:flex;gap:10px;justify-content:center;margin-top:5px;font-size:10px;color:var(--muted)}
+.figlg .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px;vertical-align:middle}
+.figlg .dot.sd{background:var(--accent)}
+.figlg .dot.myo{background:var(--accent-soft)}
+/* Balken: die Region mit der größten Last steht oben */
+.dockbal{margin:6px 0 2px;display:flex;flex-direction:column;gap:3px}
+.balrow{display:flex;align-items:center;gap:6px;font-size:11px}
+.ballab{flex:0 0 62px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.balbar{flex:1;height:6px;background:var(--line-soft);border-radius:3px;overflow:hidden}
+.balbar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.balnum{flex:0 0 14px;text-align:right;font-weight:600;color:var(--ink)}
 .goaitem.has,.goaitem.auff{border-left-color:var(--accent);background:var(--paper)}
 .goaitem.auff .gres{color:var(--ink);font-weight:600}
 /* Unauffällig: erledigt, aber nicht laut — der Blick bleibt am Auffälligen hängen */
@@ -7635,6 +7654,72 @@ function entscheidung(){
    d3={k:'offen',t:'Dosierung noch offen',s:'Sicherheit zuerst klären'};
  return {d1,d2,d3};
 }
+
+/* ---------- BEFUNDÜBERSICHT IM DOCK ----------
+   Eine Werteliste beantwortet nicht die Frage, die der Therapeut wirklich hat:
+   „Wo steht dieser Patient?" Deshalb zeigt das Dock den Befund räumlich —
+   auf der Figur, wo er sitzt, und als Balken, wie schwer die Region trägt. */
+
+/* Alle Befunde einsammeln, egal aus welchem Bereich sie stammen */
+function befundeGesamt(){
+ const out={}; /* siteId -> {n, sd, myo} */
+ const add=(site,art)=>{ if(!site)return; const o=out[site]||(out[site]={n:0,sd:0,myo:0});
+   o.n++; if(art==='m')o.myo++; else o.sd++; };
+ Object.keys(S.map||{}).forEach(k=>add(k.split('|')[0],(S.map[k]||{}).t));
+ /* Lindebergs Way: Region-Schlüssel auf die Figur zurückführen */
+ const R2S={}; Object.keys(SITE_STRUKTUR||{}).forEach(sid=>{
+   const reg=SITE_STRUKTUR[sid]; (R2S[reg]||(R2S[reg]=[])).push(sid);});
+ const REGMAP={schulter:'shL',hws:'hws',bws:'bws',lws:'lws',knie:'knL',fuss:'anL',
+   huefte:'hiL',ellbogen:'elL',hand:'haL',becken:'pelvis',kiefer:'tmj',kopf:'cranium'};
+ Object.keys(S.marks||{}).forEach(k=>{ if(!S.marks[k])return;
+   add(REGMAP[k.split('|')[0]]||null,'s');});
+ Object.keys(S.sat||{}).forEach(k=>{ if(!S.sat[k])return;
+   add(REGMAP[k.split('!')[0]]||null,'s');});
+ return out;}
+
+/* Die Figur — als Mensch erkennbar, sonst ist es nur ein Punktefeld.
+   Silhouette auf dem Raster von BODY.sites (Mittelachse x=130, Kopf y=30, Fuß y=432). */
+const FIGUR_UMRISS=`
+ <g class="figsil" fill="none" stroke="currentColor" stroke-width="2.4"
+    stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="130" cy="30" r="17"/>
+  <path d="M130 47 v14"/>
+  <path d="M96 88 q34 -12 68 0 l-6 62 q-2 26 -6 50 h-44 q-4 -24 -6 -50 z"/>
+  <path d="M99 92 L70 182 L58 232"/>
+  <path d="M161 92 L190 182 L202 232"/>
+  <path d="M112 200 L110 250 L112 342 L112 424"/>
+  <path d="M148 200 L150 250 L148 342 L148 424"/>
+  <path d="M104 432 h16 M140 432 h16"/>
+ </g>`;
+function dockFigur(){
+ const B=befundeGesamt(), keys=Object.keys(B);
+ const sites=(BODY&&BODY.sites)||[];
+ if(!keys.length)return `<div class="dockfig leer"><svg viewBox="60 5 140 445">${FIGUR_UMRISS}</svg>
+   <div class="figleer">Noch kein Befund markiert</div></div>`;
+ /* Zwei Ebenen: ein weicher Hof zeigt die Last, der Kern die Art des Befundes */
+ const punkte=sites.map(st=>{const b=B[st.id]; if(!b)return '';
+   const r=Math.min(4.5+b.n*2.2,13), myo=b.myo>b.sd;
+   const f=myo?'var(--accent-soft)':'var(--accent)';
+   return `<g class="fpt"><circle cx="${st.x}" cy="${st.y}" r="${r+4}" fill="${f}" opacity=".16"/>`
+     +`<circle cx="${st.x}" cy="${st.y}" r="${r}" fill="${f}" opacity=".9"/>`
+     +`<title>${st.l} — ${b.n} Befund${b.n>1?'e':''}${myo?', überwiegend myofaszial':''}</title></g>`;}).join('');
+ const gesamt=keys.reduce((a,k)=>a+B[k].n,0);
+ return `<div class="dockfig"><svg viewBox="60 5 140 445" role="img"
+   aria-label="Befundübersicht — ${gesamt} Befunde an ${keys.length} Orten">${FIGUR_UMRISS}${punkte}</svg>
+   <div class="figlg"><span><i class="dot sd"></i>Struktur</span><span><i class="dot myo"></i>Myofaszial</span></div></div>`;}
+
+/* Die Balken — welche Region trägt am meisten */
+function dockBalken(){
+ const B=befundeGesamt(); const sites=(BODY&&BODY.sites)||[];
+ const nm={}; sites.forEach(st=>nm[st.id]=st.l);
+ const rows=Object.keys(B).map(k=>[nm[k]||k,B[k].n]).sort((a,b)=>b[1]-a[1]).slice(0,7);
+ if(!rows.length)return '';
+ const max=rows[0][1]||1;
+ return `<div class="dockbal">${rows.map(([n,v])=>
+   `<div class="balrow"><span class="ballab">${n}</span>
+     <span class="balbar"><i style="width:${Math.round(v/max*100)}%"></i></span>
+     <span class="balnum">${v}</span></div>`).join('')}</div>`;}
+
 function dockEntscheidung(){
  const E=entscheidung();
  const auto=[safetyDictation(),typoDictation(),dictationText(),osbDiktat(),mapDictation()].filter(Boolean).join(' ');
@@ -7647,7 +7732,8 @@ function dockEntscheidung(){
    +karte(2,'Was behandeln wir?',E.d2)
    +karte(3,'Wie intensiv?',E.d3)
    +'</div>'
-   +'<button class="goainfo" onclick="toggleOpen(\'dockdet\')">'+(tOpen('dockdet')?'▾':'▸')+' Befund im Detail</button>'
+   +dockFigur()+dockBalken()
+   +'<button class="goainfo" onclick="toggleOpen(\'dockdet\')">'+(tOpen('dockdet')?'▾':'▸')+' Alle Werte im Detail</button>'
    +(tOpen('dockdet')?'<div class="profcard" style="margin-top:6px">'+summaryKV()+'</div>'+riskCard():'')
    +'<button class="goainfo" onclick="toggleOpen(\'dockdik\')">'+(tOpen('dockdik')?'▾':'▸')+' Diktat'+((auto||S.dictate)?' <span class="dikn">•</span>':'')+'</button>'
    +(tOpen('dockdik')
