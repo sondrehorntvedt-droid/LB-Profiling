@@ -124,3 +124,20 @@ Die Admin-Oberfläche (Tests pflegen) baut ihr — die Tabelle ist dafür ausgel
 
 **Aufteilung:** safety 30 · ortho 117 (inkl. 51 ROM-Messgrößen) · osteo_routine 29 ·
 viszeral 9 · kraniell 11 · kiefer 10 · paediatrie 16 · gynuro 10.
+
+---
+
+## 5. Modulgrenze & Schnittstelle zu den Folgemodulen
+
+**Das Profiling ist rein diagnostisch.** Therapieplan und Behandlungsplan sind
+**eigene, bereits bestehende Module** — sie werden später nur **verknüpft**.
+Im Profiling wird kein Behandlungsplan definiert und keine Technik gewählt.
+
+**Anschlussfähig ist es bereits:** Der Strukturkatalog des Moduls nutzt dieselben
+Kürzel wie der hausinterne **KEY-RESULT-Katalog** (`Lindebergs OS/Abrechnungsziffern.xlsx`)
+— **84 % Deckung** (137 von 163 Kürzeln, u. a. `OS-OCC`, `TMG`, `M-MAS`).
+Die Übergabe ist damit ein direkter Schlüsselabgleich, kein Mapping-Werk.
+
+Vollständige Spezifikation inkl. Übergabe-JSON und der 26 offenen Katalog-Lücken:
+**`content/18_Schnittstelle_Profiling_zu_Folgemodulen.md`**,
+Katalog maschinenlesbar in **`okr_katalog.json`**.
