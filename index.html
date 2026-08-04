@@ -115,6 +115,28 @@ header>*{min-width:0}
 .bat-abt{font-size:9.5px;font-weight:700;letter-spacing:.06em;padding:1px 5px;border-radius:999px;
  background:var(--green);color:var(--accent)}
 .who-k{border-bottom:1px dotted var(--muted);cursor:help;font-weight:700;color:var(--ink-2)}
+/* 7 Faktoren — Selbsteinschätzung gegen objektiven Befund */
+.fktab{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;margin-top:4px}
+.fktab th{font-family:var(--serif);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;
+ color:var(--muted);font-weight:400;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.fktab td{padding:9px 8px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+.fk-n b{display:block;font-size:13.5px;color:var(--ink)}
+.fk-n span{font-size:10.5px;color:var(--muted)}
+.fk-s{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
+.fk-s b{color:var(--ink);font-size:14px}
+.fk-bar{display:inline-block;width:52px;height:5px;border-radius:3px;background:var(--line-soft);
+ margin-right:7px;overflow:hidden;vertical-align:middle}
+.fk-bar i{display:block;height:100%;background:var(--accent)}
+.fk-o{color:var(--ink-2);font-size:12px}
+.fk-leer{color:var(--line);font-size:11px}
+.fk-tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.fk-tag.pri{background:var(--crit-bg);color:var(--crit)}
+.fk-tag.stumm{background:var(--warn-bg);color:var(--warn)}
+.fk-tag.such{background:var(--blue);color:var(--accent)}
+.fk-tag.ok{background:var(--ok-bg);color:var(--ok)}
+tr.fk-pri .fk-bar i{background:var(--crit)}
+tr.fk-stumm .fk-bar i{background:var(--warn)}
+@media(max-width:760px){.fk-o{display:none}}
 /* Entscheidungs-Dock: drei Fragen, die zur Behandlung führen */
 .entblock{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
 .ent{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;cursor:pointer;
@@ -1106,6 +1128,8 @@ const ANAM={
  vorerkrankung:['Hypertonie (leicht, unbehandelt)'],
  medikamente:['gelegentlich Ibuprofen'],
  rotflags:[],   // aus dem Fragebogen automatisch geprüfte Red-Flag-Fragen
+ /* 7 Faktoren — Selbsteinschätzung 0–10 aus dem Anamnese-Modul (A04). */
+ faktoren:{RLF:4,RNG:8,RHY:5,REG:4,REN:3,REL:7,RIS:6},
 };
 /* TEAM — Kürzel auflösen. Befunde sind abteilungsübergreifend sichtbar: der
    Osteopath sieht, was der Physio vor einer Woche getestet hat. Das Kürzel
@@ -2833,6 +2857,84 @@ function gesHaltung(){
   </div>
   <div class="footnote" style="margin-top:12px">Diese Felder gehören <b>keiner</b> Abteilung allein. PHY, OST und TRA schreiben in dieselben — wer sie zuerst erhebt, erhebt sie für alle. Vollständiges Heath-Carter-Scoring &amp; die Ursache-Folge-Ketten: <b>PHY/OST → Typologie &amp; Haltung</b>.</div></div>`;}
 
+/* ============ 7 FAKTOREN — Selbsteinschätzung × objektiver Befund ============
+   Die Faktoren werden in der ANAMNESE erhoben (VAS 0–10, Patient) — hier werden
+   sie NICHT erneut gefragt, sondern gegen den objektiven Befund gelesen.
+   Grundsatz Lindebergs „Der Schmerz lügt": Die Abweichung ist kein Widerspruch,
+   sondern ein eigener Befundtyp. Eine stumme Einschränkung wird auch dann
+   behandelt, wenn sie den Patienten nicht stört (ACP ≠ AGR). */
+const FAKTOREN=[
+ {k:'RLF',n:'Relief',lang:'Schmerzfreiheit / Entlastung'},
+ {k:'RNG',n:'Range',lang:'Mobilität · Stabilität · Kraft · Ausdauer'},
+ {k:'RHY',n:'Rhythm',lang:'Schlaf · Wach · vegetative Rhythmen'},
+ {k:'REG',n:'Regulation',lang:'Stress · ANS · Homöostase'},
+ {k:'REN',n:'Re-Energize',lang:'Energie · Erholung · Mitochondrien'},
+ {k:'REL',n:'Relations',lang:'Verbundenheit · Bedeutung · Umfeld'},
+ {k:'RIS',n:'Rise',lang:'Lernen · Wachstum · Resilienz'},
+];
+/* Objektive Gegenprobe je Faktor — aus dem, was dieses Modul misst.
+   Liefert {auff:bool, txt:string} oder null, wenn nichts erhoben ist. */
+function faktorObjektiv(k){
+ const A=[];
+ if(k==='RLF'){
+   const p=(typeof positives==='function')?positives():[];
+   if(p.length)A.push(p.length+' positive Provokationstests');
+   const sd=Object.keys(S.osb||{}).length; if(sd)A.push(sd+' dokumentierte Regionen');
+   return A.length?{auff:!!p.length,txt:A.join(' · ')}:null;
+ }
+ if(k==='RNG'){
+   /* Range = Mobilität + Stabilität + Kraft + Ausdauer — nicht nur ROM */
+   const rom=Object.entries(S.orthoRom||{}).filter(([,v])=>v!==''&&v!=null);
+   let einge=0;
+   rom.forEach(([key,v])=>{const [reg,mv]=key.split('|');
+     const def=(ROM_MOVES[reg]||[]).find(m=>m[0]===mv);
+     if(def&&def[2]&&!def[4]&&Number(v)<def[2]*0.9)einge++;});
+   if(rom.length)A.push(rom.length+' ROM-Werte'+(einge?', '+einge+' unter Norm':''));
+   const kr=[S.traKraft&&S.traKraft.kL,S.traKraft&&S.traKraft.kR].filter(Boolean);
+   if(kr.length)A.push('Kraft '+kr.join('/'));
+   if(S.traNotes&&S.traNotes.kraft)A.push('Kraftbefund dokumentiert');
+   return A.length?{auff:einge>0,txt:A.join(' · ')}:null;
+ }
+ if(k==='RHY'){ if(S.vital&&S.vital.hrv)return {auff:false,txt:'HRV '+S.vital.hrv+' ms'}; return null; }
+ if(k==='REG'){
+   const t=[]; if(S.pressure)t.push('Druckgradient '+S.pressure);
+   if(S.posture)t.push(S.posture);
+   const sysF=(typeof sysFlagged==='function')?sysFlagged():'';
+   if(sysF)t.push('Systemcheck: '+sysF);
+   return t.length?{auff:!!sysF||/reduziert|aufgehoben/.test(S.pressure||''),txt:t.join(' · ')}:null;
+ }
+ if(k==='REN'){ if(S.vital&&S.vital.puls)return {auff:false,txt:'Ruhepuls '+S.vital.puls+'/min'}; return null; }
+ return null;   /* REL und RIS misst dieses Modul nicht — bleibt Anamnese */
+}
+function faktorenBlock(){
+ const A=(typeof ANAM!=='undefined'&&ANAM.faktoren)?ANAM.faktoren:null;
+ const zeile=f=>{
+   const sub=A?A[f.k]:null;                 /* 0–10 aus der Anamnese */
+   const obj=faktorObjektiv(f.k);
+   let art='',kl='';
+   if(sub!=null&&obj){
+     const subSchlecht=sub<=5;
+     if(subSchlecht&&obj.auff){art='belegt';kl='pri';}
+     else if(!subSchlecht&&obj.auff){art='stumme Einschränkung';kl='stumm';}
+     else if(subSchlecht&&!obj.auff){art='Ursache woanders';kl='such';}
+     else {art='unauffällig';kl='ok';}
+   }
+   return `<tr class="fk-${kl}">
+     <td class="fk-n"><b>${f.n}</b><span>${f.lang}</span></td>
+     <td class="fk-s">${sub!=null?`<span class="fk-bar"><i style="width:${sub*10}%"></i></span><b>${sub}</b>/10`:'<span class="fk-leer">aus Anamnese</span>'}</td>
+     <td class="fk-o">${obj?obj.txt:'<span class="fk-leer">—</span>'}</td>
+     <td class="fk-a">${art?`<span class="fk-tag ${kl}">${art}</span>`:''}</td></tr>`;};
+ return `<div class="section"><div class="rowhead"><div class="grouplabel" style="margin:0">7 Faktoren — Gesundheit & Vitalität</div>
+    <span class="badge icd" style="margin-left:auto">${A?'Anamnese verknüpft':'Anamnese fehlt'}</span></div>
+   <table class="fktab"><thead><tr>
+     <th>Faktor</th><th>Selbsteinschätzung</th><th>Objektiver Befund</th><th>Einordnung</th></tr></thead>
+    <tbody>${FAKTOREN.map(zeile).join('')}</tbody></table>
+   <div class="footnote" style="margin-top:8px">Die Faktoren werden in der <b>Anamnese</b> erhoben — hier nicht erneut gefragt, sondern <b>gegengelesen</b>.
+    <b>„Der Schmerz lügt":</b> Eine <b>stumme Einschränkung</b> (objektiv auffällig, subjektiv unauffällig) wird <b>trotzdem behandelt</b> — sie erzeugt anderswo Beschwerden oder wird später zum Problem.
+    <b>Relations</b> und <b>Rise</b> misst dieses Modul nicht; sie bleiben Anamnese und Gespräch.</div>
+  </div>`;
+}
+
 function viewGesamt(){
  const d=xDept(), saf=xSafetyState(), th=xActive(), feuern=th.filter(t=>t.fires);
  const isa=xIsaCheck();
@@ -2851,6 +2953,7 @@ function viewGesamt(){
      ? `<div class="safebar ok"><b>✓ Safety vollständig geprüft, o. B.</b> — alle ${saf.total} Blöcke. Behandlung und Belastung sind aus Sicherheitssicht frei.</div>`
      : `<div class="safebar open"><b>Safety: ${saf.geprueft} von ${saf.total} Blöcken geprüft.</b> Bis das steht, ist der Gesamtbefund vorläufig — Safety ist die einzige Schublade, die <b>vor</b> allem anderen kommt.</div>`);
  return `<div class="eyebrow">Abteilungsübergreifend · eine Seite</div><h1 class="h1">Gesamtbefund</h1>
+  ${faktorenBlock()}
 
   ${saf.flags.length?safebar:''}
   ${gesHaltung()}

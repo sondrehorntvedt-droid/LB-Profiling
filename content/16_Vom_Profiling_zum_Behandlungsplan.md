@@ -96,3 +96,27 @@ Der Name steht noch nicht fest („Erfolge" / „Ergebnisse").
 2. **Jeder neue Test** muss beantworten: Welche Entscheidung ändert er?
 3. **Der Übergang zum Behandlungsplan** ist die Stelle, an der die markierten
    Strukturen zu Key Results werden — sie muss im Modul sauber vorbereitet sein.
+
+---
+
+## 7. Subjektiv ≠ objektiv — und das ist gewollt
+
+**Grundsatz Lindebergs: „Der Schmerz lügt."** Schmerz zeigt an, *dass* eine
+Struktur leidet — nicht, *warum*. Die Ursache liegt oft woanders. Das ist
+dieselbe Logik wie **ACP vs. AGR** in der Fossum-GOA: der Ort der Wahrnehmung
+ist selten der Treiber.
+
+Deshalb ist die Abweichung zwischen Selbsteinschätzung (7 Faktoren, Anamnese)
+und objektivem Befund (Profiling) **kein Widerspruch, sondern ein eigener
+Befundtyp** — beide Richtungen sind klinisch wertvoll:
+
+| Konstellation | Bedeutung | Konsequenz |
+|---|---|---|
+| subjektiv schlecht **+** objektiv auffällig | Leidensdruck ist belegt | **Priorität** — hier zuerst behandeln |
+| subjektiv gut **+** objektiv auffällig | **stumme Einschränkung** | **Trotzdem behandeln** — sie erzeugt anderswo Beschwerden oder wird später zum Problem (Prävention, Kaskade unterbrechen) |
+| subjektiv schlecht **+** objektiv unauffällig | Ursache liegt woanders | Weitersuchen — andere Region, anderes System, andere Abteilung |
+| subjektiv gut **+** objektiv unauffällig | unauffällig | keine Maßnahme |
+
+> **Nicht die Beschwerdefreiheit des Patienten begrenzt die Behandlung, sondern
+> der Befund.** Eine Bewegungseinschränkung wird auch dann behandelt, wenn sie
+> den Patienten nicht stört — um Folgeprobleme zu vermeiden.
