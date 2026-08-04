@@ -79,6 +79,23 @@ header>*{min-width:0}
 .track button:hover{color:var(--ink)}
 /* Trennt geteilte Basis · Abteilungen · übergreifend, ohne drei Schaltflächenformen. */
 .tracksep{width:1px;height:17px;background:var(--line);flex:none;margin:0 5px}
+/* Basis-Status in der Abteilung — leise, solange nichts zu tun ist. */
+.basisbar{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:0 0 16px;padding:7px 10px;
+ border:1px solid var(--line-soft);border-radius:999px;background:var(--paper)}
+.basisbar.todo{border-color:var(--warn);background:var(--warn-bg)}
+.basisbar.flag{border-color:var(--crit);background:var(--crit-bg)}
+.bb-lbl{font-family:var(--serif);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.bb-item{display:inline-flex;align-items:center;gap:5px;border:0;background:none;cursor:pointer;
+ padding:3px 8px;border-radius:999px;font:inherit;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.bb-item:hover{background:var(--card);color:var(--ink)}
+.bb-dot{width:6px;height:6px;border-radius:50%;background:var(--line);flex:none}
+.bb-item.ok .bb-dot{background:var(--ok)} .bb-item.ok{color:var(--ink-2)}
+.bb-item.todo .bb-dot{background:var(--warn)} .bb-item.todo{color:var(--warn);font-weight:700}
+.bb-item.flag .bb-dot{background:var(--crit)} .bb-item.flag{color:var(--crit);font-weight:700}
+.bb-v{opacity:.62;font-size:10.5px}
+.bb-hint{margin-left:auto;font-size:11px;font-weight:700;color:var(--warn)}
+.basisbar.flag .bb-hint{color:var(--crit)}
+@media(max-width:700px){.bb-v,.bb-hint{display:none}}
 .sesslink{border:0;background:none;padding:0 2px;margin-left:6px;font:inherit;font-size:11.5px;
  color:var(--accent);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .sesslink:hover{color:var(--ink)}
@@ -2850,7 +2867,16 @@ function mainFocusRestore(f){
 
 function renderMain(){
  const _f=mainFocusSave();
- try{return renderMainInner();}finally{mainFocusRestore(_f);}
+ try{
+   const r=renderMainInner();
+   /* Basis-Status in jeder Abteilung voranstellen — an EINER Stelle, damit
+      keine der Abteilungs-Ansichten davon wissen muss. */
+   if(['physio','osteo','tra','vm'].indexOf(S.track)>=0){
+     const m=document.getElementById('main');
+     if(m&&!m.querySelector('.basisbar'))m.insertAdjacentHTML('afterbegin',basisBar());
+   }
+   return r;
+ }finally{mainFocusRestore(_f);}
 }
 function renderMainInner(){
  const m=document.getElementById('main');
@@ -3033,6 +3059,46 @@ function verlaufBereich(b){
  return {...b,count:keys.length,last,bys,alt};
 }
 function goto(track,step){setTrack(track); if(step){S.step=step; renderRail();renderMain();renderDock();}}
+
+/* ============ BASIS-STATUS IN DER ABTEILUNG ============
+   Die Basistests sind kein Pflicht-Vorlauf mehr, sondern ein ZUSTAND, den
+   jede Abteilung oben sieht. Grundsatz: nur Safety wird eingefordert (Sicherheit);
+   alles andere bleibt still, bis es erhoben ist oder auffällig wird —
+   „so wenig wie möglich, so viel wie nötig".
+   Diese Zeile ist zugleich die Andockstelle für die spätere KI-Empfehlung
+   (aus Anamnese + Befunden → welche Tests sind indiziert). */
+function basisStatus(){
+ const safT=Object.keys(S.safetyT||{}).length, safFl=safeFlagged().length+safeBones().length;
+ const orthoN=Object.keys(S.marks||{}).filter(k=>S.marks[k]).length;
+ const neuroN=Object.keys(S.neuro||{}).filter(k=>S.neuro[k]).length, neuroFl=neuroFlagged();
+ const typoOK=!!(S.somato||S.posture);
+ const sysN=Object.keys(S.sys||{}).filter(k=>S.sys[k]).length, sysFl=sysFlagged();
+ return [
+  {id:'safety',n:'Safety',step:'safety', pflicht:true,
+   st: safFl?'flag' : (safT?'ok':'todo'),
+   txt: safFl?safFl+' auffällig' : (safT?'geklärt':'offen')},
+  {id:'basis',n:'Ortho',step:'basis',
+   st: orthoN?'ok':'idle', txt: orthoN?orthoN+' Befund'+(orthoN>1?'e':''):'—'},
+  {id:'neuro',n:'Neuro',step:'neuro',
+   st: neuroFl?'flag':(neuroN?'ok':'idle'), txt: neuroFl?'auffällig':(neuroN?'o. B.':'—')},
+  {id:'typo',n:'Typologie',step:'typo',
+   st: typoOK?'ok':'idle', txt: typoOK?[S.somato,S.posture].filter(Boolean).join(' · '):'—'},
+  {id:'sys',n:'Systemcheck',step:'sys',
+   st: sysFl?'flag':(sysN?'ok':'idle'), txt: sysFl?'auffällig':(sysN?'o. B.':'—')},
+ ];
+}
+function basisBar(){
+ const items=basisStatus();
+ const offen=items.filter(x=>x.pflicht&&x.st==='todo').length;
+ const flags=items.filter(x=>x.st==='flag');
+ return `<div class="basisbar ${flags.length?'flag':(offen?'todo':'')}">
+   <span class="bb-lbl">Basis</span>
+   ${items.map(x=>`<button class="bb-item ${x.st}" onclick="goto('base','${x.step}')"
+     data-tip="${x.n}|${x.st==='todo'?'Noch nicht erhoben — vor der Behandlung klären.':x.st==='idle'?'Nicht erhoben. Nur machen, wenn die Beschwerde es nahelegt.':x.st==='flag'?'Auffälliger Befund — ansehen.':'Erhoben und unauffällig.'}">
+     <span class="bb-dot"></span>${x.n}<span class="bb-v">${x.txt}</span></button>`).join('')}
+   <span class="bb-hint">${flags.length?'⚠ auffälliger Basisbefund':(offen?'Safety vor der Behandlung klären':'')}</span>
+  </div>`;
+}
 function viewVerlauf(){
  const bs=VERLAUF_BEREICHE.map(b=>({b,rows:verlaufTests(b.id)}));
  const total=bs.reduce((a,x)=>a+x.rows.length,0);
