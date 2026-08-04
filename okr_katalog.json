@@ -1,0 +1,3716 @@
+{
+ "quelle": "Lindebergs OS/Abrechnungsziffern.xlsx (Blätter KEY-RESULT, KEY-STEP)",
+ "stand": "2026-08",
+ "key_results": [
+  {
+   "region": "SYSTEME",
+   "gruppe": "Relief – Schmerzfreiheit / Entlastung",
+   "kr": "RLF",
+   "name": "Reduktion von Schmerz, Druck, Entzündung, funktioneller Überlastung"
+  },
+  {
+   "region": "SYSTEME",
+   "gruppe": "Range – Mobilität / Stabilität / Kraft / Ausdauer",
+   "kr": "RNG",
+   "name": "Beweglichkeit, Gelenkstabilität, muskuläre Kraft und funktionelle Belastbarkeit"
+  },
+  {
+   "region": "SYSTEME",
+   "gruppe": "Rhythm – Schlaf / Wach / Zyklus / vegetative Rhythmen",
+   "kr": "RHY",
+   "name": "Chronobiologie, Schlafqualität, hormonelle Zyklen, Cranio-Rhythmus, vegetative Regulation"
+  },
+  {
+   "region": "SYSTEME",
+   "gruppe": "Regulation – Stress / ANS / Homöostase",
+   "kr": "REG",
+   "name": "Autonome Balance, Stressverarbeitung, Homöostase/Allostase, Immunsystem"
+  },
+  {
+   "region": "SYSTEME",
+   "gruppe": "Re-Energize – Energie / Erholung / Mitochondrien",
+   "kr": "REN",
+   "name": "Zellenergie, mitochondriale Funktion, Regenerationsfähigkeit"
+  },
+  {
+   "region": "SYSTEME",
+   "gruppe": "Relations – Verbundenheit / Bedeutung / Umfeld",
+   "kr": "REL",
+   "name": "Soziale Einbindung, emotionale Stabilität, Sinnhaftigkeit"
+  },
+  {
+   "region": "SYSTEME",
+   "gruppe": "Rise – Lernen / Wachstum / Resilienz",
+   "kr": "RIS",
+   "name": "Anpassungsfähigkeit, persönliche Entwicklung, Resilienz"
+  },
+  {
+   "region": "SYSTEME",
+   "gruppe": "Biomechanisches System – Gelenke, Knochen, Bandscheiben, Menisken, Muskeln, Faszien, Bänder",
+   "kr": "BIO",
+   "name": "Struktur & Bewegung, mechanische Belastung, Spannungsorganisation"
+  },
+  {
+   "region": "SYSTEME",
+   "gruppe": "Posturales System – globale Haltungsorganisation",
+   "kr": "POS",
+   "name": "Ganzkörperhaltung im Schwerkraftfeld, Spannungs- und Druckregulation"
+  },
+  {
+   "region": "SYSTEME",
+   "gruppe": "Posturales System – Anteriorer Typ (Inspirationstyp)",
+   "kr": "POS-ANT",
+   "name": "Thorax in Einatmungsstellung, erhöhte ventrale Spannung, veränderte intrathorakale Druckverhältnisse"
+  },
+  {
+   "region": "SYSTEME",
+   "gruppe": "Posturales System – Posteriorer Typ (Expirationstyp)",
+   "kr": "POS-POST",
+   "name": "Thorax in Ausatmungsstellung, erhöhte dorsale Spannung, häufig Schulter-/Nackenbelastung"
+  },
+  {
+   "region": "SYSTEME",
+   "gruppe": "Neurologisches System – ZNS, PNS, vegetatives Nervensystem",
+   "kr": "NEU",
+   "name": "Zentrale & periphere Steuerung, Schmerzverarbeitung, autonome Regulation"
+  },
+  {
+   "region": "SYSTEME",
+   "gruppe": "Sensorisches System – Hören, Sehen, Riechen, Schmecken, Gleichgewicht",
+   "kr": "SEN",
+   "name": "Sensorische Integration, Propriozeption, vestibuläre Kontrolle"
+  },
+  {
+   "region": "SYSTEME",
+   "gruppe": "Psychosoziales System – Emotion, Verhalten, soziales Umfeld",
+   "kr": "PSY",
+   "name": "Stressverarbeitung, emotionale Regulation, Umweltinteraktion"
+  },
+  {
+   "region": "SYSTEME",
+   "gruppe": "Respiratorisches System – Atmung & Druckdynamik",
+   "kr": "RES",
+   "name": "Lunge, Thoraxbeweglichkeit, Zwerchfellmechanik, Atemregulation"
+  },
+  {
+   "region": "SYSTEME",
+   "gruppe": "Zirkulatorisches System – arteriell, venös, lymphatisch",
+   "kr": "CIR",
+   "name": "Blutversorgung, venöser Rückfluss, Mikrozirkulation, Lymphdrainage"
+  },
+  {
+   "region": "SYSTEME",
+   "gruppe": "Verdauungs System – Aufnahme & Resorption",
+   "kr": "DIG",
+   "name": "Magen-Darm-Trakt, Darmfunktion, Nährstoffaufnahme"
+  },
+  {
+   "region": "SYSTEME",
+   "gruppe": "Urogenitales System – Ausscheidung",
+   "kr": "URO",
+   "name": "Niere, Blase, Flüssigkeitsregulation"
+  },
+  {
+   "region": "SYSTEME",
+   "gruppe": "Reproduktions System – hormonelle Steuerung",
+   "kr": "REP",
+   "name": "Fortpflanzungsorgane, hormonelle Reproduktionsmechanismen"
+  },
+  {
+   "region": "SYSTEME",
+   "gruppe": "Endokrines System – hormonelle Regulation",
+   "kr": "END",
+   "name": "Stress-, Wachstums-, Stoffwechsel- und Reproduktionshormone"
+  },
+  {
+   "region": "SYSTEME",
+   "gruppe": "Immunologisches System – Entzündungsregulation",
+   "kr": "IMM",
+   "name": "Abwehrmechanismen, Schleimhautimmunität, systemische Immunantwort"
+  },
+  {
+   "region": "SYSTEME",
+   "gruppe": "Metabolisches System – Energie- & Stoffwechselregulation",
+   "kr": "MET",
+   "name": "Glukose-, Fettstoffwechsel, metabolische Balance"
+  },
+  {
+   "region": "SYSTEME",
+   "gruppe": "Zelluläres System – ATP, Autophagie, Membranintegrität",
+   "kr": "CEL",
+   "name": "Mitochondrienfunktion, oxidativer Stress, zelluläre Regeneration"
+  },
+  {
+   "region": "KOPF",
+   "gruppe": "Kopf/Schädel/Kiefer – Knochen/Gelenke",
+   "kr": "CRN",
+   "name": "Kranium (Schädel gesamt)"
+  },
+  {
+   "region": "KOPF",
+   "gruppe": "Kopf/Schädel/Kiefer – Knochen/Gelenke",
+   "kr": "OS-OCC",
+   "name": "Os occipitale (Hinterhauptbein)"
+  },
+  {
+   "region": "KOPF",
+   "gruppe": "Kopf/Schädel/Kiefer – Knochen/Gelenke",
+   "kr": "OS-SPH",
+   "name": "Os sphenoidale (Keilbein)"
+  },
+  {
+   "region": "KOPF",
+   "gruppe": "Kopf/Schädel/Kiefer – Knochen/Gelenke",
+   "kr": "OS-FRO",
+   "name": "Os frontale (Stirnbein)"
+  },
+  {
+   "region": "KOPF",
+   "gruppe": "Kopf/Schädel/Kiefer – Knochen/Gelenke",
+   "kr": "OS-PAR",
+   "name": "Os parietale (Scheitelbein)"
+  },
+  {
+   "region": "KOPF",
+   "gruppe": "Kopf/Schädel/Kiefer – Knochen/Gelenke",
+   "kr": "OS-TEM",
+   "name": "Os temporale (Schläfenbein)"
+  },
+  {
+   "region": "KOPF",
+   "gruppe": "Kopf/Schädel/Kiefer – Knochen/Gelenke",
+   "kr": "OS-MAX",
+   "name": "Maxilla (Oberkiefer)"
+  },
+  {
+   "region": "KOPF",
+   "gruppe": "Kopf/Schädel/Kiefer – Knochen/Gelenke",
+   "kr": "OS-MAN",
+   "name": "Mandibula (Unterkiefer)"
+  },
+  {
+   "region": "KOPF",
+   "gruppe": "Kopf/Schädel/Kiefer – Knochen/Gelenke",
+   "kr": "OS-ZYG",
+   "name": "Os zygomaticum (Jochbein)"
+  },
+  {
+   "region": "KOPF",
+   "gruppe": "Kopf/Schädel/Kiefer – Knochen/Gelenke",
+   "kr": "TMG",
+   "name": "Temporomandibulargelenk (Kiefergelenk)"
+  },
+  {
+   "region": "KOPF",
+   "gruppe": "Kopf/Schädel/Kiefer – Muskeln",
+   "kr": "M-MAS",
+   "name": "M. Masseter (Kaumuskel)"
+  },
+  {
+   "region": "KOPF",
+   "gruppe": "Kopf/Schädel/Kiefer – Muskeln",
+   "kr": "M-TMP",
+   "name": "M. Temporalis (Kaumuskel)"
+  },
+  {
+   "region": "KOPF",
+   "gruppe": "Kopf/Schädel/Kiefer – Muskeln",
+   "kr": "M-PTM",
+   "name": "M. Pterygoideus medialis"
+  },
+  {
+   "region": "KOPF",
+   "gruppe": "Kopf/Schädel/Kiefer – Muskeln",
+   "kr": "M-PTL",
+   "name": "M. Pterygoideus lateralis"
+  },
+  {
+   "region": "KOPF",
+   "gruppe": "Kopf/Schädel/Kiefer – Muskeln",
+   "kr": "M-DIG",
+   "name": "M. Digastricus"
+  },
+  {
+   "region": "KOPF",
+   "gruppe": "Kopf/Schädel/Kiefer – Muskeln",
+   "kr": "M-MYL",
+   "name": "M. Mylohyoideus"
+  },
+  {
+   "region": "KOPF",
+   "gruppe": "Kopf – Systeme/Sinne/Drüsen",
+   "kr": "HEA",
+   "name": "Hören (auditives System)"
+  },
+  {
+   "region": "KOPF",
+   "gruppe": "Kopf – Systeme/Sinne/Drüsen",
+   "kr": "OLF",
+   "name": "Riechen (olfaktorisches System)"
+  },
+  {
+   "region": "KOPF",
+   "gruppe": "Kopf – Systeme/Sinne/Drüsen",
+   "kr": "VIS",
+   "name": "Sehen (visuelles System)"
+  },
+  {
+   "region": "KOPF",
+   "gruppe": "Kopf – Systeme/Sinne/Drüsen",
+   "kr": "PIP",
+   "name": "Hypophyse/Pituitary (Hormon-Zentrale)"
+  },
+  {
+   "region": "KOPF",
+   "gruppe": "Kopf – Systeme/Sinne/Drüsen",
+   "kr": "PIN",
+   "name": "Epiphyse/Pineal (Zirbeldrüse)"
+  },
+  {
+   "region": "KOPF",
+   "gruppe": "Kopf – Diaphragma",
+   "kr": "DIA-K",
+   "name": "Diaphragma kranial (Foramen magnum/cranial)"
+  },
+  {
+   "region": "HALS",
+   "gruppe": "Hals/HWS – Segmente/Gelenke",
+   "kr": "HWS",
+   "name": "Halswirbelsäule (gesamt)"
+  },
+  {
+   "region": "HALS",
+   "gruppe": "Hals/HWS – Segmente/Gelenke",
+   "kr": "C0-C1",
+   "name": "Segment (Occiput–Atlas)"
+  },
+  {
+   "region": "HALS",
+   "gruppe": "Hals/HWS – Segmente/Gelenke",
+   "kr": "C1-C2",
+   "name": "Segment (Atlas–Axis)"
+  },
+  {
+   "region": "HALS",
+   "gruppe": "Hals/HWS – Segmente/Gelenke",
+   "kr": "C2-C3",
+   "name": ""
+  },
+  {
+   "region": "HALS",
+   "gruppe": "Hals/HWS – Segmente/Gelenke",
+   "kr": "C3-C4",
+   "name": ""
+  },
+  {
+   "region": "HALS",
+   "gruppe": "Hals/HWS – Segmente/Gelenke",
+   "kr": "C4-C5",
+   "name": ""
+  },
+  {
+   "region": "HALS",
+   "gruppe": "Hals/HWS – Segmente/Gelenke",
+   "kr": "C5-C6",
+   "name": ""
+  },
+  {
+   "region": "HALS",
+   "gruppe": "Hals/HWS – Segmente/Gelenke",
+   "kr": "C6-C7",
+   "name": ""
+  },
+  {
+   "region": "HALS",
+   "gruppe": "Hals/HWS – Segmente/Gelenke",
+   "kr": "CTÜ",
+   "name": "Cervikothorakaler Übergang (C7–T1)"
+  },
+  {
+   "region": "HALS",
+   "gruppe": "Hals/HWS – Muskeln",
+   "kr": "MM-SUB",
+   "name": "MM. Subokzipital (Gruppe)"
+  },
+  {
+   "region": "HALS",
+   "gruppe": "Hals/HWS – Muskeln",
+   "kr": "M-SCM",
+   "name": "M. Sternocleidomastoideus"
+  },
+  {
+   "region": "HALS",
+   "gruppe": "Hals/HWS – Muskeln",
+   "kr": "MM-SCA",
+   "name": "MM. Scalenii (Gruppe)"
+  },
+  {
+   "region": "HALS",
+   "gruppe": "Hals/HWS – Muskeln",
+   "kr": "M-LEV",
+   "name": "M. Levator scapulae"
+  },
+  {
+   "region": "HALS",
+   "gruppe": "Hals – Organe/Systeme",
+   "kr": "PHA",
+   "name": "Pharynx (Rachen)"
+  },
+  {
+   "region": "HALS",
+   "gruppe": "Hals – Organe/Systeme",
+   "kr": "LAR",
+   "name": "Larynx (Kehlkopf)"
+  },
+  {
+   "region": "HALS",
+   "gruppe": "Hals – Organe/Systeme",
+   "kr": "THY",
+   "name": "Thyreoidea (Schilddrüse)"
+  },
+  {
+   "region": "HALS",
+   "gruppe": "Hals – Organe/Systeme",
+   "kr": "TRH",
+   "name": "Trachea (Luftröhre)"
+  },
+  {
+   "region": "HALS",
+   "gruppe": "Hals – Organe/Systeme",
+   "kr": "ESO-C",
+   "name": "Ösophagus (zervikaler Anteil)"
+  },
+  {
+   "region": "HALS",
+   "gruppe": "Hals – Diaphragma",
+   "kr": "DIA-Z",
+   "name": "Diaphragma zervikal (Sibson/Cupula pleurae)"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "BWS/Thorax – Segmente/Gelenke",
+   "kr": "BWS",
+   "name": "Brustwirbelsäule (gesamt)"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "BWS/Thorax – Segmente/Gelenke",
+   "kr": "OB-BWS",
+   "name": "Obere Brustwirbelsäule (gesamt)"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "BWS/Thorax – Segmente/Gelenke",
+   "kr": "TH1-TH2",
+   "name": ""
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "BWS/Thorax – Segmente/Gelenke",
+   "kr": "TH2-TH3",
+   "name": ""
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "BWS/Thorax – Segmente/Gelenke",
+   "kr": "TH3-TH4",
+   "name": ""
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "BWS/Thorax – Segmente/Gelenke",
+   "kr": "TH4-TH5",
+   "name": ""
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "BWS/Thorax – Segmente/Gelenke",
+   "kr": "TH5-TH6",
+   "name": ""
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "BWS/Thorax – Segmente/Gelenke",
+   "kr": "TH6-TH7",
+   "name": ""
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "BWS/Thorax – Segmente/Gelenke",
+   "kr": "TH7-TH8",
+   "name": ""
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "BWS/Thorax – Segmente/Gelenke",
+   "kr": "TH8-TH9",
+   "name": ""
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "BWS/Thorax – Segmente/Gelenke",
+   "kr": "TH9-TH10",
+   "name": ""
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "BWS/Thorax – Segmente/Gelenke",
+   "kr": "TH10-TH11",
+   "name": ""
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "BWS/Thorax – Segmente/Gelenke",
+   "kr": "TH11-TH12",
+   "name": ""
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "BWS/Thorax – Segmente/Gelenke",
+   "kr": "TLÜ",
+   "name": "Thorakolumbaler Übergang (T12–L1)"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Rippen/Sternum",
+   "kr": "RIB",
+   "name": "Rippen (gesamt)"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Rippen/Sternum",
+   "kr": "OB-RIB",
+   "name": "Obere Rippen"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Rippen/Sternum",
+   "kr": "R1",
+   "name": "1. Rippe"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Rippen/Sternum",
+   "kr": "R2",
+   "name": "2. Rippe"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Rippen/Sternum",
+   "kr": "R3",
+   "name": "3. Rippe"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Rippen/Sternum",
+   "kr": "R4",
+   "name": "4. Rippe"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Rippen/Sternum",
+   "kr": "R5",
+   "name": "5. Rippe"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Rippen/Sternum",
+   "kr": "R6",
+   "name": "6. Rippe"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Rippen/Sternum",
+   "kr": "R7",
+   "name": "7. Rippe"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Rippen/Sternum",
+   "kr": "R8",
+   "name": "8. Rippe"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Rippen/Sternum",
+   "kr": "R9",
+   "name": "9. Rippe"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Rippen/Sternum",
+   "kr": "R10",
+   "name": "10. Rippe"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Rippen/Sternum",
+   "kr": "R11",
+   "name": "11. Rippe"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Rippen/Sternum",
+   "kr": "R12",
+   "name": "12. Rippe"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Rippen/Sternum",
+   "kr": "CTG",
+   "name": "Costotransversalgelenke (Rippe–Wirbel)"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Rippen/Sternum",
+   "kr": "CSG",
+   "name": "Costosternalgelenke (Rippe–Sternum)"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Rippen/Sternum",
+   "kr": "STR",
+   "name": "Sternum (Brustbein)"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Rippen/Sternum",
+   "kr": "THI",
+   "name": "Thoracic Inlet (obere Thoraxapertur)"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Muskeln",
+   "kr": "M-PEC",
+   "name": "M. Pectoralis major"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Muskeln",
+   "kr": "M-PMI",
+   "name": "M. Pectoralis minor"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Muskeln",
+   "kr": "M-SBC",
+   "name": "M. Subclavius"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Muskeln",
+   "kr": "M-TRA",
+   "name": "M. Trapezius"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Muskeln",
+   "kr": "MM-ERE-BWS",
+   "name": "Erector spinae (Gruppe) BWS"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Muskeln",
+   "kr": "MM-RHM",
+   "name": "MM. Rhomboidei (Gruppe)"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Muskeln",
+   "kr": "M-LEV",
+   "name": "M. Levator scapulae"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Organe",
+   "kr": "HRT",
+   "name": "Herz"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Organe",
+   "kr": "LUN",
+   "name": "Lunge"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Organe",
+   "kr": "PLE",
+   "name": "Pleura"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Organe",
+   "kr": "MED",
+   "name": "Mediastinum"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Organe",
+   "kr": "ESO-T",
+   "name": "Ösophagus (thorakaler Anteil)"
+  },
+  {
+   "region": "THORAX",
+   "gruppe": "Thorax – Diaphragma",
+   "kr": "DIA-T",
+   "name": "Diaphragma thorakal (Zwerchfell)"
+  },
+  {
+   "region": "SCHULTERGÜRTEL-OBERARM",
+   "gruppe": "Schulter – Knochen/Gelenke",
+   "kr": "CLV",
+   "name": "Clavicula (Schlüsselbein)"
+  },
+  {
+   "region": "SCHULTERGÜRTEL-OBERARM",
+   "gruppe": "Schulter – Knochen/Gelenke",
+   "kr": "SCG",
+   "name": "Sternoklavikulargelenk"
+  },
+  {
+   "region": "SCHULTERGÜRTEL-OBERARM",
+   "gruppe": "Schulter – Knochen/Gelenke",
+   "kr": "ACG",
+   "name": "Akromioklavikulargelenk"
+  },
+  {
+   "region": "SCHULTERGÜRTEL-OBERARM",
+   "gruppe": "Schulter – Knochen/Gelenke",
+   "kr": "SG",
+   "name": "Schultergelenk (Glenohumeral)"
+  },
+  {
+   "region": "SCHULTERGÜRTEL-OBERARM",
+   "gruppe": "Schulter – Knochen/Gelenke",
+   "kr": "SCA",
+   "name": "Scapula (Schulterblatt)"
+  },
+  {
+   "region": "SCHULTERGÜRTEL-OBERARM",
+   "gruppe": "Schulter – Muskeln",
+   "kr": "MM-RTC",
+   "name": "Rotatorenmanschette (Gruppe)"
+  },
+  {
+   "region": "SCHULTERGÜRTEL-OBERARM",
+   "gruppe": "Schulter – Muskeln",
+   "kr": "M. SUBS",
+   "name": "M. Subskapularis"
+  },
+  {
+   "region": "SCHULTERGÜRTEL-OBERARM",
+   "gruppe": "Schulter – Muskeln",
+   "kr": "M. SUP",
+   "name": "M. Supraspinatus"
+  },
+  {
+   "region": "SCHULTERGÜRTEL-OBERARM",
+   "gruppe": "Schulter – Muskeln",
+   "kr": "M. INF",
+   "name": "M. Infraspinatus"
+  },
+  {
+   "region": "SCHULTERGÜRTEL-OBERARM",
+   "gruppe": "Schulter – Muskeln",
+   "kr": "M. TER-MI",
+   "name": "M.Teres Minor"
+  },
+  {
+   "region": "SCHULTERGÜRTEL-OBERARM",
+   "gruppe": "Schulter – Muskeln",
+   "kr": "M. TER-MA",
+   "name": "M.Teres Major"
+  },
+  {
+   "region": "SCHULTERGÜRTEL-OBERARM",
+   "gruppe": "Schulter – Muskeln",
+   "kr": "M-DEL",
+   "name": "Deltoideus"
+  },
+  {
+   "region": "SCHULTERGÜRTEL-OBERARM",
+   "gruppe": "Schulter – Muskeln",
+   "kr": "M-BIC",
+   "name": "Bizeps (Sehnen/Schulterbezug)"
+  },
+  {
+   "region": "SCHULTERGÜRTEL-OBERARM",
+   "gruppe": "Schulter – Muskeln",
+   "kr": "M-TRI",
+   "name": "Trizeps (Schulter/Arm)"
+  },
+  {
+   "region": "SCHULTERGÜRTEL-OBERARM",
+   "gruppe": "Schulter – Muskeln",
+   "kr": "M-LAT",
+   "name": "Latissimus dorsi"
+  },
+  {
+   "region": "SCHULTERGÜRTEL-OBERARM",
+   "gruppe": "Schulter – System/Region",
+   "kr": "THI",
+   "name": "Thoracic Inlet (funktionell Schultergürtel)"
+  },
+  {
+   "region": "ELLENBOGEN-UNTERARM",
+   "gruppe": "Ellenbogen/Unterarm – Knochen/Gelenke",
+   "kr": "HUM",
+   "name": "Humerus"
+  },
+  {
+   "region": "ELLENBOGEN-UNTERARM",
+   "gruppe": "Ellenbogen/Unterarm – Knochen/Gelenke",
+   "kr": "ELB",
+   "name": "Ellenbogengelenk"
+  },
+  {
+   "region": "ELLENBOGEN-UNTERARM",
+   "gruppe": "Ellenbogen/Unterarm – Knochen/Gelenke",
+   "kr": "RAD",
+   "name": "Radius"
+  },
+  {
+   "region": "ELLENBOGEN-UNTERARM",
+   "gruppe": "Ellenbogen/Unterarm – Knochen/Gelenke",
+   "kr": "ULN",
+   "name": "Ulna"
+  },
+  {
+   "region": "ELLENBOGEN-UNTERARM",
+   "gruppe": "Ellenbogen/Unterarm – Knochen/Gelenke",
+   "kr": "PRU",
+   "name": "Prox. Radioulnargelenk"
+  },
+  {
+   "region": "ELLENBOGEN-UNTERARM",
+   "gruppe": "Ellenbogen/Unterarm – Knochen/Gelenke",
+   "kr": "DRU",
+   "name": "Dist. Radioulnargelenk"
+  },
+  {
+   "region": "ELLENBOGEN-UNTERARM",
+   "gruppe": "Ellenbogen/Unterarm – Knochen/Gelenke",
+   "kr": "IOM",
+   "name": "Interossäre Membran (Unterarm)"
+  },
+  {
+   "region": "ELLENBOGEN-UNTERARM",
+   "gruppe": "Ellenbogen/Unterarm – Muskeln",
+   "kr": "M-EXT.CRL",
+   "name": "M. Extensor Carpi Radialis Longus"
+  },
+  {
+   "region": "ELLENBOGEN-UNTERARM",
+   "gruppe": "Ellenbogen/Unterarm – Muskeln",
+   "kr": "M-BIC-BR",
+   "name": "M. Biceps Brachii"
+  },
+  {
+   "region": "ELLENBOGEN-UNTERARM",
+   "gruppe": "Ellenbogen/Unterarm – Muskeln",
+   "kr": "MM-FLU",
+   "name": "Unterarmflexoren (Gruppe)"
+  },
+  {
+   "region": "ELLENBOGEN-UNTERARM",
+   "gruppe": "Ellenbogen/Unterarm – Muskeln",
+   "kr": "MM-EXU",
+   "name": "Unterarmextensoren (Gruppe)"
+  },
+  {
+   "region": "HAND",
+   "gruppe": "Hand – Knochen/Gelenke",
+   "kr": "HG",
+   "name": "Handgelenk (Radiokarpal)"
+  },
+  {
+   "region": "HAND",
+   "gruppe": "Hand – Knochen/Gelenke",
+   "kr": "CAR",
+   "name": "Handwurzel (Carpus)"
+  },
+  {
+   "region": "HAND",
+   "gruppe": "Hand – Knochen/Gelenke",
+   "kr": "METC",
+   "name": "Mittelhand (Metacarpalia)"
+  },
+  {
+   "region": "HAND",
+   "gruppe": "Hand – Knochen/Gelenke",
+   "kr": "KAT",
+   "name": "Karpaltunnel"
+  },
+  {
+   "region": "HAND",
+   "gruppe": "Hand – Daumen/Finger",
+   "kr": "THU",
+   "name": "Daumen"
+  },
+  {
+   "region": "HAND",
+   "gruppe": "Hand – Daumen/Finger",
+   "kr": "FIN",
+   "name": "Finger"
+  },
+  {
+   "region": "HAND",
+   "gruppe": "Hand – Muskeln",
+   "kr": "MM-THN",
+   "name": "Thenar (Daumenballen)"
+  },
+  {
+   "region": "HAND",
+   "gruppe": "Hand – Muskeln",
+   "kr": "MM-HAN",
+   "name": "Intrinsische Handmuskeln (Gruppe)"
+  },
+  {
+   "region": "RUMPF",
+   "gruppe": "LWS – Segmente/Gelenke",
+   "kr": "LWS",
+   "name": "Lendenwirbelsäule (gesamt)"
+  },
+  {
+   "region": "RUMPF",
+   "gruppe": "LWS – Segmente/Gelenke",
+   "kr": "L1-L2",
+   "name": ""
+  },
+  {
+   "region": "RUMPF",
+   "gruppe": "LWS – Segmente/Gelenke",
+   "kr": "L2-L3",
+   "name": ""
+  },
+  {
+   "region": "RUMPF",
+   "gruppe": "LWS – Segmente/Gelenke",
+   "kr": "L3-L4",
+   "name": ""
+  },
+  {
+   "region": "RUMPF",
+   "gruppe": "LWS – Segmente/Gelenke",
+   "kr": "L4-L5",
+   "name": ""
+  },
+  {
+   "region": "RUMPF",
+   "gruppe": "LWS – Segmente/Gelenke",
+   "kr": "L5-S1",
+   "name": "Lumbosakraler Übergang (L5–S1)"
+  },
+  {
+   "region": "RUMPF",
+   "gruppe": "LWS – Segmente/Gelenke",
+   "kr": "LSÜ",
+   "name": "Lumbosakraler Übergang (L5–S1)"
+  },
+  {
+   "region": "RUMPF",
+   "gruppe": "LWS – Segmente/Gelenke",
+   "kr": "DIS",
+   "name": "Bandscheibe (Discus)"
+  },
+  {
+   "region": "RUMPF",
+   "gruppe": "LWS – Muskeln",
+   "kr": "MM-ERE-LWS",
+   "name": "Erector spinae (Gruppe)-LWS"
+  },
+  {
+   "region": "RUMPF",
+   "gruppe": "LWS – Muskeln",
+   "kr": "M-QL",
+   "name": "Quadratus lumborum"
+  },
+  {
+   "region": "RUMPF",
+   "gruppe": "Bauch – Organe",
+   "kr": "STO",
+   "name": "Magen"
+  },
+  {
+   "region": "RUMPF",
+   "gruppe": "Bauch – Organe",
+   "kr": "OM-MM",
+   "name": "Omentum Minus / Majus"
+  },
+  {
+   "region": "RUMPF",
+   "gruppe": "Bauch – Organe",
+   "kr": "SPI",
+   "name": "Spinkter / Klappen"
+  },
+  {
+   "region": "RUMPF",
+   "gruppe": "Bauch – Organe",
+   "kr": "LIV",
+   "name": "Leber"
+  },
+  {
+   "region": "RUMPF",
+   "gruppe": "Bauch – Organe",
+   "kr": "GAL",
+   "name": "Gallenwege/Gallenblase"
+  },
+  {
+   "region": "RUMPF",
+   "gruppe": "Bauch – Organe",
+   "kr": "PAN",
+   "name": "Pankreas"
+  },
+  {
+   "region": "RUMPF",
+   "gruppe": "Bauch – Organe",
+   "kr": "SPL",
+   "name": "Milz"
+  },
+  {
+   "region": "RUMPF",
+   "gruppe": "Bauch – Organe",
+   "kr": "DUN",
+   "name": "Dünndarm (Duo 1,2,3 (Duodenus, Jejenum, Ileum))"
+  },
+  {
+   "region": "RUMPF",
+   "gruppe": "Bauch – Organe",
+   "kr": "CO",
+   "name": "Dickdarm (Colon) (Colon; Acendenz, Transverum, Deszendenz, Sigmoid, Rectum)"
+  },
+  {
+   "region": "RUMPF",
+   "gruppe": "Bauch – Organe",
+   "kr": "MES",
+   "name": "Mesenterium"
+  },
+  {
+   "region": "BECKEN",
+   "gruppe": "Becken – Knochen/Gelenke",
+   "kr": "PEL",
+   "name": "Becken (gesamt)"
+  },
+  {
+   "region": "BECKEN",
+   "gruppe": "Becken – Knochen/Gelenke",
+   "kr": "ILM",
+   "name": "Ilium"
+  },
+  {
+   "region": "BECKEN",
+   "gruppe": "Becken – Knochen/Gelenke",
+   "kr": "SAC",
+   "name": "Sacrum"
+  },
+  {
+   "region": "BECKEN",
+   "gruppe": "Becken – Knochen/Gelenke",
+   "kr": "ISG",
+   "name": "Iliosakralgelenk"
+  },
+  {
+   "region": "BECKEN",
+   "gruppe": "Becken – Knochen/Gelenke",
+   "kr": "SYM",
+   "name": "Symphysis Pubis"
+  },
+  {
+   "region": "BECKEN",
+   "gruppe": "Becken – Diaphragma",
+   "kr": "DIA-P",
+   "name": "Diaphragma pelvikal (Beckenboden)"
+  },
+  {
+   "region": "BECKEN",
+   "gruppe": "Becken – Muskeln",
+   "kr": "M-ILI",
+   "name": "Iliacus"
+  },
+  {
+   "region": "BECKEN",
+   "gruppe": "Becken – Muskeln",
+   "kr": "M-PSO",
+   "name": "Psoas major"
+  },
+  {
+   "region": "BECKEN",
+   "gruppe": "Becken – Muskeln",
+   "kr": "M-ILP",
+   "name": "Iliopsoas (gesamt)"
+  },
+  {
+   "region": "BECKEN",
+   "gruppe": "Becken – Muskeln",
+   "kr": "M-PIR",
+   "name": "Piriformis"
+  },
+  {
+   "region": "BECKEN",
+   "gruppe": "Becken – Muskeln",
+   "kr": "M-OBT",
+   "name": "Obturator internus/externus"
+  },
+  {
+   "region": "BECKEN",
+   "gruppe": "Becken – Muskeln",
+   "kr": "MM-GLU",
+   "name": "Glutealmuskeln (Gruppe)"
+  },
+  {
+   "region": "BECKEN",
+   "gruppe": "Becken – Organe",
+   "kr": "BLD",
+   "name": "Blase"
+  },
+  {
+   "region": "BECKEN",
+   "gruppe": "Becken – Organe",
+   "kr": "UTR",
+   "name": "Uterus (Gebärmutter)"
+  },
+  {
+   "region": "BECKEN",
+   "gruppe": "Becken – Organe",
+   "kr": "OVAR",
+   "name": "Ovarien (Eierstöcke)"
+  },
+  {
+   "region": "BECKEN",
+   "gruppe": "Becken – Organe",
+   "kr": "PRO",
+   "name": "Prostata"
+  },
+  {
+   "region": "HUFTE-OBERSCHÄNKEL",
+   "gruppe": "Hüfte – Gelenk/Knochen",
+   "kr": "HIP",
+   "name": "Hüftgelenk"
+  },
+  {
+   "region": "HUFTE-OBERSCHÄNKEL",
+   "gruppe": "Hüfte – Gelenk/Knochen",
+   "kr": "FEM",
+   "name": "Femur"
+  },
+  {
+   "region": "HUFTE-OBERSCHÄNKEL",
+   "gruppe": "Oberschenkel – Muskeln",
+   "kr": "MM-QUA",
+   "name": "Quadrizeps (Gruppe)"
+  },
+  {
+   "region": "HUFTE-OBERSCHÄNKEL",
+   "gruppe": "Oberschenkel – Muskeln",
+   "kr": "MM-VAST",
+   "name": "M. Vastus Medialis/Lateralis/Intermedialis"
+  },
+  {
+   "region": "HUFTE-OBERSCHÄNKEL",
+   "gruppe": "Oberschenkel – Muskeln",
+   "kr": "M-SART",
+   "name": "M. Sartorius"
+  },
+  {
+   "region": "HUFTE-OBERSCHÄNKEL",
+   "gruppe": "Oberschenkel – Muskeln",
+   "kr": "M-PEC",
+   "name": "M. Pectineus"
+  },
+  {
+   "region": "HUFTE-OBERSCHÄNKEL",
+   "gruppe": "Oberschenkel – Muskeln",
+   "kr": "M-GRA",
+   "name": "M. Gracilis"
+  },
+  {
+   "region": "HUFTE-OBERSCHÄNKEL",
+   "gruppe": "Oberschenkel – Muskeln",
+   "kr": "M-TENS",
+   "name": "M. Tensor Fasciae Latae"
+  },
+  {
+   "region": "HUFTE-OBERSCHÄNKEL",
+   "gruppe": "Oberschenkel – Muskeln",
+   "kr": "TIT",
+   "name": "Tractus Iliotibialis"
+  },
+  {
+   "region": "HUFTE-OBERSCHÄNKEL",
+   "gruppe": "Oberschenkel – Muskeln",
+   "kr": "M-HAM",
+   "name": "Ham Strings"
+  },
+  {
+   "region": "HUFTE-OBERSCHÄNKEL",
+   "gruppe": "Oberschenkel – Muskeln",
+   "kr": "M-BIF",
+   "name": "Biceps femoris"
+  },
+  {
+   "region": "HUFTE-OBERSCHÄNKEL",
+   "gruppe": "Oberschenkel – Muskeln",
+   "kr": "M-SEM",
+   "name": "Semimembranosus"
+  },
+  {
+   "region": "HUFTE-OBERSCHÄNKEL",
+   "gruppe": "Oberschenkel – Muskeln",
+   "kr": "M-SET",
+   "name": "Semitendinosus"
+  },
+  {
+   "region": "HUFTE-OBERSCHÄNKEL",
+   "gruppe": "Oberschenkel – Muskeln",
+   "kr": "MM-ADD",
+   "name": "Adduktoren (Gruppe)"
+  },
+  {
+   "region": "KNIE",
+   "gruppe": "Knie – Gelenk/Strukturen",
+   "kr": "KNE",
+   "name": "Kniegelenk"
+  },
+  {
+   "region": "KNIE",
+   "gruppe": "Knie – Gelenk/Strukturen",
+   "kr": "PAT",
+   "name": "Patella"
+  },
+  {
+   "region": "KNIE",
+   "gruppe": "Knie – Gelenk/Strukturen",
+   "kr": "MEN",
+   "name": "Menisken"
+  },
+  {
+   "region": "KNIE",
+   "gruppe": "Knie – Gelenk/Strukturen",
+   "kr": "I-A-BAND",
+   "name": "Innenband / Außenband"
+  },
+  {
+   "region": "KNIE",
+   "gruppe": "Knie – Gelenk/Strukturen",
+   "kr": "PTJ",
+   "name": "Prox. Tibiofibulargelenk"
+  },
+  {
+   "region": "KNIE",
+   "gruppe": "Knie – Muskeln",
+   "kr": "M-POP",
+   "name": "Popliteus"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Knochen - Gelenke",
+   "kr": "FIB",
+   "name": "Fibula"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Knochen - Gelenke",
+   "kr": "TIB",
+   "name": "Tibia"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Knochen - Gelenke",
+   "kr": "TAL",
+   "name": "Talus"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Knochen - Gelenke",
+   "kr": "CAL",
+   "name": "Calcaneus"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Knochen - Gelenke",
+   "kr": "NAV",
+   "name": "Naviculare"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Knochen - Gelenke",
+   "kr": "CUB",
+   "name": "Cuboid"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Knochen - Gelenke",
+   "kr": "CUN1",
+   "name": "Cuneiforme I"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Knochen - Gelenke",
+   "kr": "CUN2",
+   "name": "Cuneiforme II"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Knochen - Gelenke",
+   "kr": "CUN3",
+   "name": "Cuneiforme III"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Knochen - Gelenke",
+   "kr": "MT1",
+   "name": "Metatarsale I (Großzeh)"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Knochen - Gelenke",
+   "kr": "MT2",
+   "name": "Metatarsale II"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Knochen - Gelenke",
+   "kr": "MT3",
+   "name": "Metatarsale III"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Knochen - Gelenke",
+   "kr": "MT4",
+   "name": "Metatarsale IV"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Knochen - Gelenke",
+   "kr": "MT5",
+   "name": "Metatarsale V (Kleinzeh)"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Knochen - Gelenke",
+   "kr": "TOE",
+   "name": "Zehen"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Knochen - Gelenke",
+   "kr": "PHX",
+   "name": "Phalangen (Zehenknochen)"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Knochen - Gelenke",
+   "kr": "OSG",
+   "name": "Oberes Sprunggelenk"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Knochen - Gelenke",
+   "kr": "USG",
+   "name": "Unteres Sprunggelenk"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Unterschenkel / Fuß – Muskeln",
+   "kr": "MM-GAS",
+   "name": "Gastrocnemius (Gruppe)"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Unterschenkel / Fuß – Muskeln",
+   "kr": "M-SOL",
+   "name": "Soleus"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Unterschenkel / Fuß – Muskeln",
+   "kr": "M-TIB",
+   "name": "Tibialis anterior /Posterior"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Unterschenkel / Fuß – Muskeln",
+   "kr": "MM-PER",
+   "name": "Peronei/Fibularis (Gruppe)"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Unterschenkel / Fuß – Muskeln",
+   "kr": "MM-FUSS",
+   "name": "Fußsohlen  Muskeln"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Sehnen / Weichteil / Faszien",
+   "kr": "ACH",
+   "name": "Achillessehne"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Sehnen / Weichteil / Faszien",
+   "kr": "SYN",
+   "name": "Syndesmose (distal Tib-Fib)"
+  },
+  {
+   "region": "UNTERSCHÄNKEL-FUSS",
+   "gruppe": "Sehnen / Weichteil / Faszien",
+   "kr": "PLF",
+   "name": "Plantarfaszie"
+  }
+ ],
+ "key_steps": [
+  {
+   "bereich": "REGION / STUKTUR",
+   "ks": "KS",
+   "technik": "TECHNIK",
+   "ziffer": "Abrechnung (Ziffer – Text)",
+   "scope": "KR-Scope"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "HVLA",
+   "technik": "High Velocity Low Amplitude Thrust (Manipulation)",
+   "ziffer": "34.1 – Chiropraktische Behandlung",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "HVLA",
+   "technik": "High Velocity Low Amplitude Thrust (Manipulation)",
+   "ziffer": "34.2 – Chiropraktischer Eingriff",
+   "scope": "HWS, BWS, LWS, ISG"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "HVLA",
+   "technik": "High Velocity Low Amplitude Thrust (Manipulation)",
+   "ziffer": "35.1 – Osteopathische Behandlung",
+   "scope": "Kiefergelenk"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "HVLA",
+   "technik": "High Velocity Low Amplitude Thrust (Manipulation)",
+   "ziffer": "35.2 – Osteopathische Behandlung",
+   "scope": "Schulter, ISG"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "HVLA",
+   "technik": "High Velocity Low Amplitude Thrust (Manipulation)",
+   "ziffer": "35.3 – Osteopathische Behandlung",
+   "scope": "Arm, Bein"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "HVLA",
+   "technik": "High Velocity Low Amplitude Thrust (Manipulation)",
+   "ziffer": "35.4 – Osteopathische Behandlung",
+   "scope": "Knie, Schlüsselbein"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "HVLA",
+   "technik": "High Velocity Low Amplitude Thrust (Manipulation)",
+   "ziffer": "35.5 – Osteopathische Behandlung",
+   "scope": "Daumen"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "HVLA",
+   "technik": "High Velocity Low Amplitude Thrust (Manipulation)",
+   "ziffer": "35.6 – Osteopathische Behandlung",
+   "scope": "Finger, Zehen"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "HVLA",
+   "technik": "High Velocity Low Amplitude Thrust (Manipulation)",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "BWS, Rippen, Sternum, Clavicula, Thoracic Inlet"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "HVLA",
+   "technik": "High Velocity Low Amplitude Thrust (Manipulation)",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "HVLA",
+   "technik": "High Velocity Low Amplitude Thrust (Manipulation)",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MOB",
+   "technik": "Mobilisation (translatorisch)",
+   "ziffer": "34.1 – Chiropraktische Behandlung",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MOB",
+   "technik": "Mobilisation (translatorisch)",
+   "ziffer": "35.1 – Osteopathische Behandlung",
+   "scope": "Kiefergelenk"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MOB",
+   "technik": "Mobilisation (translatorisch)",
+   "ziffer": "35.2 – Osteopathische Behandlung",
+   "scope": "Schulter, ISG"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MOB",
+   "technik": "Mobilisation (translatorisch)",
+   "ziffer": "35.3 – Osteopathische Behandlung",
+   "scope": "Arm, Bein"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MOB",
+   "technik": "Mobilisation (translatorisch)",
+   "ziffer": "35.4 – Osteopathische Behandlung",
+   "scope": "Knie, Schlüsselbein"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MOB",
+   "technik": "Mobilisation (translatorisch)",
+   "ziffer": "35.5 – Osteopathische Behandlung",
+   "scope": "Daumen"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MOB",
+   "technik": "Mobilisation (translatorisch)",
+   "ziffer": "35.6 – Osteopathische Behandlung",
+   "scope": "Finger, Zehen"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MOB",
+   "technik": "Mobilisation (translatorisch)",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "BWS, Rippen, Sternum, Clavicula, Thoracic Inlet"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MOB",
+   "technik": "Mobilisation (translatorisch)",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MOB",
+   "technik": "Mobilisation (translatorisch)",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MOB",
+   "technik": "Mobilisation (translatorisch)",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MOB",
+   "technik": "Mobilisation (translatorisch)",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "GLI",
+   "technik": "Translatorisches Gleiten",
+   "ziffer": "34.1 – Chiropraktische Behandlung",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "GLI",
+   "technik": "Translatorisches Gleiten",
+   "ziffer": "35.1 – Osteopathische Behandlung",
+   "scope": "Kiefergelenk"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "GLI",
+   "technik": "Translatorisches Gleiten",
+   "ziffer": "35.2 – Osteopathische Behandlung",
+   "scope": "Schulter, ISG"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "GLI",
+   "technik": "Translatorisches Gleiten",
+   "ziffer": "35.3 – Osteopathische Behandlung",
+   "scope": "Arm, Bein"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "GLI",
+   "technik": "Translatorisches Gleiten",
+   "ziffer": "35.4 – Osteopathische Behandlung",
+   "scope": "Knie, Schlüsselbein"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "GLI",
+   "technik": "Translatorisches Gleiten",
+   "ziffer": "35.5 – Osteopathische Behandlung",
+   "scope": "Daumen"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "GLI",
+   "technik": "Translatorisches Gleiten",
+   "ziffer": "35.6 – Osteopathische Behandlung",
+   "scope": "Finger, Zehen"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "GLI",
+   "technik": "Translatorisches Gleiten",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "GLI",
+   "technik": "Translatorisches Gleiten",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "GLI",
+   "technik": "Translatorisches Gleiten",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "GLI",
+   "technik": "Translatorisches Gleiten",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "ART",
+   "technik": "Artikulation",
+   "ziffer": "34.1 – Chiropraktische Behandlung",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "ART",
+   "technik": "Artikulation",
+   "ziffer": "35.1 – Osteopathische Behandlung",
+   "scope": "Kiefergelenk"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "ART",
+   "technik": "Artikulation",
+   "ziffer": "35.2 – Osteopathische Behandlung",
+   "scope": "Schulter, ISG"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "ART",
+   "technik": "Artikulation",
+   "ziffer": "35.3 – Osteopathische Behandlung",
+   "scope": "Arm, Bein"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "ART",
+   "technik": "Artikulation",
+   "ziffer": "35.4 – Osteopathische Behandlung",
+   "scope": "Knie, Schlüsselbein"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "ART",
+   "technik": "Artikulation",
+   "ziffer": "35.5 – Osteopathische Behandlung",
+   "scope": "Daumen"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "ART",
+   "technik": "Artikulation",
+   "ziffer": "35.6 – Osteopathische Behandlung",
+   "scope": "Finger, Zehen"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "ART",
+   "technik": "Artikulation",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "BWS, Rippen, Sternum, Clavicula, Thoracic Inlet"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "ART",
+   "technik": "Artikulation",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "ART",
+   "technik": "Artikulation",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "ART",
+   "technik": "Artikulation",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "ART",
+   "technik": "Artikulation",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "TRA",
+   "technik": "Traktion",
+   "ziffer": "34.1 – Chiropraktische Behandlung",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "TRA",
+   "technik": "Traktion",
+   "ziffer": "35.1 – Osteopathische Behandlung",
+   "scope": "Kiefergelenk"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "TRA",
+   "technik": "Traktion",
+   "ziffer": "35.2 – Osteopathische Behandlung",
+   "scope": "Schulter, ISG"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "TRA",
+   "technik": "Traktion",
+   "ziffer": "35.3 – Osteopathische Behandlung",
+   "scope": "Arm, Bein"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "TRA",
+   "technik": "Traktion",
+   "ziffer": "35.4 – Osteopathische Behandlung",
+   "scope": "Knie, Schlüsselbein"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "TRA",
+   "technik": "Traktion",
+   "ziffer": "35.5 – Osteopathische Behandlung",
+   "scope": "Daumen"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "TRA",
+   "technik": "Traktion",
+   "ziffer": "35.6 – Osteopathische Behandlung",
+   "scope": "Finger, Zehen"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "TRA",
+   "technik": "Traktion",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "TRA",
+   "technik": "Traktion",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "TRA",
+   "technik": "Traktion",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "TRA",
+   "technik": "Traktion",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "BLT",
+   "technik": "Balanced Ligamentous Tension",
+   "ziffer": "34.1 – Chiropraktische Behandlung",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "BLT",
+   "technik": "Balanced Ligamentous Tension",
+   "ziffer": "35.1 – Osteopathische Behandlung",
+   "scope": "Kiefergelenk"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "BLT",
+   "technik": "Balanced Ligamentous Tension",
+   "ziffer": "35.2 – Osteopathische Behandlung",
+   "scope": "Schulter, ISG"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "BLT",
+   "technik": "Balanced Ligamentous Tension",
+   "ziffer": "35.3 – Osteopathische Behandlung",
+   "scope": "Arm, Bein"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "BLT",
+   "technik": "Balanced Ligamentous Tension",
+   "ziffer": "35.4 – Osteopathische Behandlung",
+   "scope": "Knie, Schlüsselbein"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "BLT",
+   "technik": "Balanced Ligamentous Tension",
+   "ziffer": "35.5 – Osteopathische Behandlung",
+   "scope": "Daumen"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "BLT",
+   "technik": "Balanced Ligamentous Tension",
+   "ziffer": "35.6 – Osteopathische Behandlung",
+   "scope": "Finger, Zehen"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "BLT",
+   "technik": "Balanced Ligamentous Tension",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "BWS, Rippen, Sternum, Clavicula, Thoracic Inlet"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "BLT",
+   "technik": "Balanced Ligamentous Tension",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "BLT",
+   "technik": "Balanced Ligamentous Tension",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "BLT",
+   "technik": "Balanced Ligamentous Tension",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "BLT",
+   "technik": "Balanced Ligamentous Tension",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MET",
+   "technik": "Muscle Energy Technique",
+   "ziffer": "34.1 – Chiropraktische Behandlung",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MET",
+   "technik": "Muscle Energy Technique",
+   "ziffer": "35.1 – Osteopathische Behandlung",
+   "scope": "Kiefergelenk"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MET",
+   "technik": "Muscle Energy Technique",
+   "ziffer": "35.2 – Osteopathische Behandlung",
+   "scope": "Schulter, ISG"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MET",
+   "technik": "Muscle Energy Technique",
+   "ziffer": "35.3 – Osteopathische Behandlung",
+   "scope": "Arm, Bein"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MET",
+   "technik": "Muscle Energy Technique",
+   "ziffer": "35.4 – Osteopathische Behandlung",
+   "scope": "Knie, Schlüsselbein"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MET",
+   "technik": "Muscle Energy Technique",
+   "ziffer": "35.5 – Osteopathische Behandlung",
+   "scope": "Daumen"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MET",
+   "technik": "Muscle Energy Technique",
+   "ziffer": "35.6 – Osteopathische Behandlung",
+   "scope": "Finger, Zehen"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MET",
+   "technik": "Muscle Energy Technique",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "BWS, Rippen, Sternum, Clavicula, Thoracic Inlet"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MET",
+   "technik": "Muscle Energy Technique",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MET",
+   "technik": "Muscle Energy Technique",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MET",
+   "technik": "Muscle Energy Technique",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MET",
+   "technik": "Muscle Energy Technique",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "STL",
+   "technik": "Still Technique",
+   "ziffer": "34.1 – Chiropraktische Behandlung",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "STL",
+   "technik": "Still Technique",
+   "ziffer": "35.1 – Osteopathische Behandlung",
+   "scope": "Kiefergelenk"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "STL",
+   "technik": "Still Technique",
+   "ziffer": "35.2 – Osteopathische Behandlung",
+   "scope": "Schulter, ISG"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "STL",
+   "technik": "Still Technique",
+   "ziffer": "35.3 – Osteopathische Behandlung",
+   "scope": "Arm, Bein"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "STL",
+   "technik": "Still Technique",
+   "ziffer": "35.4 – Osteopathische Behandlung",
+   "scope": "Knie, Schlüsselbein"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "STL",
+   "technik": "Still Technique",
+   "ziffer": "35.5 – Osteopathische Behandlung",
+   "scope": "Daumen"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "STL",
+   "technik": "Still Technique",
+   "ziffer": "35.6 – Osteopathische Behandlung",
+   "scope": "Finger, Zehen"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "STL",
+   "technik": "Still Technique",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "BWS, Rippen, Sternum, Clavicula, Thoracic Inlet"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "STL",
+   "technik": "Still Technique",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "STL",
+   "technik": "Still Technique",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "STL",
+   "technik": "Still Technique",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "STL",
+   "technik": "Still Technique",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "GOT",
+   "technik": "General Osteopathic Technique",
+   "ziffer": "34.1 – Chiropraktische Behandlung",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "GOT",
+   "technik": "General Osteopathic Technique",
+   "ziffer": "35.1 – Osteopathische Behandlung",
+   "scope": "Kiefergelenk"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "GOT",
+   "technik": "General Osteopathic Technique",
+   "ziffer": "35.2 – Osteopathische Behandlung",
+   "scope": "Schulter, ISG"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "GOT",
+   "technik": "General Osteopathic Technique",
+   "ziffer": "35.3 – Osteopathische Behandlung",
+   "scope": "Arm, Bein"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "GOT",
+   "technik": "General Osteopathic Technique",
+   "ziffer": "35.4 – Osteopathische Behandlung",
+   "scope": "Knie, Schlüsselbein"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "GOT",
+   "technik": "General Osteopathic Technique",
+   "ziffer": "35.5 – Osteopathische Behandlung",
+   "scope": "Daumen"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "GOT",
+   "technik": "General Osteopathic Technique",
+   "ziffer": "35.6 – Osteopathische Behandlung",
+   "scope": "Finger, Zehen"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "GOT",
+   "technik": "General Osteopathic Technique",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "BWS, Rippen, Sternum, Clavicula, Thoracic Inlet"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "GOT",
+   "technik": "General Osteopathic Technique",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "GOT",
+   "technik": "General Osteopathic Technique",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "GOT",
+   "technik": "General Osteopathic Technique",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "GOT",
+   "technik": "General Osteopathic Technique",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "alle Gelenke"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MEN",
+   "technik": "Meniskus Mobilisation",
+   "ziffer": "35.4 – Osteopathische Behandlung",
+   "scope": "Knie"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MEN",
+   "technik": "Meniskus Mobilisation",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Knie"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MEN",
+   "technik": "Meniskus Mobilisation",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Knie"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MEN",
+   "technik": "Meniskus Mobilisation",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Knie"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "MEN",
+   "technik": "Meniskus Mobilisation",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "Knie"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "PDP",
+   "technik": "Pumping Disc (Bandscheibe)",
+   "ziffer": "34.1 – Chiropraktische Behandlung",
+   "scope": "HWS, BWS, LWS"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "PDP",
+   "technik": "Pumping Disc (Bandscheibe)",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "HWS, BWS, LWS"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "PDP",
+   "technik": "Pumping Disc (Bandscheibe)",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "HWS, BWS, LWS"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "PDP",
+   "technik": "Pumping Disc (Bandscheibe)",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "HWS, BWS, LWS"
+  },
+  {
+   "bereich": "Gelenk/Kapsel/Knochen (intraartikulär)",
+   "ks": "PDP",
+   "technik": "Pumping Disc (Bandscheibe)",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "HWS, BWS, LWS"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "KMT",
+   "technik": "Klassische Massagetherapie",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "BWS, Rippen, Sternum, Clavicula, Thoracic Inlet"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "KMT",
+   "technik": "Klassische Massagetherapie",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Alle Knochen, Gelenke, Muskel, Faszie, Sehne, Organe"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "KMT",
+   "technik": "Klassische Massagetherapie",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Alle Knochen, Gelenke, Muskel, Faszie, Sehne, Organe"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "KMT",
+   "technik": "Klassische Massagetherapie",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Alle Knochen, Gelenke, Muskel, Faszie, Sehne, Organe"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "KMT",
+   "technik": "Klassische Massagetherapie",
+   "ziffer": "20.5 – Großmassage",
+   "scope": "Alle Knochen, Gelenke, Muskel, Faszie, Sehne, Organe"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "KMT",
+   "technik": "Klassische Massagetherapie",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "Alle Knochen, Gelenke, Muskel, Faszie, Sehne, Organe"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "BGM",
+   "technik": "Bindegewebsmassage",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "BWS, Rippen, Sternum, Clavicula, Thoracic Inlet"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "BGM",
+   "technik": "Bindegewebsmassage",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Alle Knochen, Gelenke, Muskel, Faszie, Sehne, Organe"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "BGM",
+   "technik": "Bindegewebsmassage",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Alle Knochen, Gelenke, Muskel, Faszie, Sehne, Organe"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "BGM",
+   "technik": "Bindegewebsmassage",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Alle Knochen, Gelenke, Muskel, Faszie, Sehne, Organe"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "BGM",
+   "technik": "Bindegewebsmassage",
+   "ziffer": "20.5 – Großmassage",
+   "scope": "Alle Knochen, Gelenke, Muskel, Faszie, Sehne, Organe"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "BGM",
+   "technik": "Bindegewebsmassage",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "Alle Knochen, Gelenke, Muskel, Faszie, Sehne, Organe"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "PEM",
+   "technik": "Periostmassage",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Alle Knochen, Gelenke, Muskel, Faszie, Sehne, Organe"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "PEM",
+   "technik": "Periostmassage",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Alle Knochen, Gelenke, Muskel, Faszie, Sehne, Organe"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "PEM",
+   "technik": "Periostmassage",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Alle Knochen, Gelenke, Muskel, Faszie, Sehne, Organe"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "PEM",
+   "technik": "Periostmassage",
+   "ziffer": "20.5 – Großmassage",
+   "scope": "Alle Knochen, Gelenke, Muskel, Faszie, Sehne, Organe"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "PEM",
+   "technik": "Periostmassage",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "Alle Knochen, Gelenke, Muskel, Faszie, Sehne, Organe"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "MLD",
+   "technik": "Manuelle Lymphdrainage",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Alle Knochen, Gelenke, Muskel, Faszie, Sehne, Organe"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "MLD",
+   "technik": "Manuelle Lymphdrainage",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Alle Knochen, Gelenke, Muskel, Faszie, Sehne, Organe"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "MLD",
+   "technik": "Manuelle Lymphdrainage",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "Alle Knochen, Gelenke, Muskel, Faszie, Sehne, Organe"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "TPT",
+   "technik": "Triggerpunktbehandlung",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "BWS, Rippen, Sternum, Clavicula, Thoracic Inlet"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "TPT",
+   "technik": "Triggerpunktbehandlung",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "TPT",
+   "technik": "Triggerpunktbehandlung",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "TPT",
+   "technik": "Triggerpunktbehandlung",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "TPT",
+   "technik": "Triggerpunktbehandlung",
+   "ziffer": "20.5 – Großmassage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "TPT",
+   "technik": "Triggerpunktbehandlung",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "TND",
+   "technik": "Tenderpoint",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "BWS, Rippen, Sternum, Clavicula, Thoracic Inlet"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "TND",
+   "technik": "Tenderpoint",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "TND",
+   "technik": "Tenderpoint",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "TND",
+   "technik": "Tenderpoint",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "TND",
+   "technik": "Tenderpoint",
+   "ziffer": "20.5 – Großmassage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "TND",
+   "technik": "Tenderpoint",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "SCS",
+   "technik": "Strain Counterstrain",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "BWS, Rippen, Sternum, Clavicula, Thoracic Inlet"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "SCS",
+   "technik": "Strain Counterstrain",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "SCS",
+   "technik": "Strain Counterstrain",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "SCS",
+   "technik": "Strain Counterstrain",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "SCS",
+   "technik": "Strain Counterstrain",
+   "ziffer": "20.5 – Großmassage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "SCS",
+   "technik": "Strain Counterstrain",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "PIR",
+   "technik": "Postisometrische Relaxation",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "PIR",
+   "technik": "Postisometrische Relaxation",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "PIR",
+   "technik": "Postisometrische Relaxation",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "PIR",
+   "technik": "Postisometrische Relaxation",
+   "ziffer": "20.5 – Großmassage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "PIR",
+   "technik": "Postisometrische Relaxation",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "MFR",
+   "technik": "Myofascial Release",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "BWS, Rippen, Sternum, Clavicula, Thoracic Inlet"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "MFR",
+   "technik": "Myofascial Release",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "MFR",
+   "technik": "Myofascial Release",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "MFR",
+   "technik": "Myofascial Release",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "MFR",
+   "technik": "Myofascial Release",
+   "ziffer": "20.5 – Großmassage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "MFR",
+   "technik": "Myofascial Release",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "REC",
+   "technik": "Recoil",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "BWS, Rippen, Sternum, Clavicula, Thoracic Inlet, Diafragmen"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "REC",
+   "technik": "Recoil",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder / Diafragmen"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "REC",
+   "technik": "Recoil",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder / Diafragmen"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "REC",
+   "technik": "Recoil",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder / Diafragmen"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "REC",
+   "technik": "Recoil",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "Diafragmen"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "FDM",
+   "technik": "Faszien Distorsions Modell",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "BWS, Rippen, Sternum, Clavicula, Thoracic Inlet"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "FDM",
+   "technik": "Faszien Distorsions Modell",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "FDM",
+   "technik": "Faszien Distorsions Modell",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "FDM",
+   "technik": "Faszien Distorsions Modell",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "FDM",
+   "technik": "Faszien Distorsions Modell",
+   "ziffer": "20.5 – Großmassage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "FDM",
+   "technik": "Faszien Distorsions Modell",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "CFX",
+   "technik": "Querfriktion / Cross Frixtion",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "CFX",
+   "technik": "Querfriktion / Cross Frixtion",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "CFX",
+   "technik": "Querfriktion / Cross Frixtion",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "CFX",
+   "technik": "Querfriktion / Cross Frixtion",
+   "ziffer": "20.5 – Großmassage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "CFX",
+   "technik": "Querfriktion / Cross Frixtion",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "ART",
+   "technik": "Aktive Release Technique",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "BWS, Rippen, Sternum, Clavicula, Thoracic Inlet"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "ART",
+   "technik": "Aktive Release Technique",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "ART",
+   "technik": "Aktive Release Technique",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "ART",
+   "technik": "Aktive Release Technique",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "ART",
+   "technik": "Aktive Release Technique",
+   "ziffer": "20.5 – Großmassage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "ART",
+   "technik": "Aktive Release Technique",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "TGL",
+   "technik": "Sehnengleitmobilisation / tendon Gliding",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "TGL",
+   "technik": "Sehnengleitmobilisation / tendon Gliding",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "TGL",
+   "technik": "Sehnengleitmobilisation / tendon Gliding",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen / Bänder"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "TGL",
+   "technik": "Sehnengleitmobilisation / tendon Gliding",
+   "ziffer": "20.5 – Großmassage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "TGL",
+   "technik": "Sehnengleitmobilisation / tendon Gliding",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "HOK",
+   "technik": "Hooking",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "HOK",
+   "technik": "Hooking",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "HOK",
+   "technik": "Hooking",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Alle Muskel /  Faszien / Sehnen"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "HOK",
+   "technik": "Hooking",
+   "ziffer": "20.5 – Großmassage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "HOK",
+   "technik": "Hooking",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "SCR",
+   "technik": "Scraping / IASTM / Facer",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "SCR",
+   "technik": "Scraping / IASTM / Facer",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "SCR",
+   "technik": "Scraping / IASTM / Facer",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "SCR",
+   "technik": "Scraping / IASTM / Facer",
+   "ziffer": "20.5 – Großmassage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "SCR",
+   "technik": "Scraping / IASTM / Facer",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "CUP",
+   "technik": "Schröpfen",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "CUP",
+   "technik": "Schröpfen",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "CUP",
+   "technik": "Schröpfen",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "CUP",
+   "technik": "Schröpfen",
+   "ziffer": "20.5 – Großmassage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "CUP",
+   "technik": "Schröpfen",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Muskel/Faszien/Bindegewebe/Sehne/Kapsel-Bandapperat",
+   "ks": "CUP",
+   "technik": "Schröpfen",
+   "ziffer": "27.5 – Schröpfkopfmassage einschließl. Gleitmittel",
+   "scope": "Alle Muskel /  Faszien"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "VIS",
+   "technik": "Viszerale Manipulation",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "Lunge, Pleura"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "VIS",
+   "technik": "Viszerale Manipulation",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "alle Organe"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "VIS",
+   "technik": "Viszerale Manipulation",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "alle Organe"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "VIS",
+   "technik": "Viszerale Manipulation",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "alle Organe"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "VIS",
+   "technik": "Viszerale Manipulation",
+   "ziffer": "20.5 – Großmassage",
+   "scope": "alle Organe"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "VIS",
+   "technik": "Viszerale Manipulation",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "alle Organe"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "LVP",
+   "technik": "Liver Pump",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Leber"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "LVP",
+   "technik": "Liver Pump",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Leber"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "LVP",
+   "technik": "Liver Pump",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Leber"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "LVP",
+   "technik": "Liver Pump",
+   "ziffer": "20.5 – Großmassage",
+   "scope": "Leber"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "LVP",
+   "technik": "Liver Pump",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "Leber"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "SPL",
+   "technik": "Spleen Pump",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Milz"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "SPL",
+   "technik": "Spleen Pump",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Milz"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "SPL",
+   "technik": "Spleen Pump",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Milz"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "SPL",
+   "technik": "Spleen Pump",
+   "ziffer": "20.5 – Großmassage",
+   "scope": "Milz"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "SPL",
+   "technik": "Spleen Pump",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "Milz"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "THP",
+   "technik": "Thoracic Pump",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "Lunge, Pleura"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "THP",
+   "technik": "Thoracic Pump",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Lunge, Pleura"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "THP",
+   "technik": "Thoracic Pump",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Lunge, Pleura"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "THP",
+   "technik": "Thoracic Pump",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Lunge, Pleura"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "THP",
+   "technik": "Thoracic Pump",
+   "ziffer": "20.5 – Großmassage",
+   "scope": "Lunge, Pleura"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "THP",
+   "technik": "Thoracic Pump",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "Lunge, Pleura"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "LIST",
+   "technik": "Viszerales Listening",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "Lunge, Pleura"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "LIST",
+   "technik": "Viszerales Listening",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "alle Organe, alle Diaphragmen"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "LIST",
+   "technik": "Viszerales Listening",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "alle Organe, alle Diaphragmen"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "LIST",
+   "technik": "Viszerales Listening",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "alle Organe, alle Diaphragmen"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "LIST",
+   "technik": "Viszerales Listening",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "alle Organe, alle Diaphragmen"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "INT",
+   "technik": "Interne Techniken (Rectal, Vaginal, Mund)",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "vaginal, rektal, intraoral"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "INT",
+   "technik": "Interne Techniken (Rectal, Vaginal, Mund)",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "vaginal, rektal, intraoral"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "INT",
+   "technik": "Interne Techniken (Rectal, Vaginal, Mund)",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "vaginal, rektal, intraoral"
+  },
+  {
+   "bereich": "Organe",
+   "ks": "INT",
+   "technik": "Interne Techniken (Rectal, Vaginal, Mund)",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": "vaginal, rektal, intraoral"
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "DIA-M",
+   "technik": "Diaphragma Mobilisation",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "kranial, zervikal, thorakal, pelvikal"
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "DIA-M",
+   "technik": "Diaphragma Mobilisation",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "kranial, zervikal, thorakal, pelvikal"
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "DIA-M",
+   "technik": "Diaphragma Mobilisation",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "kranial, zervikal, thorakal, pelvikal"
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "DIA-M",
+   "technik": "Diaphragma Mobilisation",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "kranial, zervikal, thorakal, pelvikal"
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "DIA-M",
+   "technik": "Diaphragma Mobilisation",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": ""
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "DIA-S",
+   "technik": "Diaphragma Stretch",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "kranial, zervikal, thorakal, pelvikal"
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "DIA-S",
+   "technik": "Diaphragma Stretch",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "kranial, zervikal, thorakal, pelvikal"
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "DIA-S",
+   "technik": "Diaphragma Stretch",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "kranial, zervikal, thorakal, pelvikal"
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "DIA-S",
+   "technik": "Diaphragma Stretch",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "kranial, zervikal, thorakal, pelvikal"
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "DIA-S",
+   "technik": "Diaphragma Stretch",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": ""
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "DIA-R",
+   "technik": "Diaphragma Recoil",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "kranial, zervikal, thorakal, pelvikal, Mediastinum"
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "DIA-R",
+   "technik": "Diaphragma Recoil",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "kranial, zervikal, thorakal, pelvikal"
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "DIA-R",
+   "technik": "Diaphragma Recoil",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "kranial, zervikal, thorakal, pelvikal"
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "DIA-R",
+   "technik": "Diaphragma Recoil",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "kranial, zervikal, thorakal, pelvikal"
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "DIA-R",
+   "technik": "Diaphragma Recoil",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": ""
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "DIA-L",
+   "technik": "Diaphragma Listening",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "alle Diaphragmen"
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "DIA-L",
+   "technik": "Diaphragma Listening",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "alle Diaphragmen"
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "DIA-L",
+   "technik": "Diaphragma Listening",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "alle Diaphragmen"
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "DIA-L",
+   "technik": "Diaphragma Listening",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "alle Diaphragmen"
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "DIA-L",
+   "technik": "Diaphragma Listening",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": ""
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "LIST",
+   "technik": "Viszerales Listening",
+   "ziffer": "20.1 – Atemtherapeutische Behandlungsverfahren",
+   "scope": "alle Organe, alle Diaphragmen"
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "LIST",
+   "technik": "Viszerales Listening",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "alle Organe, alle Diaphragmen"
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "LIST",
+   "technik": "Viszerales Listening",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "alle Organe, alle Diaphragmen"
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "LIST",
+   "technik": "Viszerales Listening",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "alle Organe, alle Diaphragmen"
+  },
+  {
+   "bereich": "Diaphragmen",
+   "ks": "LIST",
+   "technik": "Viszerales Listening",
+   "ziffer": "20.6 – Lymphdrainage",
+   "scope": ""
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "CRN",
+   "technik": "Kraniale Manipulation",
+   "ziffer": "35.1 – Osteopathische Behandlung",
+   "scope": "Kiefergelenk"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "CRN",
+   "technik": "Kraniale Manipulation",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Schädel, Suturen"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "CRN",
+   "technik": "Kraniale Manipulation",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Schädel, Suturen"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "CRN",
+   "technik": "Kraniale Manipulation",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Schädel, Suturen"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "BLT-C",
+   "technik": "Balanced Ligamentous Tension-Cranium",
+   "ziffer": "35.1 – Osteopathische Behandlung",
+   "scope": "Kiefergelenk"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "BLT-C",
+   "technik": "Balanced Ligamentous Tension-Cranium",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Schädel, Suturen"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "BLT-C",
+   "technik": "Balanced Ligamentous Tension-Cranium",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Schädel, Suturen"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "BLT-C",
+   "technik": "Balanced Ligamentous Tension-Cranium",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Schädel, Suturen"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "CV4",
+   "technik": "Compression of the 4th Ventricle",
+   "ziffer": "35.1 – Osteopathische Behandlung",
+   "scope": "Kiefergelenk"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "CV4",
+   "technik": "Compression of the 4th Ventricle",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Schädel"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "CV4",
+   "technik": "Compression of the 4th Ventricle",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Schädel"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "CV4",
+   "technik": "Compression of the 4th Ventricle",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Schädel"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "SUT",
+   "technik": "Suturentechniken",
+   "ziffer": "35.1 – Osteopathische Behandlung",
+   "scope": "Kiefergelenk"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "SUT",
+   "technik": "Suturentechniken",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Suturen"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "SUT",
+   "technik": "Suturentechniken",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Suturen"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "SUT",
+   "technik": "Suturentechniken",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Suturen"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "DTX",
+   "technik": "Duratechniken",
+   "ziffer": "35.1 – Osteopathische Behandlung",
+   "scope": "Kiefergelenk"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "DTX",
+   "technik": "Duratechniken",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Dura mater"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "DTX",
+   "technik": "Duratechniken",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Dura mater"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "DTX",
+   "technik": "Duratechniken",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Dura mater"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "DTX-D",
+   "technik": "Dura-Dehnung",
+   "ziffer": "35.1 – Osteopathische Behandlung",
+   "scope": "Kiefergelenk"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "DTX-D",
+   "technik": "Dura-Dehnung",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Dura mater"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "DTX-D",
+   "technik": "Dura-Dehnung",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Dura mater"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "DTX-D",
+   "technik": "Dura-Dehnung",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Dura mater"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "SAC-R",
+   "technik": "Sacral Rocking",
+   "ziffer": "35.2 – Osteopathische Behandlung",
+   "scope": "Kiefergelenk"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "SAC-R",
+   "technik": "Sacral Rocking",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Sacrum"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "SAC-R",
+   "technik": "Sacral Rocking",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Sacrum"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "SAC-R",
+   "technik": "Sacral Rocking",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Sacrum"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "VSD",
+   "technik": "Venous Sinus Drinage",
+   "ziffer": "35.1 – Osteopathische Behandlung",
+   "scope": "Kiefergelenk"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "VSD",
+   "technik": "Venous Sinus Drinage",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Kopf / Schädel"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "VSD",
+   "technik": "Venous Sinus Drinage",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Kopf / Schädel"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "VSD",
+   "technik": "Venous Sinus Drinage",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Kopf / Schädel"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "VSP",
+   "technik": "V-Spread",
+   "ziffer": "35.2 – Osteopathische Behandlung",
+   "scope": "Kiefergelenk"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "VSP",
+   "technik": "V-Spread",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "Alle Suturen, Gelenke"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "VSP",
+   "technik": "V-Spread",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "Alle Suturen, Gelenke"
+  },
+  {
+   "bereich": "Kranio-Sacral",
+   "ks": "VSP",
+   "technik": "V-Spread",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "Alle Suturen, Gelenke"
+  },
+  {
+   "bereich": "Periphere Nerven",
+   "ks": "N-MOB",
+   "technik": "Nervenmobilisation (Neurodynamik)",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "periphere Nerven"
+  },
+  {
+   "bereich": "Periphere Nerven",
+   "ks": "N-MOB",
+   "technik": "Nervenmobilisation (Neurodynamik)",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "periphere Nerven"
+  },
+  {
+   "bereich": "Periphere Nerven",
+   "ks": "N-MOB",
+   "technik": "Nervenmobilisation (Neurodynamik)",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "periphere Nerven"
+  },
+  {
+   "bereich": "Periphere Nerven",
+   "ks": "N-STR",
+   "technik": "Nervendehnung",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "periphere Nerven"
+  },
+  {
+   "bereich": "Periphere Nerven",
+   "ks": "N-STR",
+   "technik": "Nervendehnung",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "periphere Nerven"
+  },
+  {
+   "bereich": "Periphere Nerven",
+   "ks": "N-STR",
+   "technik": "Nervendehnung",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "periphere Nerven"
+  },
+  {
+   "bereich": "Periphere Nerven",
+   "ks": "PLX",
+   "technik": "Plexusmobilisation",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "periphere Nerven"
+  },
+  {
+   "bereich": "Periphere Nerven",
+   "ks": "PLX",
+   "technik": "Plexusmobilisation",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "periphere Nerven"
+  },
+  {
+   "bereich": "Periphere Nerven",
+   "ks": "PLX",
+   "technik": "Plexusmobilisation",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "periphere Nerven"
+  },
+  {
+   "bereich": "Periphere Nerven",
+   "ks": "VNS",
+   "technik": "Vagusnerv-Techniken",
+   "ziffer": "20.2 – Nervenpunktmassage",
+   "scope": "periphere Nerven"
+  },
+  {
+   "bereich": "Periphere Nerven",
+   "ks": "VNS",
+   "technik": "Vagusnerv-Techniken",
+   "ziffer": "20.3 – Bindegewebsmassage",
+   "scope": "periphere Nerven"
+  },
+  {
+   "bereich": "Periphere Nerven",
+   "ks": "VNS",
+   "technik": "Vagusnerv-Techniken",
+   "ziffer": "20.4 – Teilmassage",
+   "scope": "periphere Nerven"
+  },
+  {
+   "bereich": "Physikalisch VON OST OD. PHY",
+   "ks": "MATRIX",
+   "technik": "Matrix-Rhythmus-Therapie",
+   "ziffer": "20.7 – Medikomechanisches Gerät",
+   "scope": "Muskel/Faszie"
+  },
+  {
+   "bereich": "Physikalisch VON OST OD. PHY",
+   "ks": "CUP-V",
+   "technik": "Schröpfen (Geräte)",
+   "ziffer": "27.5:  Schröpfkopfmassage einschließl. Gleitmittel",
+   "scope": "Bindegewebe"
+  },
+  {
+   "bereich": "Physikalisch VON OST OD. PHY",
+   "ks": "HEAT-P",
+   "technik": "Fango/Naturmoor",
+   "ziffer": "38.3: Paraffinganzpackungen",
+   "scope": "Muskel/Zirkulation"
+  },
+  {
+   "bereich": "Physikalisch VON OST OD. PHY",
+   "ks": "TAPE",
+   "technik": "Tape",
+   "ziffer": "33.2: elastische Stütz-, Tape oder Pflasterverbände",
+   "scope": "Gelenk/Muskel"
+  },
+  {
+   "bereich": "Physikalisch VON VM",
+   "ks": "PBM",
+   "technik": "Photobiomodulation (Infrarot)",
+   "ziffer": "– siehe eigene Datei",
+   "scope": "lokal/systemisch"
+  },
+  {
+   "bereich": "Physikalisch VON VM",
+   "ks": "MIC",
+   "technik": "Mikrostrom",
+   "ziffer": "– siehe eigene Datei",
+   "scope": "Gewebe/Zelle"
+  },
+  {
+   "bereich": "Physikalisch VON VM",
+   "ks": "H2I",
+   "technik": "Hydro Wasserstoffinhalation",
+   "ziffer": "– siehe eigene Datei",
+   "scope": "Zellgesundheit"
+  },
+  {
+   "bereich": "Physikalisch VON VM",
+   "ks": "IHHT",
+   "technik": "Intervall-Hypoxie-Hyperoxie-Training (Höhen Training)",
+   "ziffer": "– siehe eigene Datei",
+   "scope": "Mitochondrien"
+  },
+  {
+   "bereich": "Physikalisch VON VM",
+   "ks": "MAG",
+   "technik": "Magnetfeldtherapie-Super Inductive System (SIS)",
+   "ziffer": "– siehe eigene Datei",
+   "scope": "lokal/systemisch"
+  },
+  {
+   "bereich": "Physikalisch VON VM",
+   "ks": "TENS",
+   "technik": "TENS / Reizstrom / Ultrasschall",
+   "ziffer": "– siehe eigene Datei",
+   "scope": "Muskel/Nerv"
+  },
+  {
+   "bereich": "Physikalisch VON VM",
+   "ks": "VAC",
+   "technik": "Vacutron",
+   "ziffer": "– siehe eigene Datei",
+   "scope": "Zirkulation"
+  },
+  {
+   "bereich": "Physikalisch VON VM",
+   "ks": "SWT",
+   "technik": "Stoßwelle",
+   "ziffer": "– siehe eigene Datei",
+   "scope": "Sehne/Faszie"
+  },
+  {
+   "bereich": "Physikalisch VON VM",
+   "ks": "MATRIX",
+   "technik": "Matrix-Rhythmus-Therapie",
+   "ziffer": "20.7 – Medikomechanisches Gerät",
+   "scope": "Muskel/Faszie"
+  },
+  {
+   "bereich": "Physikalisch VON VM",
+   "ks": "CUP-V",
+   "technik": "Schröpfen (Geräte)",
+   "ziffer": "– siehe eigene Datei",
+   "scope": "Bindegewebe"
+  },
+  {
+   "bereich": "Physikalisch VON VM",
+   "ks": "HEAT-P",
+   "technik": "Fango/Naturmoor",
+   "ziffer": "– siehe eigene Datei",
+   "scope": "Muskel/Zirkulation"
+  },
+  {
+   "bereich": "Physikalisch VON VM",
+   "ks": "TAPE",
+   "technik": "Tape",
+   "ziffer": "– siehe eigene Datei",
+   "scope": "Gelenk/Muskel"
+  },
+  {
+   "bereich": "Physikalisch VON VM",
+   "ks": "EINR",
+   "technik": "Einreibung",
+   "ziffer": "– siehe eigene Datei",
+   "scope": "Ganzkörper"
+  },
+  {
+   "bereich": "Physikalisch VON VM",
+   "ks": "CRYO",
+   "technik": "Kryotherapie / Eisanwendung",
+   "ziffer": "– siehe eigene Datei",
+   "scope": "Entzündung/Schmerz"
+  },
+  {
+   "bereich": "VM",
+   "ks": "AKU",
+   "technik": "Akupunktur",
+   "ziffer": "– siehe eigene Datei",
+   "scope": "Ganzkörper"
+  },
+  {
+   "bereich": "VM",
+   "ks": "D-NEED",
+   "technik": "Dry-Needeling",
+   "ziffer": "– siehe eigene Datei",
+   "scope": "Ganzkörper"
+  },
+  {
+   "bereich": "VM",
+   "ks": "INFLT",
+   "technik": "Infiltration",
+   "ziffer": "– siehe eigene Datei",
+   "scope": "Ganzkörper"
+  },
+  {
+   "bereich": "VM",
+   "ks": "INF",
+   "technik": "Infusionstherapie",
+   "ziffer": "– siehe eigene Datei",
+   "scope": "systemisch"
+  },
+  {
+   "bereich": "VM",
+   "ks": "NUT",
+   "technik": "Ernährungsmedizin",
+   "ziffer": "– siehe eigene Datei",
+   "scope": "metabolisch"
+  },
+  {
+   "bereich": "VM",
+   "ks": "SUP",
+   "technik": "Supplementtherapie",
+   "ziffer": "– siehe eigene Datei",
+   "scope": "metabolisch"
+  }
+ ]
+}
