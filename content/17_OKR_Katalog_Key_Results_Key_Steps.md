@@ -52,15 +52,25 @@ Die 7 Faktoren werden in der **Anamnese** als Selbsteinschätzung erhoben
 (`A04_sieben_faktoren.js`, VAS 0–10 je Faktor) und stehen hier **an erster Stelle**
 des Key-Result-Katalogs:
 
-| KR | System |
-|---|---|
-| **RLF** | Relief — Wohlbefinden & Schmerzfreiheit |
-| **RNG** | Range — Beweglichkeit & Bewegungsfreiheit |
-| **RHY** | Rhythm — Lebensrhythmus & Erholung |
-| **REG** | Regulation — Selbstregulation & inneres Gleichgewicht |
-| **REN** | Re-Energize — Energie & Vitalität |
-| **REL** | Relations — Soziale Verbindungen & Beziehungen |
-| **RIS** | Rise — Lebenssinn, Motivation & Wachstum |
+**Maßgeblich ist die Definition im Katalog** (fachlich, breiter) — die Anamnese
+formuliert dieselben Faktoren patientennah für die Selbsteinschätzung.
+
+| KR | Faktor (Katalog-Definition) | Was dazugehört | Patientenfrage (Anamnese) |
+|---|---|---|---|
+| **RLF** | Relief — Schmerzfreiheit / Entlastung | Reduktion von Schmerz, Druck, Entzündung, funktioneller Überlastung | Wohlbefinden & Schmerzfreiheit |
+| **RNG** | **Range — Mobilität / Stabilität / Kraft / Ausdauer** | Beweglichkeit, **Gelenkstabilität, muskuläre Kraft und funktionelle Belastbarkeit** | Beweglichkeit & Bewegungsfreiheit |
+| **RHY** | Rhythm — Schlaf / Wach / Zyklus / vegetative Rhythmen | Chronobiologie, Schlafqualität, hormonelle Zyklen, Cranio-Rhythmus | Lebensrhythmus & Erholung |
+| **REG** | Regulation — Stress / ANS / Homöostase | Autonome Balance, Stressverarbeitung, Homöostase/Allostase, Immunsystem | Selbstregulation & Gleichgewicht |
+| **REN** | Re-Energize — Energie / Erholung / Mitochondrien | Zellenergie, mitochondriale Funktion, Regenerationsfähigkeit | Energie & Vitalität |
+| **REL** | Relations — Verbundenheit / Bedeutung / Umfeld | Soziale Einbindung, emotionale Stabilität, Sinnhaftigkeit | Soziale Verbindungen |
+| **RIS** | Rise — Lernen / Wachstum / Resilienz | Anpassungsfähigkeit, persönliche Entwicklung, Resilienz | Lebenssinn, Motivation & Wachstum |
+
+> ⚠ **RANGE ist mehr als Beweglichkeit** (Sondre, 04.08.2026): Der Faktor umfasst
+> **Mobilität, Stabilität, Kraft und Ausdauer** — ggf. auch Schnelligkeit.
+> Das ist der Faktor, an dem die **Trainingsabteilung** primär arbeitet; die
+> Beweglichkeit allein (ROM) ist nur sein sichtbarster Teil. Für die Zuordnung
+> Befund → Faktor heißt das: ROM-Messwerte, **Kraftmessungen (Griffkraft, Vald/
+> Biodex), Ausdauer (Spiro-Ergo) und Stabilitätstests zahlen alle auf RNG ein.**
 
 Danach die Organ-/Funktionssysteme: **BIO** biomechanisch · **POS** postural
 (inkl. **POS-ANT** Anteriorer/Inspirationstyp und **POS-POST** Posteriorer/
