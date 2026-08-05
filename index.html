@@ -894,6 +894,8 @@ tr.vmdet>td{padding:0 8px 12px;background:transparent}
 .dkh{font-family:var(--serif);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;
  color:var(--muted);border-bottom:1px solid var(--line-soft);padding-bottom:2px}
 .dkt{font-size:12px;line-height:1.55;color:var(--ink)}
+/* Fachbegriffe mit Kurzerklärung — beim Überfahren die lange Fassung */
+.dfn{border-bottom:1px dotted var(--line);cursor:help}
 .dockfig .figsil{color:var(--line)}
 .dockfig.leer .figsil{color:var(--line-soft)}
 .dockfig.leer svg{opacity:.35}
@@ -1390,7 +1392,18 @@ const SAFETY=[
   risiko:true,
   hinweis:'<b>Zwei verschiedene Fragen — nicht verwechseln:</b> Das <b>Risikoprofil</b> sagt, wie wahrscheinlich eine Dissektion bei diesem Menschen überhaupt ist. <b>5D+3N</b> sagt, ob gerade eine <b>läuft</b>. Das eine erhöht den Verdacht, das andere ist der Notfall.',
   tests:[
-   {n:'5D + 3N — Zeichen einer laufenden Dissektion',wie:'Gezielt abfragen: <b>5D</b> Dizziness (Schwindel) · Diplopie · Dysarthrie · Dysphagie · Drop Attacks — <b>3N</b> Nausea · Numbness (perioral/Gesicht) · Nystagmus — <b>+ Ataxie</b>.',
+   {n:'5D + 3N — Zeichen einer laufenden Dissektion',wie:'Gezielt abfragen — <b>5D</b> '
+    +'<span class="dfn" data-tip="Dizziness · Schwindel|Dreh- oder Schwankschwindel, typisch bei Kopfdrehung oder Reklination. Das häufigste und oft erste Zeichen.">Dizziness (Schwindel)</span> · '
+    +'<span class="dfn" data-tip="Diplopie · Doppelbilder|Doppeltsehen, meist bei Blick zur Seite. Hinweis auf Hirnstamm- oder Hirnnervenbeteiligung.">Diplopie (Doppelbilder)</span> · '
+    +'<span class="dfn" data-tip="Dysarthrie · Sprechstörung|Verwaschene, undeutliche Sprache bei erhaltenem Sprachverständnis — die Motorik des Sprechens ist gestört, nicht die Wortfindung.">Dysarthrie (verwaschene Sprache)</span> · '
+    +'<span class="dfn" data-tip="Dysphagie · Schluckstörung|Schluckbeschwerden, Verschlucken, Globusgefühl.">Dysphagie (Schluckstörung)</span> · '
+    +'<span class="dfn" data-tip="Drop Attacks · Sturzattacken|Plötzlicher Sturz durch schlagartigen Tonusverlust der Beine — <b>bei wachem Bewusstsein</b>. Das unterscheidet sie von der Synkope.">Drop Attacks (Sturz bei wachem Bewusstsein)</span>'
+    +' — <b>3N</b> '
+    +'<span class="dfn" data-tip="Nausea · Übelkeit|Übelkeit und Erbrechen, oft zusammen mit Schwindel.">Nausea (Übelkeit)</span> · '
+    +'<span class="dfn" data-tip="Numbness · Taubheitsgefühl|Taubheit oder Kribbeln, klassisch perioral (um den Mund) und im Gesicht — auch halbseitig.">Numbness (Taubheit, perioral/Gesicht)</span> · '
+    +'<span class="dfn" data-tip="Nystagmus · Augenzittern|Unwillkürliche rhythmische Augenbewegungen. Als einziges der acht Zeichen objektiv prüfbar, nicht nur berichtet.">Nystagmus (Augenzittern)</span>'
+    +' — <b>+ '
+    +'<span class="dfn" data-tip="Ataxie · Bewegungsunsicherheit|Gang- und Standunsicherheit, Fallneigung, ungezielte Bewegungen — zerebelläre Beteiligung.">Ataxie (Gang-/Standunsicherheit)</span></b>.',
     pos:'Auffällig: eines oder mehrere positiv → Verdacht auf zervikale Arteriendissektion (ZAD/CAD).',e:'B',q:'Fossum · Cassidy',
     warn:'Das sind <b>Symptome, keine Risikofaktoren</b>. Positiv = Notfall, nicht „vorsichtiger manipulieren".'},
    {n:'Blutdruck messen',wie:'RR beidseits im Sitzen. Seitendifferenz beachten.',
