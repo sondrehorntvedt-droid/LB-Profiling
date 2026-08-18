@@ -264,6 +264,94 @@ Ablauftabelle in `viewTRALogik` summiert 55 Min.
 
 ---
 
+---
+
+# ⚠ KORREKTUR 18.08.2026 — die Prämisse des Boards war falsch
+
+Sondre hat nach den Board-Berichten den entscheidenden Kontext nachgeliefert.
+**Diese Korrektur schlägt Abschnitt 6 und Teile von 3 und 5.**
+
+## Was das Board nicht wusste
+
+> *„Aktuell haben wir keinerlei Standard. Jeder macht, was er will. Einige
+> Kollegen machen gar keine Untersuchung, andere zwei, drei Tests. Safety-Tests,
+> orthopädische, neurologische Tests werden selten gemacht."*
+
+**Das Modul löst kein Dokumentationsproblem. Es löst ein Standardisierungsproblem.**
+Das ist eine andere Aufgabe — und sie verändert die Bewertung fast jeder
+Empfehlung oben.
+
+## Die Zeiten stimmten nicht
+
+| | Board-Annahme | Wirklichkeit (Sondre) |
+|---|---|---|
+| Osteopathische Routine | 35–55 Min | **~10 Min im Fluss** |
+| Ganze Untersuchung | 45–60 Min | **10–20 Min Standardpatient** |
+| Komplexer Fall | — | **35–40 Min, nicht länger** |
+
+Das Workflow-Board rechnete mit der **vollständigen Ausführung aller Tests**.
+Der Realfall ist **selektiv**. Beide Zahlen sind richtig — sie beschreiben
+verschiedene Dinge.
+
+> Bedingung: *„Das muss aber ein Fluss sein, den jeder im Prinzip macht."*
+> Die 10 Minuten gelten für den **eingeschulten, routinierten** Therapeuten.
+
+## Die Basistests sind kein Pfad — sie sind ein Schubladensystem
+
+> *„Die Basistests sollen nur ein Schubladensystem sein. Die Anamnese und das
+> Hochladen der Befunde stehen im Vorfeld — da analysiert unsere KI die Befunde
+> und die Antworten und stellt ein Schubladensystem zusammen und empfiehlt dem
+> Therapeuten, die und die Safety-Tests oder orthopädisch-neurologischen zu
+> machen. Was im Regelfall keine sind — weil wir selten so akute Patienten
+> haben. Und die orthopädisch-neurologischen macht man natürlich nur an der
+> betroffenen Region, nicht am ganzen Körper."*
+
+Drei Konsequenzen, die der aktuellen Umsetzung widersprechen:
+
+1. **Safety ist im Regelfall LEER.** Nicht „4 Blöcke, 30 Tests, alle pflichtig" —
+   sondern: *keine*, solange die Anamnese nichts auslöst. Die Doku-Frage aus
+   Abschnitt 2 entschärft sich damit erheblich; sie bleibt richtig, betrifft aber
+   den Ausnahmefall.
+2. **Ortho/Neuro laufen regional, nie am ganzen Körper.** Die Board-Frage
+   „51 ROM-Messungen im Erst-Screening" beruhte auf einem Missverständnis —
+   niemand misst 51 Bewegungen. Es sind die der **betroffenen Region**.
+3. **Die Auswahl trifft die KI, nicht der Therapeut.** Aus Anamnese +
+   hochgeladenen Befunden entsteht eine **Empfehlung**, welche Schubladen zu
+   öffnen sind. Diese Schnittstelle existiert im Modul **noch nicht**.
+
+## Was daraus für die Empfehlungen folgt
+
+| Empfehlung oben | Status nach Korrektur |
+|---|---|
+| **Zwei-Produkte-Schnitt** (Screening 15 / Profiling 60) | ❌ **hinfällig.** Er löste ein Zeitproblem, das es so nicht gibt. Die Trennung ist keine Produkt-, sondern eine Selektionsfrage — und die beantwortet die KI-Empfehlung. |
+| `TRACK_ZIEL` (osteo ≤ 45 Min) | ❌ **zu hoch angesetzt.** Muss auf den Fluss-Wert (~10 Min) und den Komplexfall (35–40) umgestellt werden. Die aktuelle Zahl erzieht zur Langsamkeit. |
+| **Bestand groß, Pfad klein** | ✅ **bestätigt und verschärft.** Der Pfad ist nicht nur klein — er wird **je Patient neu zusammengestellt**. |
+| Doku auf Blockebene, Cluster-Doku | ✅ bleibt richtig |
+| Einwilligung vor HWS-Manipulation | ✅ bleibt dringend |
+| 11 Platzhalter, 5 Zirkel, Textregel | ✅ bleibt richtig |
+| **Positionierung** | ⚠ **schärfer als gedacht.** Nicht „wir untersuchen gründlicher" — sondern: **bei uns bekommt jeder Patient dieselbe Sorgfalt, unabhängig davon, welcher Therapeut ihn sieht.** Das ist prüfbar, während „gründlicher" es nicht ist. |
+
+## Der neue Zielrahmen — verbindlich
+
+| Fall | Zeit |
+|---|---|
+| Standardpatient, routinierter Therapeut | **10–20 Min** |
+| Komplexer Fall | **35–40 Min — nicht länger** |
+| Osteopathische Routine allein, im Fluss | **~10 Min** |
+| Erweiterte Physiotherapie (regional) | kürzer als Osteopathie |
+| Zusätzlicher Systemcheck | verlängert entsprechend |
+
+## Was jetzt zu bauen ist — geänderte Priorität
+
+1. **Die KI-Empfehlungsschnittstelle**: Anamnese + hochgeladene Befunde →
+   welche Schubladen öffnen sich? Ohne sie bleibt das Modul eine lineare Liste,
+   und genau das ist der Grund, warum es zu lang wirkt.
+2. **`TRACK_ZIEL` auf die echten Zeiten** korrigieren.
+3. **Safety als Ausnahme darstellen**, nicht als Pflichtstation — leer ist der
+   Normalzustand.
+4. **Ortho/Neuro an die Region binden**, nicht am Ganzkörper anbieten.
+5. Danach erst das Aufräumen aus Abschnitt 3/4.
+
 ## Quellen der Board-Berichte
 
 Volltexte: `/private/tmp/claude-501/.../tasks/` — `ad9bddbde4f59c98b` (Medizin),
