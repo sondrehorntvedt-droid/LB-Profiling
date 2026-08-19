@@ -901,6 +901,18 @@ tr.vmdet>td{padding:0 8px 12px;background:transparent}
 /* Ausbaustufe — vier Ziffern, die zeigen: es wächst noch */
 .track button.spaeter{opacity:.34}
 .track button.spaeter::after{content:'·';margin-left:5px;color:var(--accent)}
+/* Regionswahl — der Einstieg in den Lindebergs Way */
+.regwahl{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+.regbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+ padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:var(--card);
+ cursor:pointer;text-align:left;position:relative;transition:.12s}
+.regbtn:hover{border-color:var(--accent);background:var(--paper)}
+.regbtn.has{border-color:var(--accent);background:var(--paper)}
+.regbtn .rn{font-family:var(--serif);font-size:14.5px;color:var(--ink)}
+.regbtn .rs{font-size:11px;color:var(--muted)}
+.regbtn .rm{position:absolute;top:9px;right:11px;min-width:18px;height:18px;border-radius:9px;
+ background:var(--accent);color:var(--bg);font-size:10.5px;font-weight:700;
+ display:flex;align-items:center;justify-content:center;padding:0 5px}
 .stufen{display:flex;align-items:center;gap:6px;margin-left:auto;padding-right:14px}
 .stf-l{font-family:var(--serif);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 #stufenwahl{display:flex;gap:3px}
@@ -3188,14 +3200,23 @@ const STUFEN=[
 
 /* Ab welcher Stufe ein Schritt sichtbar wird. Nicht genannt = Stufe 1. */
 const STEP_STUFE={
+ /* 1 — der Grundfluss jeder Abteilung.
+    OST: die Routine · PHY: der Lindebergs Way (Region + Nachbarregionen)
+    VM: die Laboransichten — dort ist die Arbeit das Eintragen von Werten,
+    nicht das Untersuchen, deshalb ist sie von Anfang an vollständig da. */
+ 'vm-blut':1, 'vm-mikro':1, 'vm-gene':1, 'vm-dunkel':1, 'vm-urin':1,
  /* 2 — die Schubladen: erst wenn der Grundfluss sitzt */
- basis:2, neuro:2, typo:2, sys:2, kreis:2, 'ov-phys':2, 'ov-osteo':2,
- 'dev-scaneca':2, plan:2,
- /* 3 — zusätzliche osteopathische Systeme */
+ basis:2, neuro:2, typo:2, sys:2, 'dev-scaneca':2, plan:2,
+ /* 3 — zusätzliche osteopathische Systeme, Bewegungsprofiling */
  viszeral:3, kraniell:3, kiefer:3,
- 'vm-kreis':3, 'vm-blut':3, 'ov-tra':3, 'tra-anam':3, 'tra-funk':3, 'tra-rom':3,
- /* 4 — Spezialqualifikation, Geräte, Roadmap */
- paed:4, gynuro:4, 'vm-mikro':4, 'vm-gene':4, 'vm-dunkel':4, 'vm-urin':4,
+ 'tra-anam':3, 'tra-funk':3, 'tra-rom':3,
+ /* 4 — Spezialqualifikation, Geräte, Roadmap.
+    Die Zirkel stehen bewusst hier: Sie zeigen Abdeckung, nicht Befund, und
+    beantworten im Untersuchungsfluss keine Frage. Als Einstieg waren sie ein
+    leerer Bildschirm, der auf einen anderen verweist. Ihr Platz und ihr
+    Mehrwert sind noch offen. */
+ kreis:4, 'ov-phys':4, 'ov-osteo':4, 'ov-tra':4, 'vm-kreis':4,
+ paed:4, gynuro:4,
  'tra-vorb':4, 'tra-typo':4, 'tra-mc':4, 'tra-kraft':4, 'tra-erg':4, 'tra-logik':4,
  'tra-rta':4, 'tra-rts':4, 'tra-roadmap':4, 'dev-multiscan':4, 'dev-mobee':4,
  'dev-dynamo':4, 'dev-forceframe':4, 'dev-volt':4, 'dev-biodex':4, 'dev-schnell':4,
@@ -4148,7 +4169,18 @@ function viewBasis(){
   </div>`;
 }
 function viewWay(){
- if(!S.region)return `<div class="eyebrow">Schritt 3</div><h1 class="h1">Lindebergs Way</h1>`;
+ /* Ohne Region stand hier nur die Überschrift — ein leerer Bildschirm als
+    Einstieg der ganzen Abteilung. Der erste Schritt ist die Region, also
+    steht sie hier, nicht in einem anderen Schritt. */
+ if(!S.region)return `<div class="eyebrow">Schritt 1 · Physio</div>
+  <h1 class="h1">Welche Region?</h1>
+  <div class="lede">Die betroffene Region — die Nachbarregionen kommen danach automatisch.</div>
+  <div class="section"><div class="regwahl">${REGIONS.map(r=>{
+    const marks=Object.keys(S.marks||{}).filter(k=>k.indexOf(r.id+'|')===0).length;
+    return `<button class="regbtn${marks?' has':''}" onclick="pickRegion('${r.id}')">
+      <span class="rn">${r.name}</span><span class="rs">${(r.sat||[]).length} Nachbarn</span>
+      ${marks?`<span class="rm">${marks}</span>`:''}</button>`;}).join('')}</div></div>
+  <div class="grouplabel">Oder direkt auf der Körperkarte</div>${mapWidget()}`;
  const r=REGIONS.find(x=>x.id===S.region);
  return `<div class="eyebrow">Schritt 3 · Physio</div><h1 class="h1">Lindebergs Way — Satelliten ${r.name}</h1>
   <div class="section"><div class="grouplabel">Ring — auffällige Satelliten markieren</div>
