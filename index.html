@@ -898,6 +898,22 @@ tr.vmdet>td{padding:0 8px 12px;background:transparent}
 .dkt{font-size:12px;line-height:1.55;color:var(--ink)}
 /* Fachbegriffe mit Kurzerklärung — beim Überfahren die lange Fassung */
 .dfn{border-bottom:1px dotted var(--line);cursor:help}
+/* Ausbaustufe — vier Ziffern, die zeigen: es wächst noch */
+.track button.spaeter{opacity:.34}
+.track button.spaeter::after{content:'·';margin-left:5px;color:var(--accent)}
+.stufen{display:flex;align-items:center;gap:6px;margin-left:auto;padding-right:14px}
+.stf-l{font-family:var(--serif);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+#stufenwahl{display:flex;gap:3px}
+.stf{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:none;
+ font-family:var(--serif);font-size:11.5px;color:var(--muted);cursor:pointer;padding:0;transition:.12s}
+.stf:hover{border-color:var(--accent);color:var(--ink)}
+.stf.on{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:700}
+/* Hinweis am Ende der Schrittliste: was auf der nächsten Stufe wartet */
+.stfrest{margin:10px 12px 0;padding:9px 11px;border:1px dashed var(--line);border-radius:8px;
+ font-size:11.5px;color:var(--muted);line-height:1.5}
+.stfrest b{color:var(--ink);font-weight:600}
+.stfrest button{border:0;background:none;padding:0;font:inherit;color:var(--accent);
+ text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .dockfig .figsil{color:var(--line)}
 .dockfig.leer .figsil{color:var(--line-soft)}
 .dockfig.leer svg{opacity:.35}
@@ -1143,6 +1159,8 @@ tr.vmdet>td{padding:0 8px 12px;background:transparent}
       <div class="brand">LINDEBERGS<small>PROFILING</small></div>
       <div class="session sessline" id="sess"></div>
       <div class="spacer"></div>
+      <div class="stufen" role="group" aria-label="Ausbaustufe" data-tip="Ausbaustufe|Stufe 1 ist der Fluss, den jeder beherrschen muss. Jede weitere Stufe legt Tiefe dazu — nichts wird entfernt.">
+        <span class="stf-l">Stufe</span><span id="stufenwahl"></span></div>
       <div class="timer tnum"><span id="clock">00:00</span><small id="target">Ziel ≤ 10 Min</small></div>
       <button class="icon-btn" onclick="toggleTheme()" title="Theme" aria-label="Theme wechseln">◐</button>
     </div>
@@ -3154,9 +3172,54 @@ function d2n(k){const d=xDept();return d[k]?d[k].n:0;}
 
 /* ---------- RENDER ---------- */
 /* Jeder Step deklariert seine Tracks selbst — keine Sonderfälle mehr. */
+
+/* ---------- REIFEGRADE ----------
+   Das Modul wird nicht auf einmal eingeführt. Ein Werkzeug, das am ersten Tag
+   alles zeigt, wird nicht schrittweise gelernt, sondern abgelehnt.
+   Stufe 1 ist der Fluss, den JEDER macht. Jede weitere Stufe legt Tiefe dazu —
+   nichts wird entfernt, nur später sichtbar.
+   Die Zuordnung folgt der bestehenden Dokumentationsklassifikation, damit hier
+   keine neue medizinische Entscheidung entsteht. */
+const STUFEN=[
+ {n:1,k:'Einstieg',  d:'Der Fluss, den jeder beherrschen muss'},
+ {n:2,k:'Erweitert', d:'Gezielte Basistests je Region'},
+ {n:3,k:'Voll',      d:'Viszeral · kraniell · Kiefer'},
+ {n:4,k:'Alles',     d:'Spezialmodule · Geräte · Roadmap'}];
+
+/* Ab welcher Stufe ein Schritt sichtbar wird. Nicht genannt = Stufe 1. */
+const STEP_STUFE={
+ /* 2 — die Schubladen: erst wenn der Grundfluss sitzt */
+ basis:2, neuro:2, typo:2, sys:2, kreis:2, 'ov-phys':2, 'ov-osteo':2,
+ 'dev-scaneca':2, plan:2,
+ /* 3 — zusätzliche osteopathische Systeme */
+ viszeral:3, kraniell:3, kiefer:3,
+ 'vm-kreis':3, 'vm-blut':3, 'ov-tra':3, 'tra-anam':3, 'tra-funk':3, 'tra-rom':3,
+ /* 4 — Spezialqualifikation, Geräte, Roadmap */
+ paed:4, gynuro:4, 'vm-mikro':4, 'vm-gene':4, 'vm-dunkel':4, 'vm-urin':4,
+ 'tra-vorb':4, 'tra-typo':4, 'tra-mc':4, 'tra-kraft':4, 'tra-erg':4, 'tra-logik':4,
+ 'tra-rta':4, 'tra-rts':4, 'tra-roadmap':4, 'dev-multiscan':4, 'dev-mobee':4,
+ 'dev-dynamo':4, 'dev-forceframe':4, 'dev-volt':4, 'dev-biodex':4, 'dev-schnell':4,
+ 'dev-vo2':4};
+function stufe(){return S.stufe||1;}
+function stepStufe(id){return STEP_STUFE[id]||1;}
+function setStufe(n){ S.stufe=+n;
+ /* Steht der aktuelle Schritt auf einer höheren Stufe, zurück auf den ersten sichtbaren */
+ const sichtbar=stepsForTrack();
+ if(sichtbar.length&&!sichtbar.some(x=>x.id===S.step))S.step=sichtbar[0].id;
+ renderStufe();renderMain();renderRail();renderDock();}
+function renderStufe(){
+ const el=document.getElementById('stufenwahl'); if(!el)return;
+ el.innerHTML=STUFEN.map(x=>`<button class="stf${stufe()===x.n?' on':''}" onclick="setStufe(${x.n})"
+   data-tip="${x.k}|${x.d}">${x.n}</button>`).join('');}
+/* Wie viel liegt auf höheren Stufen bereit — macht das Wachstum sichtbar,
+   statt es zu verstecken. */
+function stufeRest(){
+ const alle=STEPS.filter(s=>s.tr&&s.tr.indexOf(S.track)>=0);
+ return alle.filter(s=>stepStufe(s.id)>stufe()).length;}
+
 function stepsForTrack(){
  if(S.track==='gesamt'||S.track==='verlauf'||S.track==='datenbank')return [];
- return STEPS.filter(s=>s.tr&&s.tr.indexOf(S.track)>=0);
+ return STEPS.filter(s=>s.tr&&s.tr.indexOf(S.track)>=0&&stepStufe(s.id)<=stufe());
 }
 const TRACK_START={base:'safety',physio:'ov-phys',osteo:'ov-osteo',tra:'ov-tra',vm:'vm-kreis',gesamt:'gesamt',verlauf:'verlauf',datenbank:'atlas'};
 const TRACK_ZIEL={base:'Ziel ≤ 15 Min',physio:'Ziel 20–30 Min',osteo:'Ziel ≤ 45 Min',tra:'Ziel ≤ 60 Min',vm:'Laborbefunde',gesamt:'Übergabe',verlauf:'wer · was · wann',datenbank:'alle Tests'};
@@ -3192,6 +3255,13 @@ function renderRail(){
    return head+`<button class="step ${done?'done':''} ${st.soon?'soon':''}" aria-current="${S.step===st.id}" onclick="go('${st.id}')">
      <span class="no">${done?'✓':st.no}</span><span><span class="t">${st.t}${st.soon?'<span class="soonbadge">geplant</span>':''}</span><span class="s">${st.s}</span></span></button>`;
  }).join('');
+ /* Was auf der nächsten Stufe wartet — sichtbar machen, sonst wirkt Stufe 1
+    wie ein beschnittenes Werkzeug statt wie ein Anfang. */
+ const rest=stufeRest();
+ const wachstum=(rest&&stufe()<4)?`<div class="stfrest">
+   <b>${rest}</b> weitere${rest===1?'r':''} Schritt${rest===1?'':'e'} bereit —
+   <button onclick="setStufe(${stufe()+1})">Stufe ${stufe()+1} öffnen</button><br>
+   Nichts ist entfernt. Die Tiefe kommt dazu, sobald der Fluss sitzt.</div>`:'';
  const note=S.track==='base'
    ? `<div class="rail-note"><b>Gilt für PHY, OST und TRA.</b><br>Einmal erhoben — egal, wo der Patient startet. Danach macht jede Abteilung nur noch ihren eigenen Teil.</div>`
    : S.track==='tra'
@@ -3200,7 +3270,7 @@ function renderRail(){
        ? `<div class="rail-note">Vitalmedizin · <b>Labor · Genetik · Milieu</b><br>Referenz ≠ Optimum — die Summe entscheidet Tempo & Belastbarkeit.</div>`
        : '';
  /* Der Basis-Hinweis steht OBEN — er ist die Voraussetzung, nicht die Fußnote. */
- el.innerHTML=(S.track==='base'?'':railBasisHinweis())+steps+note;
+ el.innerHTML=(S.track==='base'?'':railBasisHinweis())+steps+wachstum+note;
 }
 /* Status der übergeordneten Basis, sichtbar in PHY/OST/TRA — mit Sprung dorthin. */
 function railBasisHinweis(){
@@ -3436,7 +3506,7 @@ function verlaufBereich(b){
  const bys=[...new Set(keys.map(k=>PROV[k].by))], alt=keys.filter(k=>veraltet(k)).length;
  return {...b,count:keys.length,last,bys,alt};
 }
-function goto(track,step){setTrack(track); if(step){S.step=step; renderRail();renderMain();renderDock();}}
+function goto(track,step){setTrack(track); if(step){S.step=step; renderStufe();renderRail();renderMain();renderDock();}}
 /* Aus der Batterie in den Bereich springen: Der Therapeut sieht die VOLLE
    Routine des Bereichs — der vorgeschlagene Test ist darin nur hervorgehoben.
    Vorschlag als Wegweiser, nicht als Scheuklappe. */
@@ -7793,9 +7863,16 @@ function dockEntscheidung(){
 }
 
 /* ---------- ACTIONS ---------- */
-function setTrack(t){S.track=t;
+function setTrack(t){S.track=t;renderStufe();
  [['tBase','base'],['tPhysio','physio'],['tOsteo','osteo'],['tTra','tra'],['tVM','vm'],['tGes','gesamt'],['tVerl','verlauf'],['tDB','datenbank']]
-   .forEach(([id,k])=>{const el=document.getElementById(id); if(el)el.setAttribute('aria-pressed',t===k);});
+   .forEach(([id,k])=>{const el=document.getElementById(id); if(!el)return;
+     el.setAttribute('aria-pressed',t===k);
+     /* Ein Bereich, der auf dieser Stufe keinen Schritt hat, wird gedämpft statt
+        leer geöffnet — der Therapeut sieht, dass es ihn gibt, aber später. */
+     const leer=['physio','osteo','tra','vm','base'].indexOf(k)>=0
+       && !STEPS.some(x=>x.tr&&x.tr.indexOf(k)>=0&&stepStufe(x.id)<=stufe());
+     el.classList.toggle('spaeter',leer);
+     el.title=leer?'Ab Stufe '+Math.min(...STEPS.filter(x=>x.tr&&x.tr.indexOf(k)>=0).map(x=>stepStufe(x.id))):(el.dataset.t0||el.title);});
  document.getElementById('target').textContent=TRACK_ZIEL[t]||'';
  /* Schritt behalten, wenn er zum Track gehört — sonst auf den Startschritt.
     Ersetzt die alte Kaskade aus Sonderfällen (war die Quelle zweier Bugs). */
