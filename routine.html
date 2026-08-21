@@ -296,7 +296,6 @@ function dEdit(pi,t,ti){
       oninput="setS(${pi},${ti},${ri},1,this.value)">
     <button class="sx" onclick="delS(${pi},${ti},${ri})" title="Zeile entfernen">✕</button></div>`).join('')}
   <button class="btn s" onclick="addS(${pi},${ti})">+ Kategorie</button>
-  <button class="btn s del" onclick="delT(${pi},${ti})">Test löschen</button>
  </div>`;}
 
 function mv(p,t,d){const a=DB[p].tests,n=t+d;
@@ -305,9 +304,8 @@ function setF(p,t,k,v){DB[p].tests[t][k]=v;sichern();}
 function setS(p,t,r,i,v){DB[p].tests[t].suche[r][i]=v;sichern();}
 function addS(p,t){const x=DB[p].tests[t];x.suche=x.suche||[];x.suche.push(['','']);mal();}
 function delS(p,t,r){DB[p].tests[t].suche.splice(r,1);mal();}
-function delT(p,t){const x=DB[p].tests[t];
- if(!confirm('„'+x.n+'" wirklich löschen? Ausblenden über den Schalter reicht meistens.'))return;
- DB[p].tests.splice(t,1);mal();}
+/* Test loeschen gibt es bewusst nicht — Ausblenden ueber den Schalter genuegt.
+   Was einmal im Katalog steht, soll nicht durch einen Fehlklick verschwinden. */
 
 let DRAG=null;
 function ds(e,p,t){DRAG=[p,t];e.target.classList.add('drag');e.dataTransfer.effectAllowed='move';}
