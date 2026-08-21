@@ -358,3 +358,54 @@ Volltexte: `/private/tmp/claude-501/.../tasks/` — `ad9bddbde4f59c98b` (Medizin
 `a131db5c75b8167b0` (Vereinfachung), `ac8cc67ee788d9038` (Positionierung),
 `a4106c4d1b58497cb` (UX). Diese Dateien sind **sitzungsgebunden** und gehen
 verloren; dieses Dokument ist die dauerhafte Fassung.
+
+---
+
+# Abgleich mit Fossums Originalroutine — 21.08.2026
+
+Quelle: `4. Osteopathische Short-Untersuchungsroutine nach Fossum.docx`
+(147 Zeilen, „ca. 10–12 Min"). Vollständig ausgelesen und Zeile für Zeile
+gegen die 29 implementierten Tests gehalten.
+
+## Was wir zusätzlich haben — bewusst, nicht als Mangel
+
+TOS-Test (`si-sotohall`, Hauserweiterung) · Murphy (`si-viszscreen`) ·
+Beinlänge (`rl-bein` — Fossum prüft nur Gewicht und fasziale Spannung beim
+Beineheben) · Iliopsoas (`rl-psoas`) · Knieextension im Seitenvergleich
+(`rl-rebound`) · Tibia/Fibula (`rl-tibfib`) · ISG-Provokation nach Laslett
+(`rl-isg` — Fossum prüft das ISG in Bauchlage über den Sulcus).
+
+## Was gefehlt hat — am 21.08. eingebaut
+
+| | |
+|---|---|
+| **Viszerale Inhibition beim Vorlauftest** | Bauch anheben und halten, dann erneut vorbeugen. Hebt es den Vorlauf auf → viszeral; im Stehen positiv eher Blase/kleines Becken |
+| **`rl-neutral` als Ausgangslage kenntlich** | ist kein Test, wird nicht dokumentiert — Becken anheben, ablegen, Beine strecken. Ohne diesen Schritt misst man die Lagerung statt den Patienten |
+| **Zink-Muster vollständig** | vier Ebenen kaudal→kranial (Becken/L5-S1 · Zwerchfell · Thoracic Inlet · C0–C1), vorgeschaltet Atmungsverteilung (normal 2/3 abdominell) und der Arme-über-Kopf-Test (Thorax hebt normal erst über 90°) |
+| **CCP-Konvention** | **links – rechts – links – rechts** von oben nach unten. Damit sind zwei ⚠-Marker im Code beantwortet, die als offen markiert waren („Ausführung noch ergänzen", „CCP-Richtungskonvention bestätigen") |
+| **`si-vorlauf` Differenzierung korrigiert** | Stand fälschlich „Schultergürtel/Arme nach vorn" — richtig ist **Schulterblätter hinten zusammendrücken (Retraktion)**, dadurch wird die BWS in Extension verriegelt |
+
+## Bewusst zurückgestellt
+
+**Der Lymphblock** (SCM · Fossa supraclavicularis · posteriore Axelfalte ·
+epigastrisch mit Milz/Leber · Leiste · Fossa poplitea · Achillessehne).
+Bei Fossum ein eigener, ausführlicher Abschnitt; bei uns kommt „Lymphe" nur
+in den Kettenkatalogen als *Folge* vor, nie als Untersuchungsschritt.
+
+Entscheidung (21.08., Sondre überließ sie mir): **jetzt nicht.** Es geht um
+eine Erstroutine zum Einüben; sieben zusätzliche Palpationsorte verlängern
+genau den Fluss, der erst sitzen muss. Nachrüsten, sobald die Routine steht —
+sinnvollerweise zusammen mit der Vitalmedizin-Schnittstelle.
+
+## Noch offen
+
+**Hip-Drop ohne Palpation von LWK3 und BWK4.** Fossum palpiert beide während
+der Bewegung; daraus folgt die Entscheidung oberes/unteres Dreieck. Unser Text
+hat das nicht (verifiziert). Ohne diesen Kontakt liefert der Hip-Drop im
+Wesentlichen dasselbe wie die Seitneigung im aktiven ROM.
+→ Wartet auf Sondres Entscheidung.
+
+**Segmentaler Wirbelsäulentest im Stehen.** Fossum prüft HWS translatorisch
+und CTÜ schon im Stehen (Kissen zwischen den Knien); wir erst im Sitzen.
+
+**Local Listening am Sternum mit Zylinder-Logik** (links/zentral/rechts).
