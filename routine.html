@@ -151,8 +151,21 @@ function laden(){ try{
   DB=JSON.parse(localStorage.getItem('lb_routine')||'null');
   S=JSON.parse(localStorage.getItem('lb_erg')||'{}');}catch(e){}
   if(!DB)DB=JSON.parse(JSON.stringify(GOA_START));}
-function sichern(){ localStorage.setItem('lb_routine',JSON.stringify(DB));
-  localStorage.setItem('lb_erg',JSON.stringify(S)); }
+/* Beim Doppelklick auf die Datei (file://) sperren manche Browser den Speicher.
+   Dann laeuft alles weiter, nur ohne Merken — ein Absturz waere schlimmer. */
+let SPEICHER=true;
+function sichern(){ if(!SPEICHER)return;
+  try{ localStorage.setItem('lb_routine',JSON.stringify(DB));
+       localStorage.setItem('lb_erg',JSON.stringify(S)); }
+  catch(e){ SPEICHER=false; hinweisSpeicher(); } }
+function hinweisSpeicher(){
+  if(document.getElementById('nospeicher'))return;
+  const d=document.createElement('div'); d.id='nospeicher'; d.className='hint';
+  d.style.cssText='position:fixed;left:22px;bottom:56px;right:22px;z-index:20;max-width:520px;margin:0 auto';
+  d.innerHTML='Dieser Browser speichert nichts, wenn die Datei per Doppelklick geöffnet wird. '
+    +'Üben geht trotzdem — die Eingaben sind nach dem Neuladen aber weg. '
+    +'<button class="btn s" onclick="this.parentNode.remove()">verstanden</button>';
+  document.body.appendChild(d); }
 
 const alle=()=>DB.flatMap(p=>p.tests.map(t=>({...t,ph:p.ph})));
 function zaehl(){const a=alle().filter(t=>!t.off);
