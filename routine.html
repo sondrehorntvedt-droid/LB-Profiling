@@ -1,0 +1,203 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Osteopathische Routine — Übung</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23748B74'/%3E%3Cpath d='M22 17v26h20' fill='none' stroke='%23FBF7F5' stroke-width='6' stroke-linecap='square'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cardo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF7F5;--card:#fff;--paper:#FAF6F0;--ink:#0E1919;--ink2:#312F2C;
+ --muted:#6B716E;--line:#D9D5C9;--soft:#ECE8DE;--sage:#748B74;--sage2:#98AC97;
+ --serif:'Marcellus',Georgia,serif;--font:'Cardo',Georgia,serif}
+@media(prefers-color-scheme:dark){:root:not([data-t=light]){--bg:#0E1919;--card:#141F1C;
+ --paper:#16211E;--ink:#F2EFE9;--ink2:#D8D3CA;--muted:#9AA39A;--line:#2A342F;--soft:#222E28}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);
+ padding:14px 22px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:16px}
+.brand{font-family:var(--serif);font-size:13px;letter-spacing:.28em;text-indent:.14em}
+.sub{font-size:11.5px;color:var(--muted);margin-right:auto}
+nav{display:flex;gap:2px;width:100%;margin-top:12px}
+nav button{border:0;background:none;font-family:var(--serif);font-size:12px;letter-spacing:.13em;
+ text-transform:uppercase;color:var(--muted);padding:9px 16px;cursor:pointer;border-bottom:2px solid transparent}
+nav button.on{color:var(--ink);border-bottom-color:var(--sage)}
+main{max-width:820px;margin:0 auto;padding:26px 22px 90px}
+h2{font-family:var(--serif);font-weight:400;font-size:20px;margin:30px 0 3px;
+ padding-bottom:7px;border-bottom:1px solid var(--ink);display:flex;align-items:baseline;gap:11px}
+h2 .no{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+h2 .cnt{margin-left:auto;font-family:var(--font);font-size:12px;color:var(--muted);letter-spacing:0;text-transform:none}
+.sh{font-size:12px;color:var(--muted);font-style:italic;margin:0 0 8px}
+.t{border-bottom:1px dashed var(--soft)}
+.th{display:flex;align-items:center;gap:11px;width:100%;background:none;border:0;
+ padding:11px 2px;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.th .i{flex:none;width:21px;height:21px;display:flex;align-items:center;justify-content:center;
+ font-size:11.5px;color:var(--muted)}
+.th .nm{flex:1;min-width:0;font-size:14.5px}
+.th .rs{flex:none;font-size:12.5px;color:var(--muted)}
+.t.ob .nm{color:var(--muted)}
+.t.ob .i{color:var(--sage2)}
+.t.au{background:var(--paper);border-radius:8px}
+.t.au .nm{font-weight:700}
+.t.au .rs{color:var(--ink);font-weight:700}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--sage);display:block}
+.body{padding:2px 2px 16px 34px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;
+ padding:6px 13px;font:inherit;font-size:13px;color:var(--ink2);cursor:pointer}
+.chip:hover{border-color:var(--sage)}
+.chip.on{background:var(--sage);border-color:var(--sage);color:var(--bg);font-weight:700}
+textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--card);
+ color:var(--ink);font:inherit;font-size:13.5px;padding:9px 11px;resize:vertical;min-height:52px}
+.acc{border:0;background:none;font:inherit;font-size:12px;color:var(--sage);cursor:pointer;
+ padding:7px 0 0;text-decoration:underline;text-underline-offset:3px;margin-right:16px}
+.info{background:var(--paper);border-radius:9px;padding:12px 14px;margin-top:9px;font-size:13.5px;line-height:1.62}
+.info b{font-family:var(--serif);font-weight:400;font-size:11px;letter-spacing:.13em;
+ text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+.sr{display:flex;gap:11px;padding:7px 0;border-bottom:1px solid var(--soft)}
+.sr:last-child{border:0}
+.sr .k{flex:0 0 132px;font-size:12.5px;color:var(--sage);font-weight:700}
+.sr .v{flex:1;font-size:13.5px;color:var(--ink2)}
+/* Datenbank */
+.dbh{display:flex;gap:9px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);background:none;color:var(--ink);border-radius:999px;
+ padding:8px 17px;font-family:var(--serif);font-size:11px;letter-spacing:.13em;
+ text-transform:uppercase;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.s{border-color:var(--line);color:var(--muted);text-transform:none;letter-spacing:0;
+ font-family:var(--font);font-size:12.5px;padding:6px 13px}
+.d{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--soft);
+ border-radius:8px;background:var(--card);margin-bottom:5px;cursor:grab}
+.d.drag{opacity:.4}
+.d.over{border-color:var(--sage);border-style:dashed}
+.d.off{opacity:.42}
+.d .g{color:var(--line);font-size:14px;letter-spacing:-1px}
+.d .nm{flex:1;min-width:0;font-size:14px}
+.d .nm[contenteditable]:focus{outline:1px solid var(--sage);border-radius:3px;padding:1px 4px}
+.d .ph{font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+.d .x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px;padding:0 4px}
+.hint{font-size:12.5px;color:var(--muted);background:var(--paper);border-radius:8px;
+ padding:10px 13px;margin-bottom:16px;line-height:1.6}
+.foot{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--line);
+ padding:11px 22px;display:flex;align-items:center;gap:14px;font-size:12.5px;color:var(--muted)}
+.foot b{color:var(--ink)}
+.foot .sp{margin-left:auto;display:flex;gap:8px}
+</style>
+<header>
+ <span class="brand">LINDEBERGS</span>
+ <span class="sub">Osteopathische Routine — Übung</span>
+ <nav>
+  <button id="nR" class="on" onclick="go('r')">Routine</button>
+  <button id="nD" onclick="go('d')">Datenbank</button>
+ </nav>
+</header>
+<main id="m"></main>
+<div class="foot">
+ <span><b id="fA">0</b> auffällig</span><span><b id="fO">0</b> o. B.</span>
+ <span><b id="fR">29</b> offen</span>
+ <span class="sp">
+  <button class="btn s" onclick="kopieren()">Befund kopieren</button>
+  <button class="btn s" onclick="leeren()">Zurücksetzen</button>
+ </span>
+</div>
+<script>
+const GOA_START=[{"ph": "Stehen", "s": "Inspektion & globales Screening", "tests": [{"id": "st-insp", "n": "Inspektion & Haltung", "how": "Patient steht entspannt, Füße hüftbreit, Blick geradeaus, Augen offen. Von dorsal, lateral und ventral betrachten. Systematisch von kaudal nach kranial: Fußgewölbe und Fußstellung → Achillessehnenverlauf → Knieachse (X/O) → Trochanterhöhe → Beckenkämme, SIPS und SIAS → Taillendreiecke → Rippenbogen → Schulterhöhe und Skapulastellung → Kopfneigung und -rotation. Dann von lateral die Lotlinie prüfen: äußerer Gehörgang – Schulter – Trochanter – vor dem Malleolus lateralis.", "look": "Seitendifferenzen in Höhe und Volumen, Shift des Rumpfes gegen das Becken, Rippenbuckel bei Vorneigung (Skoliose), Fußformen (Knick-, Senk-, Platt-, Hohlfuß, Hallux valgus), Muskelrelief im Seitenvergleich. Entscheidend ist nicht die einzelne Asymmetrie, sondern ob ein durchgehendes Kompensationsmuster erkennbar ist — und ob es kompensiert (alternierend) oder dekompensiert (gleichsinnig) verläuft.", "suche": [["Symmetrie", "Schulterhöhe · Beckenkämme · SIPS/SIAS · Taillendreiecke · Scapula-Stand · Kopfneigung · Augenhöhe"], ["Haut & Gewebe", "Rötung · Schwellung · Hämatom · Narben · Behaarung · Atrophie · Trophik"], ["Haltungstyp", "Anteriorer (Inspirations-) vs. posteriorer (Exspirations-)Typ · Kopfvorhalte · Rippenbogenstellung"], ["Somatotyp", "ekto- / meso- / endomorph — bestimmt Belastbarkeit und Gewebequalität"], ["Beinachsen", "Genu varum / valgum / recurvatum · Fußgewölbe · Knick-Senk-Fuß · Achillessehnenverlauf"], ["Wirbelsäule", "Skoliose (C/S-förmig, Konvexität) · Hyperkyphose · Hyperlordose · Flachrücken"]]}, {"id": "st-listen", "n": "Global Listening", "how": "Patient steht entspannt, Augen geschlossen, um den visuellen Input auszuschalten. Therapeut steht hinter dem Patienten und legt eine Hand flach und ohne Druck auf den Scheitel. Die Hand folgt rein passiv, sie führt nicht. 20–30 Sekunden abwarten, bis der Körper eine Präferenz zeigt. Neigungsrichtung und Höhe des Zugs erfassen, im Zweifel wiederholen und mit dem Local Listening der vermuteten Zone gegenprüfen.", "look": "Der Körper neigt sich in Richtung der dominanten Läsion. Dokumentiert werden Zone (kranial, zervikal, thorakal, abdominal, pelvin, untere Extremität) und Seite. Bewusst kein positiv/negativ: Das Listening gibt eine Richtung, keine Ja-Nein-Aussage. Evidenz C — stark untersucherabhängig, als Wegweiser für die Vertiefung nutzen, nie als Beweis.", "suche": []}, {"id": "st-arom", "n": "Aktive ROM Wirbelsäule", "how": "Patient steht, Becken bleibt möglichst fixiert. Aktive Bewegung ohne Hilfestellung in sechs Richtungen, jeweils bis zur schmerzfreien Endstellung: Flexion, Extension, Seitneigung links und rechts (Hand am Oberschenkel entlanggleiten lassen), Rotation links und rechts. Bewegungsausmaß, Qualität des Ablaufs und Ausweichbewegungen beobachten, nicht nur den Endpunkt.", "look": "Eingeschränkte Richtungen dokumentieren. Wichtiger als das absolute Ausmaß ist die Harmonie: abrupte Stopps, segmentale Abflachungen (ein Abschnitt bewegt nicht mit), Deviation aus der Ebene, Schmerz am Bewegungsende. Eine Seitendifferenz bei Seitneigung und Rotation weist auf die Konvexität eines Musters.", "suche": [["Ausmaß", "Wie weit — im Seitenvergleich, nicht in Grad"], ["Qualität", "Harmonischer Bogen oder segmentale Abflachung · Ausweichbewegung · Deviation"], ["Schmerz", "Bei welcher Bewegung, an welchem Punkt — Anfang, Mitte, Ende"]]}, {"id": "st-hipdrop", "n": "Hip-Drop-Test", "how": "Patient steht mit hüftbreiten, parallelen Füßen, Knie gestreckt. Therapeut steht hinter dem Patienten, Daumen auf beiden Beckenkämmen. Der Patient beugt ein Knie, ohne den Fuß abzuheben und ohne das Becken bewusst zu verlagern — das Becken fällt auf dieser Seite ab. Beide Seiten im Wechsel, mehrfach vergleichen. Normal ist ein Absinken um etwa 20–25°.", "look": "Das Absinken entspricht der freien Seitneigung der unteren LWS zur Gegenseite. Vermindert = eingeschränkte lumbale Seitneigung der geprüften Seite. Vermehrt = Hypermobilität oder fehlende Kontrolle. Der Test prüft die untere LWS, nicht das Hüftgelenk — Verwechslung ist der häufigste Fehler. Auch als Gossip-Test bekannt.", "suche": []}, {"id": "st-vorlauf", "n": "Vorlauftest im Stehen", "how": "Patient steht, Füße hüftbreit und parallel, Gewicht gleichmäßig verteilt. Therapeut sitzt oder kniet hinter dem Patienten und legt beide Daumen fest von kaudal an die SIPS. Der Patient beugt sich langsam nach vorn, so weit er kommt, Knie gestreckt. Die Daumen folgen der Bewegung, ohne den Kontakt zu verlieren. Am Bewegungsende die Höhe der Daumen im Seitenvergleich beurteilen.", "look": "Positiv auf der Seite, deren SIPS früher und weiter nach kranial mitläuft — Hinweis auf eine iliosakrale Restriktion dieser Seite. Der Test ist störanfällig (Beinlänge, ischiokrurale Verkürzung, Standposition) und wird deshalb im Sitzen gegengeprüft, wo die Beine ausgeschaltet sind. Einzeln nie überbewerten.", "suche": []}, {"id": "st-squat", "n": "Squatting-Screen (UEX)", "how": "Patient steht mit hüftbreiten Füßen, Arme nach vorn ausgestreckt oder über dem Kopf. Langsame Kniebeuge bis zur maximal möglichen Tiefe, Fersen bleiben am Boden. Zwei bis drei Wiederholungen, dabei von ventral und von lateral beobachten.", "look": "Fersen heben ab (Dorsalextension eingeschränkt — häufig Talus/OSG oder Wadenverkürzung), Knie fallen nach innen (Valgus — Hüftabduktoren und Außenrotatoren, Fußgewölbe), ausgeprägte Rumpfvorlage (Hüft- oder Sprunggelenksrestriktion), Ausweichen zur Seite oder Seitendifferenz. Der Test screent die gesamte untere Kette in einer einzigen Bewegung.", "suche": [["Beinachse unter Last", "Knie nach innen (dynamischer Valgus) · Ferse hebt ab · Fuß dreht aus"], ["Tiefe & Symmetrie", "Wie tief · seitengleich · Gewicht auf einer Seite"], ["Rumpf", "Aufrichtung gehalten · Ausweichen in Flexion · Butt-Wink am Ende"], ["Brücke zum Training", "FMS/SFMA sehen hier das Bewegungsmuster · DNS die Rumpfkontrolle · PRI die Becken- und Atemstellung — grobe Einordnung genügt, die Tiefe macht TRA"]]}]}, {"ph": "Sitzen", "s": "Wirbelsäule segmental · Atmung · Schultergürtel", "tests": [{"id": "si-listen", "n": "Listening im Sitzen", "how": "Patient sitzt auf der Bank, Füße aufgestellt, Hände auf den Oberschenkeln, Augen geschlossen. Hand flach auf den Scheitel legen und passiv folgen wie im Stehen. Im Sitzen sind Füße und Beine weitgehend ausgeschaltet.", "look": "Zone und Seite dokumentieren und mit dem Befund im Stehen vergleichen. Bleibt die Richtung gleich, liegt die Ursache oberhalb des Beckens; ändert sie sich, ist die untere Extremität beteiligt. Die Differenz zwischen Stehen und Sitzen ist die eigentliche Information dieses Tests.", "suche": []}, {"id": "si-vorlauf", "n": "Vorlauftest im Sitzen (mit Differenzierung)", "how": "Zuerst normal: Daumen unter beide SIPS, langsam vorbeugen. Dann zur Differenzierung wiederholen und (1) die HWS „ausschalten\" — Kopf in Extension (in den Nacken) halten und vorbeugen; (2) die BWS „ausschalten\" — Schultergürtel/Arme aktiv nach vorn genommen und vorbeugen.", "look": "Vorlauf im Sitzen positiv (im Stehen negativ) → sakral/lumbal statt iliakal. Verschwindet/ändert sich der Vorlauf beim Ausschalten von HWS bzw. BWS → die Ursache liegt höher (aufsteigende Kette), nicht lokal am ISG/LWS/Sakrum.", "suche": []}, {"id": "si-sotohall", "n": "TOS-Test · Thoracic Outlet (A. subclavia)", "how": "Provokationstest bei Verdacht auf Thoracic-Outlet-Syndrom. Sitzend den radialen Puls tasten (z. B. rechts), den Arm in ~90° Schulter- + Ellbogenabduktion bringen, Puls weiter tasten. Kopf zur Gegenseite (links) rotieren/neigen — spannt die Mm. scaleni und hebt/fixiert die 1. Rippe; Position halten. Osteopathische Bestätigung: mit der freien Hand die 1. Rippe nach kaudal drücken (Inhibition). Standard-Varianten: Adson · Wright (Hyperabduktion) · kostoklavikulär „Military Brace\" (Eden) · Roos (EAST).", "look": "Puls schwächt sich ab/verschwindet unter Belastung → Hinweis auf Kompression der A. subclavia (Thoracic Outlet). Kehrt er beim Herunterdrücken der 1. Rippe zurück → Kompression über die 1. Rippe = testpositiv. Gutes Erklärungsmodell für kalte Hände, Epicondylitis, Schulterbeschwerden. ⚠ Evidenz/Spezifität der TOS-Tests begrenzt (hohe Falsch-Positiv-Rate).", "suche": []}, {"id": "si-hws", "n": "Segmentale Mobilität HWS/CTÜ", "how": "Patient sitzt, Therapeut steht hinter ihm. Segmental von C0 bis T1 vorgehen: Daumen oder Zeigefinger an Facettengelenke und Laminae, die Gegenhand führt den Kopf. Je Segment translatorisch nach lateral schieben (prüft Seitneigung), anschließend Rotation in Flexion und in Extension prüfen. Jedes Segment im Seitenvergleich und gegen das Nachbarsegment beurteilen.", "look": "Restriktion mit Endgefühl beschreiben. Bei sicherer 3D-Zuordnung nach Fryette: ERS (freier in Extension) oder FRS (freier in Flexion) jeweils mit Seitenangabe, NSR für die neutrale Gruppendysfunktion. Ist die Zuordnung nicht sicher, genügt Restr plus Seite — lieber ehrlich unspezifisch als falsch spezifisch.", "suche": []}, {"id": "si-bws", "n": "Segmentale Mobilität BWS + Rippen", "how": "Patient sitzt, Arme vor der Brust verschränkt oder Hände im Nacken. Therapeut greift von hinten über den Rumpf und führt ihn in Flexion, Extension, Seitneigung und Rotation, während die andere Hand segmental die Proc. spinosi und die kostotransversalen Übergänge palpiert. Rippen synchron mitprüfen: in tiefer Ein- und Ausatmung die Bewegung der Rippenwinkel im Seitenvergleich palpieren.", "look": "Wirbel und zugehörige Rippe sind meist gemeinsam betroffen — deshalb stehen sie im Befund nebeneinander. Rippe in Inspirationsstellung fixiert folgt der Ausatmung nicht, in Exspirationsstellung fixiert folgt sie der Einatmung nicht. Segment und Seite dokumentieren; T5–T9 zusätzlich viszerosomatisch bewerten (Splanchnicus major).", "suche": []}, {"id": "si-atmung", "n": "Atmung & Zwerchfell", "how": "Patient sitzt entspannt. Zuerst ohne jede Anweisung beobachten: Wo beginnt die Einatmung, welche Etage bewegt sich, wie ist das Verhältnis von Ein- zu Ausatmung, wird die Atemhilfsmuskulatur eingesetzt? Dann die Hände seitlich an den unteren Rippenbogen legen und die Exkursion im Seitenvergleich prüfen. Zusätzlich die obere Thoraxapertur (Inlet) palpieren und den Zwerchfellansatz am Rippenbogen von ventral nachtasten.", "look": "Atemtyp (kostal, abdominal, paradox), enge Apertur, seitendifferente Exkursion, hypertoner Zwerchfellschenkel. Nach Fossum einer der wichtigsten Befunde überhaupt: Bedeutsam sind jene Dysfunktionen, die die Bewegung von Luft und Flüssigkeit behindern — dieser Test entscheidet mit über die Gewichtung des AGR.", "suche": []}, {"id": "si-schulter", "n": "Obere Extremität — Schnelldurchlauf", "how": "Feste Reihenfolge von proximal nach distal, jeweils im Seitenvergleich — analog zum Fuß-Schnelldurchlauf.<br><b>Schultergürtel:</b> SC-Gelenk (Palpation, Bewegung bei Elevation und Retraktion) → AC-Gelenk (Palpation, horizontale Adduktion) → Glenohumeral (passive Elevation, Außen- und Innenrotation) → Skapula (Ruhestellung, skapulothorakales Gleiten, Skapulohumeralrhythmus).<br><b>Ellenbogen:</b> Humeroulnar (Flexion/Extension, Endgefühl) → Radiusköpfchen (Gleiten ventral/dorsal bei Pro-/Supination) → proximales und distales Radioulnargelenk → Membrana interossea (Spannung im Seitenvergleich).<br><b>Hand:</b> distales Radioulnar → Handgelenk (Radiokarpal, Traktion und Gleiten) → Carpus reihenweise (proximale und distale Reihe, Skaphoid, Lunatum, Hamatum) → Karpaltunnel (Weite, Druckdolenz) → Metakarpalia und Daumensattelgelenk.", "look": "Welche Struktur ist eingeschränkt oder schmerzhaft? <b>Skapuladyskinesie</b> (frühes Hochziehen, Scapula alata, fehlende Aufwärtsrotation) weist auf die thorakale Basis, nicht auf das Gelenk — dann obere BWS, Rippen und Inlet prüfen, bevor die Schulter behandelt wird. <b>Radiusköpfchen und Membrana interossea</b> sind häufige stumme Treiber bei Ellbogen- und Handbeschwerden. Ein <b>enger Karpaltunnel</b> zusammen mit einem auffälligen Thoracic Outlet ergibt einen Double Crush — beide Engstellen behandeln, nicht nur die distale.<br><b>Tiefe nach Bedarf:</b> Ohne Beschwerden an Schulter, Ellenbogen oder Hand genügt der schnelle Durchlauf — nur Auffälliges wird eingetragen. Der <b>Fuß</b> wiegt in der Routine schwerer: Wir stehen darauf, aufsteigende Ketten sind entsprechend häufig.", "suche": []}, {"id": "si-viszscreen", "n": "Viszeraler Kurz-Screen (Murphy)", "how": "Schneller Bauchdecken-Screen. Gallenblase (Murphy): Fingerkuppen unter den re. Rippenbogen legen, Patient langsam tief einatmen lassen — die Leber/Gallenblase kommt den Fingern entgegen. Optional McBurney-Punkt (re. unterer Quadrant) bei Appendix-Verdacht. Detaillierte viszerale Tests → eigene Schublade „Viszerale Untersuchung\".", "look": "Plötzliches Innehalten der Atmung / Stich unter dem Rippenbogen = Murphy-Zeichen positiv (Gallenblasenreizung). McBurney-Druckdolenz = Appendix-Hinweis. → in den viszeralen Deep-Dive.", "suche": []}]}, {"ph": "Rückenlage", "s": "Ausgangslage · Becken · UEX-Schnelltests · Bauch/Viszeral · Thorax · Kopf", "tests": [{"id": "rl-neutral", "n": "Ausgangslage · Becken neutralisieren", "how": "Rückenlage: beide Beine anstellen (Knie gebeugt, Füße aufgestellt), das Becken/Gesäß so hoch wie möglich anheben und langsam wieder ablegen, dann die Beine strecken. Ergibt eine reproduzierbare, neutrale Beckenstellung als Ausgangslage.", "look": "Symmetrisches Ablegen; Ausgangspunkt für alle folgenden Tests — Beinlänge etc. erst danach werten.", "suche": []}, {"id": "rl-bein", "n": "Beinlänge", "how": "Patient liegt in neutralisierter Rückenlage (nach dem Bridging). Therapeut steht am Fußende, legt die Daumen von distal an die Malleoli mediales und vergleicht deren Höhe, Blick senkrecht von oben. Anschließend beide Beine anheben und fallen lassen und das Gewicht im Seitenvergleich spüren.", "look": "Seite und Richtung eindeutig dokumentieren: links kürzer bedeutet, der linke Malleolus steht weiter kranial. Eine funktionelle Differenz ändert sich mit der Beckenstellung, eine strukturelle nicht — deshalb nach der Beckenkorrektur nachmessen. Ein schwerer wirkendes Bein weist auf erhöhten Tonus der Kette dieser Seite.", "suche": []}, {"id": "rl-huefte", "n": "Hüftrotation IRO/ARO", "how": "Hüfte und Knie 90° gebeugt, Therapeut führt Innen- und Aussenrotation passiv bis zur Barriere, im direkten Seitenvergleich. Bewegungsausmass und Endgefühl je Richtung getrennt beurteilen. <b>Zum Downing-Test:</b> Er beginnt mit neutralisiertem Becken und einer Referenzmarkierung an den Malleoli; anschliessend wird das Bein über Abduktion mit Innenrotation funktionell verkürzt und über Adduktion mit Aussenrotation verlängert. Frei in beide Richtungen gilt als unauffällig. <b>Wir dokumentieren ihn bewusst nicht als eigenen Befund</b> — seine Reliabilität ist schlecht belegt (ICC 0,47 für die Verlängerung, 0,37 für die Verkürzung; kein Zusammenhang mit ISG-Schmerz). Wer ihn zur Orientierung nutzt, trägt das Ergebnis in die Iliumstellung ein.", "look": "Welche Rotation ist eingeschränkt und auf welcher Seite? Eine eingeschränkte Innenrotation ist häufig das erste Zeichen einer Hüftgelenksrestriktion. Beachte: Ein Hüftreiz projiziert über den N. obturatorius auf die mediale Knieseite — bei medialem Knieschmerz immer die Hüfte mituntersuchen.", "suche": []}, {"id": "rl-fuss", "n": "Fuß-Schnelldurchlauf (alle Fußgelenke)", "how": "Feste Reihenfolge von distal nach proximal, jeder Schritt im Seitenvergleich: Zehen und Metatarsalia gegeneinander gleiten lassen → Metatarsale I und Großzehengrundgelenk → Cuneiformia und Naviculare (dorsal und plantar) → Cuboid (Gleiten, Whip) → Calcaneus (Inversion, Eversion, Traktion) → Talus im OSG (Dorsalextension, ventrales und dorsales Gleiten) → USG. Je Gelenk Bewegungsausmaß und Endgefühl beurteilen.", "look": "Welches Gelenk ist restriktiv und in welcher Richtung? Häufige Muster: Talus ventral fixiert bei eingeschränkter Dorsalextension, Cuboid plantar bei lateraler Belastung, Naviculare beim Senkfuß. Der Fuß ist der Beginn der aufsteigenden Kette — Befunde immer gegen Becken und LWS abgleichen.", "suche": []}, {"id": "rl-tibfib", "n": "Tibia/Fibula & prox. Tibiofibulargelenk", "how": "Patient in Rückenlage, Knie leicht gebeugt. Das Fibulaköpfchen zwischen Daumen und Zeigefinger fassen und nach ventral und dorsal gleiten lassen, im Seitenvergleich. Distales Tibiofibulargelenk am Malleolus lateralis ebenso prüfen. Anschließend die Membrana interossea auf Spannung tasten und die Rotation von Tibia gegen Femur bei gebeugtem Knie beurteilen.", "look": "Fibulaköpfchen ventral oder dorsal fixiert, seitendifferente Rotation, erhöhte Spannung der Membrana interossea. Klinisch wichtig: Das Fibulaköpfchen ist der Engpass des N. peroneus communis — bei Fußheberschwäche immer gemeinsam mit der L5-Wurzel prüfen (Doppelstrecke).", "suche": []}, {"id": "rl-psoas", "n": "Iliopsoas", "how": "Bein gestreckt, Patient hebt es nur 10–20 cm von der Unterlage ab und hält kurz. Im direkten Seitenvergleich Tonus, Zittern, Schmerzangabe und Haltefähigkeit beurteilen. Die Differenz zwischen den Seiten ist aussagekräftiger als der Absolutwert. Beide Seiten unmittelbar nacheinander prüfen.", "look": "Auffällig ist die Seite mit erhöhtem Tonus, geringerer Haltefähigkeit oder reproduziertem Schmerz. Klinische Bezüge: Der Psoas liegt der Niere an (T10–T12) und steht mit dem Zwerchfell in faszialer Verbindung — ein hartnäckiger Befund rechtfertigt einen Blick auf Niere, Zwerchfell und untere BWS. Beidseitiger Hypertonus kippt das Becken nach anterior und verstärkt die Lordose.", "suche": []}, {"id": "rl-rebound", "n": "Knieextension im Seitenvergleich", "how": "Beide Beine gestreckt, Patient entspannt. Der Therapeut hebt jede Ferse einzeln wenige Zentimeter an und beurteilt, ob das Knie vollständig in die Streckung kommt. Seitenvergleich im direkten Wechsel; auf Endgefühl und Schmerzangabe achten.", "look": "Ein deutlicher Streckunterschied zwischen den Seiten ist der relevante Befund — Kapsel, Meniskus, Erguss oder muskuläre Hemmung abklären. Ein seitengleicher, harmonischer Befund wird als unauffällig dokumentiert.", "suche": []}, {"id": "rl-isg", "n": "ISG & Symphyse", "how": "Zuerst Tastbefund: SIAS beidseits palpieren, Höhe und Stellung nach ventral/dorsal sowie medial/lateral vergleichen (In- und Outflare). Die SIAS-Nabel-Distanz lässt sich beidseits messen, Up- und Downslip sind meist auch sichtbar. Dann <b>Provokation nach Laslett</b> mit vier Tests: <b>Distraktion</b> (Druck nach dorsolateral auf beide SIAS), <b>Kompression</b> (Seitlage, Druck auf den oberen Beckenkamm nach kaudal), <b>Thigh Thrust</b> (Hüfte 90° gebeugt, axialer Druck über das Femur nach dorsal, Becken gegengehalten) und <b>Sacral Thrust</b> (Bauchlage, federnder Druck auf die Sakrummitte). Abschliessend die Symphyse auf Druckdolenz palpieren.", "look": "Ein Test gilt nur als positiv, wenn er den <b>bekannten Schmerz des Patienten reproduziert</b> — typischerweise tief und punktförmig unterhalb der SIPS im Bereich des Sulcus, nicht diffus lumbal und nicht in der Mittellinie. Einzelne Tests sind unzuverlässig: erst <b>zwei von vier positiven</b> haben gute Vorhersagekraft (Sensitivität 88%, Spezifität 78%). Wird nichts angeklickt, gilt der Test als negativ. Eine Symphysendolenz weist auf Beckeninstabilität hin und relativiert alle übrigen Beckenbefunde.", "suche": []}, {"id": "rl-bauch", "n": "Local Listening Bauch (Viszeral)", "how": "<b>Zwei getrennte Schritte, nicht vermischen.</b> <b>1. Local Listening:</b> Eine Hand flach und drucklos auf den Nabelbereich legen, Bauchdecke entspannt, Knie angestellt. Nicht palpieren, nicht suchen — nur wahrnehmen, in welche Richtung das Gewebe die Hand zieht. 20–30 Sekunden abwarten. <b>2. Quadrantenpalpation:</b> Erst danach gezielt und mit zunehmendem Druck die vier Quadranten und den Nabelbereich auf <b>Druckdolenz</b>, Gewebespannung und Atemverschieblichkeit prüfen — rechter Oberbauch (Leber, Gallenblase), linker Oberbauch (Magen, Milz), rechter Unterbauch (Zökum, Appendix), linker Unterbauch (Sigma).", "look": "Das Listening gibt eine <b>Richtung</b>, die Palpation gibt einen <b>Ort mit Druckschmerz</b> — beides wird getrennt dokumentiert. Decken sich Zugrichtung und druckdolenter Quadrant, ist der Hinweis deutlich stärker. Abwehrspannung, Loslassschmerz, pulsierende Resistenz oder starker Ruheschmerz sind keine osteopathischen Befunde — dann ärztliche Abklärung statt Behandlung.", "suche": []}, {"id": "rl-thorax", "n": "Thorax · Thoracic Inlet · Zwerchfell", "how": "Rippen 1–12 beidseits in tiefer Ein- und Ausatmung palpieren (Pump-Handle oben, Bucket-Handle unten). Thoracic Inlet: beide Hände über der oberen Apertur, Bewegung in alle Richtungen prüfen; die 1. Rippe von kranial hinter der Clavicula tasten. Sternum gegen die Rippen auf Beweglichkeit prüfen. Zwerchfell: Finger unter den Rippenbogen einführen und die Spannung der Schenkel im Seitenvergleich beurteilen.", "look": "Inspiratorisch fixierte Rippe folgt der Ausatmung nicht, exspiratorisch fixierte folgt der Einatmung nicht. Dazu restriktiver Inlet und hypertoner Zwerchfellschenkel. Der Inlet ist einer der vier Zink-Übergänge und ein Hauptengpass für venösen und lymphatischen Rückfluss — Befunde hier hoch gewichten.", "suche": []}, {"id": "rl-zink", "n": "Zink-Muster (4 Diaphragmen / Übergänge)", "how": "Rotationspräferenz an allen 4 Übergängen prüfen: OA (kranial) · Thoracic Inlet/CTÜ (cervical) · Zwerchfell/TL · Becken/LS. Je Zone die freiere Rotationsrichtung feststellen. ⚠ Ergänzende Bestätigung: „Wärmetest\", Lendenwirbel, Druck am Bauch — Ausführung noch ergänzen.", "look": "Alternierendes Muster (z. B. Becken li · Zwerchfell re · cervical re · kranial li) = kompensiert (CCP); gleichsinnig/nicht-alternierend = dekompensiert (UCP). ⚠ Genaue CCP-Richtungskonvention bestätigen.", "suche": []}, {"id": "rl-kopf", "n": "Kiefergelenk & Schädel-Grobscreen", "how": "<b>Kiefergelenk:</b> Zeigefinger vor den Tragus, Patient öffnet und schliesst langsam. Beurteilt werden Öffnungsweite (Norm etwa drei Querfinger Schneidekantenabstand), der Öffnungsweg von vorn betrachtet, Gelenkgeräusche mit Zeitpunkt und Schmerzangabe. Danach die Kaumuskulatur palpieren: Masseter und Temporalis von aussen, Pterygoideus lateralis intraoral hinter dem oberen Zahnbogen. <b>Schädel:</b> Nur grob — OA-Rocking, Temporalia auf Innen-/Aussenrotationstendenz, Eindruck der SBS-Beweglichkeit. Keine Detaildiagnostik hier. <b>HWS translatorisch</b> kann im Liegen entlastet nachgeprüft werden; der Befund wird im Segmentraster der Lage Sitzen dokumentiert, nicht doppelt.", "look": "Deviation heisst Abweichen zur Seite und wieder zurück — meist zur restriktiven Seite. Deflexion beschreibt einen bogenförmigen Verlauf ohne Rückkehr. Ein Klick beim Öffnen spricht für eine Diskusverlagerung mit Reposition. Der Schädel-Grobscreen hat nur eine Konsequenz: unauffällig oder auffällig — bei auffällig folgt die eigenständige <b>kranielle Untersuchung</b>, die ausführlicher ist.", "suche": []}]}, {"ph": "Bauchlage", "s": "Lumbosakral · Sakrum · Muster-Check", "tests": [{"id": "bl-myo", "n": "Rebound LWS", "how": "Patient in Bauchlage, entspannt. Mit dem Hypothenar einen federnden, rhythmischen Druck nach ventral auf die Lendenwirbelsäule geben und die Rückfederung des Gewebes beurteilen. Rechts und links paravertebral getrennt prüfen, nicht nur mittig. Es geht um die Gewebeantwort, nicht um das Bewegungsausmass.", "look": "Eine gedämpfte oder fehlende Rückfederung spricht für erhöhten Ruhetonus oder eine Restriktion der Region. Der Seitenvergleich ist entscheidend. Quelle: Bestandteil der Bauchlagen-Sequenz der Lindebergs Short-Routine.", "suche": []}, {"id": "bl-sakrum", "n": "Sakrum & ISG (Sulcus)", "how": "Patient in Bauchlage. Sulcus sacralis beidseits palpieren und die Tiefe vergleichen (tief = anterior), danach die inferolateralen Winkel (ILA) auf Position nach dorsal und kaudal. Anschließend Sphinx-Test (Extension durch Aufstützen auf die Unterarme) und Flexionstest im Sitzen: Verstärkt sich die Asymmetrie in Extension, liegt eine Vorwärtstorsion vor, verstärkt sie sich in Flexion, eine Rückwärtstorsion. Zuletzt die sakrale Federung an Basis und Apex prüfen.", "look": "Torsion als Achse und Richtung dokumentieren, z. B. L/L für links um die linke schräge Achse (Vorwärtstorsion) oder L/R für eine Rückwärtstorsion. Konvention: tiefer Sulcus auf der einen, posteriorer ILA auf der Gegenseite. Bei Unklarheit lieber Restriktion ohne Achsenangabe dokumentieren als eine falsche Achse festschreiben.", "suche": []}, {"id": "bl-segm", "n": "Passive segmentale Mobilität LWS + TLÜ", "how": "Patient in Bauchlage, Arme seitlich, Kopf gerade. Mit Hypothenar oder Daumen segmental von T1 bis L5 einen federnden Druck nach ventral auf die Proc. spinosi geben (zentral), danach unilateral auf die Querfortsätze beidseits (prüft Rotation). Rhythmisch oszillierend arbeiten, nicht statisch drücken. Je Segment Endgefühl und Schmerzreproduktion beurteilen.", "look": "Segmente mit hartem Endgefühl, fehlender Federung oder reproduzierbarem Schmerz dokumentieren. Die passive Prüfung in Bauchlage bestätigt oder widerlegt den im Sitzen erhobenen Befund — eine Abweichung zwischen beiden Positionen ist selbst eine Information (eher muskulär vs. eher artikulär).", "suche": []}]}];
+const ERG=['o. B.','auffällig links','auffällig rechts','auffällig bds.'];
+let V='r', S={}, DB=null;
+
+/* Reihenfolge und Namen liegen im Browser — jeder Therapeut kann seine eigene
+   Fassung bauen, ohne dass jemand anderem etwas kaputtgeht. */
+function laden(){ try{
+  DB=JSON.parse(localStorage.getItem('lb_routine')||'null');
+  S=JSON.parse(localStorage.getItem('lb_erg')||'{}');}catch(e){}
+  if(!DB)DB=JSON.parse(JSON.stringify(GOA_START));}
+function sichern(){ localStorage.setItem('lb_routine',JSON.stringify(DB));
+  localStorage.setItem('lb_erg',JSON.stringify(S)); }
+
+const alle=()=>DB.flatMap(p=>p.tests.map(t=>({...t,ph:p.ph})));
+function zaehl(){const a=alle().filter(t=>!t.off);
+ const au=a.filter(t=>S[t.id]&&S[t.id].e&&S[t.id].e!=='o. B.').length;
+ const ob=a.filter(t=>S[t.id]&&S[t.id].e==='o. B.').length;
+ fA.textContent=au;fO.textContent=ob;fR.textContent=a.length-au-ob;}
+
+function go(v){V=v;nR.className=v==='r'?'on':'';nD.className=v==='d'?'on':'';mal();}
+function mal(){ m.innerHTML = V==='r'?viewR():viewD(); zaehl(); sichern(); }
+
+/* ---------- ROUTINE ---------- */
+function viewR(){
+ return DB.map((p,pi)=>{
+  const ts=p.tests.filter(t=>!t.off);
+  if(!ts.length)return '';
+  const au=ts.filter(t=>S[t.id]&&S[t.id].e&&S[t.id].e!=='o. B.').length;
+  return `<h2><span class="no">${pi+1}</span>${p.ph}
+    <span class="cnt">${au?au+' auffällig':ts.length+' Tests'}</span></h2>
+   <p class="sh">${p.s}</p>
+   ${ts.map((t,i)=>zeile(t,i+1)).join('')}`;}).join('');}
+
+function zeile(t,nr){
+ const st=S[t.id]||{}, offen=st.o;
+ const kl=st.e==='o. B.'?'ob':(st.e?'au':'');
+ const ic=st.e==='o. B.'?'✓':(st.e?'<span class="dot"></span>':nr);
+ return `<div class="t ${kl}">
+  <button class="th" onclick="auf('${t.id}')">
+   <span class="i">${ic}</span><span class="nm">${t.n}</span>
+   <span class="rs">${st.e||''}</span></button>
+  ${offen?`<div class="body">
+   <div class="chips">${ERG.map(e=>
+     `<button class="chip${st.e===e?' on':''}" onclick="setE('${t.id}','${e}')">${e}</button>`).join('')}</div>
+   <textarea placeholder="Notiz — was genau, wo, wie stark" oninput="setN('${t.id}',this.value)">${st.n||''}</textarea>
+   <button class="acc" onclick="tog('${t.id}','h')">Wie geht der Test?</button>
+   ${t.suche&&t.suche.length?`<button class="acc" onclick="tog('${t.id}','s')">Wonach suchen wir?</button>`:''}
+   ${st.h?`<div class="info"><b>Ausführung</b>${t.how}</div>`:''}
+   ${st.s&&t.suche?`<div class="info">${t.suche.map(([k,v])=>
+     `<div class="sr"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')}</div>`:''}
+   ${st.h&&t.look?`<div class="info"><b>Worauf achten</b>${t.look}</div>`:''}
+  </div>`:''}</div>`;}
+
+function auf(id){S[id]=S[id]||{};S[id].o=!S[id].o;mal();}
+function tog(id,k){S[id]=S[id]||{};S[id][k]=!S[id][k];mal();}
+function setE(id,e){S[id]=S[id]||{};S[id].e=(S[id].e===e?'':e);mal();}
+function setN(id,v){S[id]=S[id]||{};S[id].n=v;sichern();zaehl();}
+
+/* ---------- DATENBANK ---------- */
+function viewD(){
+ return `<div class="hint">Ziehen zum Umsortieren · auf den Namen klicken zum Umbenennen ·
+   <b>✕</b> blendet einen Test aus, ohne ihn zu löschen. Alles wirkt sofort in der Routine.</div>
+  ${DB.map((p,pi)=>`<h2><span class="no">${pi+1}</span>${p.ph}
+   <span class="cnt">${p.tests.filter(t=>!t.off).length} aktiv</span></h2>
+   <div ondragover="event.preventDefault()" ondrop="drop(event,${pi},-1)">
+   ${p.tests.map((t,ti)=>`<div class="d${t.off?' off':''}" draggable="true"
+     ondragstart="ds(event,${pi},${ti})" ondragend="de(event)"
+     ondragover="dover(event,this)" ondragleave="this.classList.remove('over')"
+     ondrop="drop(event,${pi},${ti})">
+    <span class="g">⠿</span>
+    <span class="nm" contenteditable onblur="ren(${pi},${ti},this.innerText)">${t.n}</span>
+    <span class="ph">${t.off?'aus':'aktiv'}</span>
+    <button class="x" onclick="off(${pi},${ti})" title="${t.off?'wieder einblenden':'ausblenden'}">${t.off?'+':'✕'}</button>
+   </div>`).join('')}</div>
+   <div class="dbh"><button class="btn s" onclick="neu(${pi})">+ Test ergänzen</button></div>`).join('')}
+  <div class="dbh" style="margin-top:26px">
+   <button class="btn" onclick="reset()">Auf Ausgangsfassung zurücksetzen</button></div>`;}
+
+let DRAG=null;
+function ds(e,p,t){DRAG=[p,t];e.target.classList.add('drag');e.dataTransfer.effectAllowed='move';}
+function de(e){e.target.classList.remove('drag');document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));}
+function dover(e,el){e.preventDefault();el.classList.add('over');}
+function drop(e,p,t){e.preventDefault();if(!DRAG)return;
+ const [fp,ft]=DRAG;if(fp!==p){DRAG=null;mal();return;}   /* nur innerhalb der Position */
+ const arr=DB[p].tests, [x]=arr.splice(ft,1);
+ arr.splice(t<0?arr.length:(t>ft?t:t),0,x);
+ DRAG=null;mal();}
+function ren(p,t,v){v=v.trim();if(v)DB[p].tests[t].n=v;sichern();}
+function off(p,t){DB[p].tests[t].off=!DB[p].tests[t].off;mal();}
+function neu(p){const n=prompt('Name des neuen Tests');if(!n)return;
+ DB[p].tests.push({id:'x-'+Date.now().toString(36),n:n.trim(),how:'',look:'',suche:[]});mal();}
+function reset(){if(!confirm('Reihenfolge, Namen und ergänzte Tests zurücksetzen?'))return;
+ DB=JSON.parse(JSON.stringify(GOA_START));mal();}
+function leeren(){if(!confirm('Alle Ergebnisse dieser Übung löschen?'))return;S={};mal();}
+function kopieren(){
+ const txt=DB.map(p=>{const z=p.tests.filter(t=>!t.off&&S[t.id]&&S[t.id].e&&S[t.id].e!=='o. B.')
+   .map(t=>'  '+t.n+' — '+S[t.id].e+(S[t.id].n?': '+S[t.id].n:''));
+  return z.length?p.ph.toUpperCase()+'\n'+z.join('\n'):'';}).filter(Boolean).join('\n\n');
+ navigator.clipboard&&navigator.clipboard.writeText(txt||'Kein auffälliger Befund.');
+ alert(txt?'Befund kopiert.':'Noch kein auffälliger Befund.');}
+
+laden();mal();
+</script>
