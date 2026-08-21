@@ -55,7 +55,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:va
 .sr:last-child{border:0}
 .sr .k{flex:0 0 132px;font-size:12.5px;color:var(--sage);font-weight:700}
 .sr .v{flex:1;font-size:13.5px;color:var(--ink2)}
-/* Datenbank */
+/* Datenbank (alt) */
 .dbh{display:flex;gap:9px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
 .btn{border:1px solid var(--ink);background:none;color:var(--ink);border-radius:999px;
  padding:8px 17px;font-family:var(--serif);font-size:11px;letter-spacing:.13em;
@@ -79,6 +79,49 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:va
  padding:11px 22px;display:flex;align-items:center;gap:14px;font-size:12.5px;color:var(--muted)}
 .foot b{color:var(--ink)}
 .foot .sp{margin-left:auto;display:flex;gap:8px}
+
+/* Datenbank — Zeile, Verschieben, Schalter, Editor */
+.dw{margin-bottom:6px}
+.d{display:flex;align-items:center;gap:10px;padding:8px 11px;border:1px solid var(--soft);
+ border-radius:9px;background:var(--card)}
+.d.over{border-color:var(--sage);border-style:dashed;background:var(--paper)}
+.d.drag{opacity:.35}
+.dw.off .d{opacity:.5}
+.mv{display:flex;flex-direction:column;gap:1px;flex:none}
+.mv button{border:1px solid var(--line);background:var(--bg);color:var(--muted);
+ width:23px;height:16px;line-height:1;font-size:9px;cursor:pointer;padding:0;border-radius:4px}
+.mv button:hover:not(:disabled){background:var(--sage);border-color:var(--sage);color:var(--bg)}
+.mv button:disabled{opacity:.28;cursor:default}
+.nr{flex:none;width:20px;text-align:center;font-size:11.5px;color:var(--muted)}
+.dnm{flex:1;min-width:0;display:flex;align-items:baseline;gap:11px;border:0;background:none;
+ font:inherit;font-size:14px;color:var(--ink);text-align:left;cursor:pointer;padding:2px 0}
+.dnm>span:first-child{flex:1;min-width:0}
+.dnm .ed{flex:none;font-size:11px;color:var(--muted)}
+.d:hover .ed{color:var(--sage)}
+/* Schalter: aktiv oder nicht — auf einen Blick */
+.sw{flex:none;position:relative;width:38px;height:21px;cursor:pointer}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw span{position:absolute;inset:0;background:var(--line);border-radius:999px;transition:.16s}
+.sw span::before{content:'';position:absolute;width:15px;height:15px;left:3px;top:3px;
+ background:var(--bg);border-radius:50%;transition:.16s}
+.sw input:checked+span{background:var(--sage)}
+.sw input:checked+span::before{transform:translateX(17px)}
+/* Editor */
+.ed-b{border:1px solid var(--soft);border-top:0;border-radius:0 0 9px 9px;
+ background:var(--paper);padding:14px 15px;margin:-5px 0 0}
+.fl{display:block;font-family:var(--serif);font-size:10px;letter-spacing:.14em;
+ text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+.fl:first-child{margin-top:0}
+.fh{font-family:var(--font);font-size:11px;letter-spacing:0;text-transform:none;font-style:italic}
+.fi{width:100%;border:1px solid var(--line);border-radius:7px;background:var(--card);
+ color:var(--ink);font:inherit;font-size:13.5px;padding:8px 10px;resize:vertical}
+.fi:focus{outline:0;border-color:var(--sage)}
+.sz{display:flex;gap:6px;margin-bottom:5px;align-items:center}
+.sz .k{flex:0 0 150px}
+.sx{border:0;background:none;color:var(--muted);font-size:14px;cursor:pointer;padding:0 5px;flex:none}
+.sx:hover{color:var(--ink)}
+.btn.s.del{border-color:var(--line);color:var(--muted);float:right}
+.btn.s.del:hover{background:#B3261E;border-color:#B3261E;color:#fff}
 </style>
 <header>
  <span class="brand">LINDEBERGS</span>
@@ -156,25 +199,67 @@ function tog(id,k){S[id]=S[id]||{};S[id][k]=!S[id][k];mal();}
 function setE(id,e){S[id]=S[id]||{};S[id].e=(S[id].e===e?'':e);mal();}
 function setN(id,v){S[id]=S[id]||{};S[id].n=v;sichern();zaehl();}
 
-/* ---------- DATENBANK ---------- */
+/* ---------- DATENBANK ----------
+   Hier wird gearbeitet: Reihenfolge, Namen, Ausführung, Suchraster. Alles,
+   was die Routine zeigt, ist hier editierbar. */
 function viewD(){
- return `<div class="hint">Ziehen zum Umsortieren · auf den Namen klicken zum Umbenennen ·
-   <b>✕</b> blendet einen Test aus, ohne ihn zu löschen. Alles wirkt sofort in der Routine.</div>
+ return `<div class="hint">Mit <b>▲▼</b> verschieben oder ziehen · Klick auf einen Test öffnet ihn zum Bearbeiten ·
+   der Schalter rechts nimmt ihn aus der Routine, ohne ihn zu löschen.</div>
   ${DB.map((p,pi)=>`<h2><span class="no">${pi+1}</span>${p.ph}
-   <span class="cnt">${p.tests.filter(t=>!t.off).length} aktiv</span></h2>
-   <div ondragover="event.preventDefault()" ondrop="drop(event,${pi},-1)">
-   ${p.tests.map((t,ti)=>`<div class="d${t.off?' off':''}" draggable="true"
-     ondragstart="ds(event,${pi},${ti})" ondragend="de(event)"
-     ondragover="dover(event,this)" ondragleave="this.classList.remove('over')"
-     ondrop="drop(event,${pi},${ti})">
-    <span class="g">⠿</span>
-    <span class="nm" contenteditable onblur="ren(${pi},${ti},this.innerText)">${t.n}</span>
-    <span class="ph">${t.off?'aus':'aktiv'}</span>
-    <button class="x" onclick="off(${pi},${ti})" title="${t.off?'wieder einblenden':'ausblenden'}">${t.off?'+':'✕'}</button>
-   </div>`).join('')}</div>
+   <span class="cnt">${p.tests.filter(t=>!t.off).length} von ${p.tests.length} aktiv</span></h2>
+   ${p.tests.map((t,ti)=>dZeile(p,pi,t,ti)).join('')}
    <div class="dbh"><button class="btn s" onclick="neu(${pi})">+ Test ergänzen</button></div>`).join('')}
   <div class="dbh" style="margin-top:26px">
    <button class="btn" onclick="reset()">Auf Ausgangsfassung zurücksetzen</button></div>`;}
+
+function dZeile(p,pi,t,ti){
+ const auf=(S[t.id]||{}).db;
+ return `<div class="dw${t.off?' off':''}">
+  <div class="d" draggable="true" ondragstart="ds(event,${pi},${ti})" ondragend="de(event)"
+    ondragover="dover(event,this)" ondragleave="this.classList.remove('over')"
+    ondrop="drop(event,${pi},${ti})">
+   <span class="mv">
+    <button onclick="mv(${pi},${ti},-1)" ${ti===0?'disabled':''} title="nach oben">▲</button>
+    <button onclick="mv(${pi},${ti},1)" ${ti===p.tests.length-1?'disabled':''} title="nach unten">▼</button>
+   </span>
+   <span class="nr">${ti+1}</span>
+   <button class="dnm" onclick="tog('${t.id}','db')">
+     <span>${t.n}</span><span class="ed">${auf?'▾':'▸'} bearbeiten</span></button>
+   <label class="sw" title="${t.off?'nicht in der Routine':'in der Routine'}">
+     <input type="checkbox" ${t.off?'':'checked'} onchange="off(${pi},${ti})"><span></span></label>
+  </div>
+  ${auf?dEdit(pi,t,ti):''}</div>`;}
+
+function dEdit(pi,t,ti){
+ return `<div class="ed-b">
+  <label class="fl">Name</label>
+  <input class="fi" value="${(t.n||'').replace(/"/g,'&quot;')}" oninput="setF(${pi},${ti},'n',this.value)">
+  <label class="fl">Wie geht der Test?</label>
+  <textarea class="fi" rows="4" oninput="setF(${pi},${ti},'how',this.value)"
+    placeholder="Ausgangsstellung, Griff, Ausführung">${t.how||''}</textarea>
+  <label class="fl">Worauf achten / was ist positiv?</label>
+  <textarea class="fi" rows="3" oninput="setF(${pi},${ti},'look',this.value)"
+    placeholder="Was macht den Test auffällig">${t.look||''}</textarea>
+  <label class="fl">Wonach suchen wir? <span class="fh">Kategorie und was dazugehört — erscheint in der Routine als Raster</span></label>
+  ${(t.suche||[]).map((r,ri)=>`<div class="sz">
+    <input class="fi k" value="${(r[0]||'').replace(/"/g,'&quot;')}" placeholder="Kategorie"
+      oninput="setS(${pi},${ti},${ri},0,this.value)">
+    <input class="fi" value="${(r[1]||'').replace(/"/g,'&quot;')}" placeholder="Worauf achten — mit · trennen"
+      oninput="setS(${pi},${ti},${ri},1,this.value)">
+    <button class="sx" onclick="delS(${pi},${ti},${ri})" title="Zeile entfernen">✕</button></div>`).join('')}
+  <button class="btn s" onclick="addS(${pi},${ti})">+ Kategorie</button>
+  <button class="btn s del" onclick="delT(${pi},${ti})">Test löschen</button>
+ </div>`;}
+
+function mv(p,t,d){const a=DB[p].tests,n=t+d;
+ if(n<0||n>=a.length)return; [a[t],a[n]]=[a[n],a[t]]; mal();}
+function setF(p,t,k,v){DB[p].tests[t][k]=v;sichern();}
+function setS(p,t,r,i,v){DB[p].tests[t].suche[r][i]=v;sichern();}
+function addS(p,t){const x=DB[p].tests[t];x.suche=x.suche||[];x.suche.push(['','']);mal();}
+function delS(p,t,r){DB[p].tests[t].suche.splice(r,1);mal();}
+function delT(p,t){const x=DB[p].tests[t];
+ if(!confirm('„'+x.n+'" wirklich löschen? Ausblenden über den Schalter reicht meistens.'))return;
+ DB[p].tests.splice(t,1);mal();}
 
 let DRAG=null;
 function ds(e,p,t){DRAG=[p,t];e.target.classList.add('drag');e.dataTransfer.effectAllowed='move';}
