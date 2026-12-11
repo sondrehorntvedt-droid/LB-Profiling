@@ -3319,7 +3319,20 @@ function stepsForTrack(){
  if(S.track==='gesamt'||S.track==='verlauf'||S.track==='datenbank')return [];
  return STEPS.filter(s=>s.tr&&s.tr.indexOf(S.track)>=0&&stepStufe(s.id)<=stufe());
 }
-const TRACK_START={base:'safety',physio:'ov-phys',osteo:'ov-osteo',tra:'ov-tra',vm:'vm-kreis',gesamt:'gesamt',verlauf:'verlauf',datenbank:'atlas'};
+/* Feste Startschritte gibt es nur noch fuer die Ansichten ohne Schrittliste.
+   Fuer die Abteilungen waere eine feste Tabelle falsch: Die Ausbaustufe filtert
+   die Schritte, und ein fest eingetragener Startschritt kann auf der aktuellen
+   Stufe unsichtbar sein. Dann zeigt der Bildschirm eine Seite, die in der
+   Navigation nicht vorkommt — nichts ist markiert, und der Therapeut weiss
+   nicht, wo er ist. Genau das passierte in zwoelf von zwanzig Kombinationen
+   aus Bereich und Stufe, darunter bei allen vier Abteilungen auf Stufe 1. */
+const TRACK_START={gesamt:'gesamt',verlauf:'verlauf',datenbank:'atlas'};
+/* Invariante: Der angezeigte Schritt ist IMMER in der Schrittliste vorhanden. */
+function startSchritt(t){
+ if(TRACK_START[t])return TRACK_START[t];
+ const alt=S.track; S.track=t;
+ const sichtbar=stepsForTrack(); S.track=alt;
+ return sichtbar.length?sichtbar[0].id:null;}
 const TRACK_ZIEL={base:'Ziel ≤ 15 Min',physio:'Ziel 20–30 Min',osteo:'Ziel ≤ 45 Min',tra:'Ziel ≤ 60 Min',vm:'Laborbefunde',gesamt:'Übergabe',verlauf:'wer · was · wann',datenbank:'alle Tests'};
 /* Die Verlauf-Rail springt in die Bereiche — nach Herkunfts-Status eingefärbt. */
 function railVerlauf(){
@@ -8042,7 +8055,7 @@ function setTrack(t){S.track=t;renderStufe();
  /* Schritt behalten, wenn er zum Track gehört — sonst auf den Startschritt.
     Ersetzt die alte Kaskade aus Sonderfällen (war die Quelle zweier Bugs). */
  const gueltig=t==='gesamt'?['gesamt']:t==='datenbank'?['atlas']:t==='verlauf'?['verlauf']:stepsForTrack().map(s=>s.id);
- if(!S.step||gueltig.indexOf(S.step)<0)S.step=TRACK_START[t];
+ if(!S.step||gueltig.indexOf(S.step)<0)S.step=startSchritt(t);
  renderRail();renderMain();renderDock()}
 /* setSafe (pauschales Block-Urteil) ist entfallen — Blöcke leiten sich jetzt aus den
    Einzeltests ab: setSafeT() markiert den Test, setSafeNA() markiert „nicht indiziert". */
