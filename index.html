@@ -691,7 +691,10 @@ a.src{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--acc
 .site .shp{fill:var(--paper);stroke:var(--line);stroke-width:1.4;transition:fill .12s,stroke .12s}
 .site:hover .shp{stroke:var(--accent-soft);stroke-width:2}
 .site.sel .shp{stroke:var(--accent);stroke-width:2.6}
-.site.marked .shp{fill:var(--crit);stroke:var(--crit)}
+.site.marked .shp{fill:var(--accent);stroke:var(--accent)}
+/* Sage, nicht --crit: Diese Farbe ist in der App das Red-Flag-Signal (Safety-Gate,
+   zuletzt-Chip, Warnbanner). Eine gewoehnliche BWS-Restriktion trug bisher dieselbe
+   Farbe wie ein Cauda-Verdacht — das hebt die eigene Regel auf, dass Rot Gefahr heisst. */
 .site .lbl{font-size:8px;fill:var(--muted);pointer-events:none;font-weight:600}
 .site .lblon{font-size:7.5px;fill:var(--muted);pointer-events:none;font-weight:700}
 .site.marked .lblon{fill:#fff}
@@ -4345,7 +4348,15 @@ const SITE_STRUKTUR={shL:'SCHULTER',shR:'SCHULTER',elL:'ELLBOGEN',elR:'ELLBOGEN'
 function setLayer(l){S.mapLayer=l;renderMain();renderDock();}
 function setMapSide(x){S.mapSide=x;renderMain();}
 function mapItems(s){
- if(S.mapLayer==='myo')return BODY.muscles[s.id]||['Muskulatur','Faszie'];
+ /* Muskeln und Faszien aus dem Strukturkatalog, nicht aus BODY.muscles:
+    dort standen nur vier Regionen (hws, bws, lws, pelvis), waehrend STRUKTUR
+    fuer elf Regionen benannte Muskeln fuehrt. Jedes Gelenk fiel deshalb auf
+    den Platzhalter „Muskulatur/Faszie" zurueck, obwohl die Daten vorhanden sind. */
+ if(S.mapLayer==='myo'){
+   const R=STRUKTUR[SITE_STRUKTUR[s.id]];
+   if(R&&(R.m||[]).length)return R.m.map(x=>Array.isArray(x)?x[1]:x);
+   return BODY.muscles[s.id]||['Muskulatur','Faszie'];
+ }
  if(s.t==='ribs')return BODY.ribs;
  if(BODY.segs[s.id])return BODY.segs[s.id];
  /* Gelenke: Teilstrukturen aus dem Strukturkatalog (SC, AC, Glenohumeral …) */
