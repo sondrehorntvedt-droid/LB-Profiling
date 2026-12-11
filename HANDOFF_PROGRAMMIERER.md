@@ -230,3 +230,119 @@ diesem Befund geführt".
 ausdrücklich als noch nicht durchdacht bezeichnet. Vor der Umsetzung ist sie
 zu diskutieren — aber das Datenmodell sollte **jetzt schon so angelegt werden,
 dass es struktur-zentriert funktioniert**, weil ein späterer Wechsel teuer ist.
+
+---
+
+# Architektur-Panel 11.12.2026 — verifizierte Befunde
+
+> Zwei Panels haben Datenmodell und Interaktion geprüft. Unten steht nur, was
+> **am Code bzw. an der Datenbank nachgeprüft** ist. Was die Panels empfohlen,
+> ich aber nicht verifizieren konnte, ist als Vorschlag gekennzeichnet.
+
+## ⚠ Fallstricke, die beim Bauen sofort zuschlagen
+
+**1. `kr` allein ist KEIN eindeutiger Schlüssel.** Im OKR-Katalog (226 Einträge)
+sind drei Kürzel doppelt belegt — eines davon kollidiert semantisch:
+
+| Kürzel | Bedeutung 1 | Bedeutung 2 |
+|---|---|---|
+| **`M-PEC`** | **M. Pectoralis major** (THORAX) | **M. Pectineus** (HÜFTE-OBERSCHENKEL) |
+| `M-LEV` | M. Levator scapulae (HALS) | derselbe Muskel (THORAX) — harmlos |
+| `THI` | Thoracic Inlet (THORAX) | Thoracic Inlet funktionell (SCHULTERGÜRTEL) |
+
+→ **Primärschlüssel ist `(region, kr)`**, geprüft eindeutig über alle 226.
+Wer `kr` allein nimmt, verwechselt Brustmuskel und Leistenmuskel.
+
+**2. Granularitätsbruch Wirbelsäule.** `BODY.segs` im Mockup kennt **einzelne
+Wirbel** (`T4`), der OKR-Katalog kennt **Segmente, also Gelenkpaare**
+(`TH3-TH4`) — und das ist, was der Praxisinhaber mit „BWK 3/4" meint. Beim
+Zusammenführen festlegen, welche Entität geführt wird; die Katalogseite
+(Gelenkpaar) ist die, an der die Abrechnung hängt.
+
+**3. Zwei Schlüsselformate für dasselbe.** `S.map` speichert deutsche
+Anzeigenamen (`bws|T5|L`), `S.osb.wt.list` speichert OKR-Kürzel
+(`SCHULTER|M-SUP`). Ein Join über den Namen scheitert: `BODY.muscles.hws` sagt
+„Suboccipitale", der Katalog „MM. Subokzipital (Gruppe)". **Vor allem anderen
+auf ein Format bringen.**
+
+**4. Das Mockup ist unvollständiger als der Katalog, nicht umgekehrt.** `STRUKTUR`
+in `index.html` lässt `C4-C5`, `C5-C6`, `L3-L4` aus und hat gar keine
+BWS-Segmentpaare und keine Einzelrippen; `okr_katalog.json` hat sie alle.
+→ **Nicht `STRUKTUR` als Quelle nehmen, sondern `okr_katalog.json`.**
+
+## Die größte inhaltliche Lücke: „geprüft und o. B." fehlt
+
+`S.map` speichert **nur Positive** („Markieren (nur Dysfunktionen)"). Damit ist
+**nicht unterscheidbar, ob eine Struktur unauffällig war oder gar nicht
+untersucht wurde** — und folglich lässt sich Uneinigkeit zwischen Abteilungen
+grundsätzlich nicht anzeigen. Der interessante Fall („OST markiert ISG rechts,
+PHY hat dieselbe Region untersucht und nichts gefunden") ist im heutigen
+Modell unsichtbar.
+
+Die Lösung existiert im Haus bereits: Safety arbeitet mit **Block + Ergebnis,
+auch o. B.** Dasselbe auf Regionsebene — ein Datensatz je geprüfter Region und
+Sitzung, Befundliste darf leer sein. Kosten: ein Klick je Region. Nutzen:
+Konsens und Dissens werden überhaupt erst berechenbar.
+
+## Zwei Dimensionen, die man NICHT abfragen muss
+
+**`quelle` (welcher Test führte zum Befund)** ist ableitbar: `S.step` und
+`S.track` sagen, in welchem Schritt der Therapeut steht. `toggleMark` wirft das
+heute weg. **Ein Feld mehr beim Schreiben, null Klicks mehr.**
+
+**`chronisch`** ist keine Befundart, sondern eine Zeitachse — ableitbar aus der
+Befundreihe (`S.osbHist`): Was in der Vorsitzung schon stand, *ist* chronisch.
+Alternativ gehört es an die Episode (`S.stage`), nicht an die Struktur.
+
+## Zwei Konsistenzbrüche im Bestand
+
+- **`befundeGesamt()`** (Dock-Figur und Lastbalken) sammelt `S.map`, `S.marks`
+  und `S.sat` — **aber nicht `S.osb`**. Die Segmentbefunde der Osteo-Routine
+  und die ganze Weichteilliste erscheinen deshalb nicht in der Figur.
+- **`S.map['bws|T5|L']` und `S.osb.bws.seg['T5']` erfassen dasselbe** in zwei
+  Formaten mit zwei Deskriptorensätzen. Bei vier Abteilungen an einem Patienten
+  wird daraus ein Widerspruch in der Akte.
+
+## Eine technische Grenze, die jede Gestensteuerung blockiert
+
+`renderMainInner()` setzt `m.innerHTML = view…()`, und jeder `toggleSeg` ruft
+`renderMain()`. **Damit wird das Element unter dem Finger mitten in der Geste
+zerstört** — Ziehen oder Halten ist unmöglich. Wer Gesten am Avatar will, muss
+die Attribute direkt patchen (`el.dataset`) und `renderMain()` erst beim
+`pointerup` aufrufen.
+
+## Vorschläge der Panels — nicht verifiziert, zur Prüfung
+
+- **Avatar als Kontrollbild statt als Eingabe.** Begründung: Das Diktat ist
+  bereits schneller (ein Satz → drei Rippenmarken mit Seite), und `siteClick`
+  öffnet ohnehin eine Strukturliste statt direkt zu markieren. Der Avatar
+  zeigt dann, was verstanden wurde.
+- **Abteilung als Ringposition statt als Farbe** (12 Uhr OST, 3 PHY, 6 TRA,
+  9 VM), Ring erscheint erst ab zwei Abteilungen — dann *ist* der Ring die
+  Konvergenzmarke.
+- **Vorgeschichte: rund = heute, eckig = Geschichte**, hinter dem Umriss
+  gezeichnet, `pointer-events:none`, nie in Warnfarbe, nie im Zähler
+  mitgezählt. Eigene Tabelle mit `dauerhaft` (altert nie) und `konsequenz`
+  (Technikverbot) — ohne das zweite Feld ist der Layer Dekoration.
+- **Layer als Spalte, nicht als Datendimension.** Sonst folgt bei jeder neuen
+  Strukturart (Nerven, Bursae, Dura) ein neuer Layer statt eines Enum-Werts.
+
+## Was am Avatar grundsätzlich nicht geht
+
+Vorne/hinten (eine frontale Figur; „3. Rippe hinten" ist nicht
+darstellbar) · Suturen (20+ auf einem 18-px-Kreis) · Tiefe (Niere, QL und L2
+teilen eine Bildkoordinate) · ortlose Befunde: Zink-Muster, Listening,
+Beinlängendifferenz, Atemtyp, ROM in Grad, Vitalmedizin · Zeitverlauf.
+→ Diese gehören in Raster und Listen, die großenteils schon existieren.
+
+## Datenbankstand — geprüft am 11.12.2026
+
+| Tabelle | Zeilen |
+|---|---|
+| `profiling_tests` | **12**, verteilt über **alle 8 Kategorien** — wie im Handoff beschrieben |
+| `profiling_befund` | 5 |
+| `patients` | 1 |
+| `profiling_katalog_versionen` | **0 — echte Lücke**, hier fehlt der Katalogstand |
+
+*(Ein Panel meldete alle Tabellen als leer. Das war falsch und ist hiermit
+korrigiert — vermutlich während einer Auto-Pause des Projekts geprüft.)*
