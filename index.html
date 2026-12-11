@@ -2187,7 +2187,7 @@ const STEPS=[
     Grenze aus dem hauseigenen Layer-Modell: unterhalb Pattern = gemeinsam. */
  {id:'dev-scaneca',no:'◈',t:'Scaneca',s:'3D-Scan · Körpermaße · Vitalwerte',tr:['base'],grp:'Digitale Basis · vor dem Therapeuten'},
  {id:'dev-multiscan',no:'◈',t:'Multiscan Pro',s:'Körperkomposition · tiefe Analyse',tr:['base'],grp:'Digitale Basis · vor dem Therapeuten',soon:1},
- {id:'dev-mobee',no:'◈',t:'Mobee',s:'ROM in Grad · alle Gelenke',tr:['base'],grp:'Digitale Basis · vor dem Therapeuten',soon:1},
+ {id:'dev-mobee',no:'◈',t:'Mobee',s:'ROM in Grad · alle Gelenke',tr:['base','tra'],grp:'Digitale Basis · vor dem Therapeuten',soon:1},
  {id:'kreis',no:'◉',t:'Überblick',s:'Zirkel · was ist untersucht?',tr:['base'],grp:'Übersicht & Schulung'},
  /* Ab hier: nur noch das, was die Abteilung ausmacht. */
  {id:'ov-phys',no:'◉',t:'Überblick',s:'Zirkel · was ist untersucht?',tr:['physio']},
@@ -2368,6 +2368,7 @@ const TRA_DEVICES={
         ['Körperkomposition','Eigene Schublade — im PPT gelistet, noch nicht gebaut.']],
   status:'Platzhalter. <b>Messumfang und Bediener offen</b> — beides mit der Praxisleitung klären, bevor es gebaut wird.'},
  'dev-mobee':{n:'Mobee',k:'ROM in Grad · digitales Goniometer („Medi-Maus“)',basis:1,
+  warum:'<b>Der Grund für das Gerät ist der Verlauf.</b> Eine Bewegungseinschränkung, die nur als „eingeschränkt" dokumentiert ist, lässt sich in acht Wochen nicht vergleichen — eine in Grad gemessene schon. Mobee liefert die Ausgangslage, an der später die Fortschritte abgelesen werden. Das gilt für alle Gelenke des Körpers.',
   wer:'Therapeut — am relevanten Gelenk',
   werTxt:'Anders als Scaneca <b>nicht</b> an der Aufnahme: Welche Gelenke gemessen werden, entscheidet sich erst aus Anamnese und Ortho-Screening. <b>Der Therapeut misst, aber alle nutzen das Ergebnis.</b> Deshalb Basis — geteilte Daten, nicht geteilte Bedienung.',
   was:['Bewegungsausmaß in Grad, digital erfasst — sofort statt Ablesen & Abtippen','Ein Gelenk, mehrere oder alle — je nach Fragestellung'],
@@ -2432,6 +2433,9 @@ function viewDevice(id){
  const isScan=id==='dev-scaneca';
  return `<div class="eyebrow">${d.basis?'Digitale Basis · gilt für alle Abteilungen':'Gerätediagnostik · Kraft & Leistung'}${d.live===true?' · Muster vorhanden':(d.live==='teil'?' · Feld gebaut':' · Platzhalter')}</div>
   <h1 class="h1">${d.n}</h1><p class="lede">${d.k}</p>
+  ${d.warum?`<div class="section" style="border-left:3px solid var(--accent)">
+    <div class="grouplabel" style="margin-top:0">Wozu das Gerät</div>
+    <div class="screen" style="border:0;padding:0;background:none">${d.warum}</div></div>`:''}
   ${d.wer?`<div class="section" style="border-color:var(--accent-soft)">
     <div class="rowhead"><div class="grouplabel" style="margin:0">Wer bedient es?</div>
      <span class="badge icd" style="margin-left:auto">${d.wer}</span></div>
@@ -3290,7 +3294,10 @@ const STEP_STUFE={
  'tra-vorb':4, 'tra-typo':4, 'tra-mc':4, 'tra-kraft':4, 'tra-erg':4, 'tra-logik':4,
  'tra-rta':4, 'tra-rts':4, 'tra-roadmap':4, 'dev-multiscan':4, 'dev-mobee':4,
  'dev-dynamo':4, 'dev-forceframe':4, 'dev-volt':4, 'dev-biodex':4, 'dev-schnell':4,
- 'dev-vo2':4};
+ 'dev-vo2':4,
+ /* Mobee misst die Ausgangslage in Grad — ohne sie gibt es spaeter keinen
+    Verlauf. Gehoert damit zum Bewegungsprofiling, nicht zu den Spezialgeraeten. */
+ 'dev-mobee':3};
 function stufe(){return S.stufe||1;}
 function stepStufe(id){return STEP_STUFE[id]||1;}
 function setStufe(n){ S.stufe=+n;
