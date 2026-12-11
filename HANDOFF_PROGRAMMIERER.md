@@ -253,19 +253,39 @@ sind drei Kürzel doppelt belegt — eines davon kollidiert semantisch:
 → **Primärschlüssel ist `(region, kr)`**, geprüft eindeutig über alle 226.
 Wer `kr` allein nimmt, verwechselt Brustmuskel und Leistenmuskel.
 
-**2. Granularitätsbruch Wirbelsäule.** `BODY.segs` im Mockup kennt **einzelne
-Wirbel** (`T4`), der OKR-Katalog kennt **Segmente, also Gelenkpaare**
-(`TH3-TH4`) — und das ist, was der Praxisinhaber mit „BWK 3/4" meint. Beim
-Zusammenführen festlegen, welche Entität geführt wird; die Katalogseite
-(Gelenkpaar) ist die, an der die Abrechnung hängt.
+**2. Schreibweise: `TH`, nicht `T`** — am 11.12.2026 vereinheitlicht.
+Das Mockup schrieb `T1`–`T12`, der Katalog `TH1`–`TH12`. Die Hausterminologie
+ist **TH** (Sondre: „wir nutzen TH3, TH4, L3, L4, C4, C5"). 114 Kürzel und 414
+Fließtextstellen umgestellt, in `index.html` und `routine.html`.
 
-**3. Zwei Schlüsselformate für dasselbe.** `S.map` speichert deutsche
+**3. Granularität: beide Entitäten sind gültig, und das ist kein Fehler.**
+`BODY.segs` führt **einzelne Wirbel** (`TH4`), der OKR-Katalog **Gelenkpaare**
+(`TH3-TH4`). Beides wird klinisch gebraucht, weil es zwei verschiedene Befunde
+sind:
+
+| Befund | Sitzt am | Beispiel |
+|---|---|---|
+| Druckdolenz, Gewebetextur, Rippenbefund | **Wirbel** | `TH5` druckdolent · `R3 links` |
+| Bewegungsrestriktion, somatische Dysfunktion | **Gelenkpaar** | `TH4-TH5` restriktiv |
+| Gruppendysfunktion | **Spanne** | `TH3–TH6` |
+
+Empfehlung: **alle drei als eigene Einträge in `profiling_struktur` führen**,
+unterschieden über `eltern_kr` und ein Feld `granularitaet`
+(`wirbel` | `segment` | `spanne`). Der Katalog hat die Segmente bereits;
+Einzelwirbel und Rippen sind dort als `R1`–`R12` teils vorhanden, für die
+Wirbel zu ergänzen.
+
+Für die **OKR-Übergabe** gilt: Ein Befund am Einzelwirbel ohne Segmentangabe
+schlägt die beiden angrenzenden Segmente als Key-Result-Kandidaten vor, statt
+willkürlich eines zu wählen. Der Therapeut entscheidet im Behandlungsplan.
+
+**4. Zwei Schlüsselformate für dasselbe.** `S.map` speichert deutsche
 Anzeigenamen (`bws|T5|L`), `S.osb.wt.list` speichert OKR-Kürzel
 (`SCHULTER|M-SUP`). Ein Join über den Namen scheitert: `BODY.muscles.hws` sagt
 „Suboccipitale", der Katalog „MM. Subokzipital (Gruppe)". **Vor allem anderen
 auf ein Format bringen.**
 
-**4. Das Mockup ist unvollständiger als der Katalog, nicht umgekehrt.** `STRUKTUR`
+**5. Das Mockup ist unvollständiger als der Katalog, nicht umgekehrt.** `STRUKTUR`
 in `index.html` lässt `C4-C5`, `C5-C6`, `L3-L4` aus und hat gar keine
 BWS-Segmentpaare und keine Einzelrippen; `okr_katalog.json` hat sie alle.
 → **Nicht `STRUKTUR` als Quelle nehmen, sondern `okr_katalog.json`.**
