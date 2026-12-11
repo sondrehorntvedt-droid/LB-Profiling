@@ -141,3 +141,92 @@ Die Übergabe ist damit ein direkter Schlüsselabgleich, kein Mapping-Werk.
 Vollständige Spezifikation inkl. Übergabe-JSON und der 26 offenen Katalog-Lücken:
 **`content/18_Schnittstelle_Profiling_zu_Folgemodulen.md`**,
 Katalog maschinenlesbar in **`okr_katalog.json`**.
+
+---
+
+# ⚠ Die Architekturentscheidung: Befunde an Strukturen, nicht Ergebnisse an Tests
+
+> **Das ist der wichtigste Abschnitt dieses Dokuments.** Er entscheidet über das
+> Datenmodell, und ein späterer Wechsel wäre ein Umbau, kein Patch.
+
+## Die Frage
+
+Ein Befund kann auf zwei Arten gespeichert werden:
+
+```jsonc
+// A — test-zentriert
+{ "test_id": "st-vorlauf", "ergebnis": "positiv rechts" }
+
+// B — struktur-zentriert
+{ "struktur": "ilium", "seite": "rechts", "befund": "SD",
+  "quelle": ["st-vorlauf", "si-vorlauf", "bl-sakrum"] }
+```
+
+**B ist richtig.** Begründung aus der Praxis (Sondre, 11.12.2026):
+
+> „Ein ISG-Test ist ja nur ein Prozess von vielen, vielen Tests, die irgendwie
+> zu einem Ergebnis führen. Deswegen ist zum Beispiel der Vorlauftest positiv
+> rechts unwichtig zu dokumentieren."
+
+Dasselbe sagt die Dokumentationsregel des Advisory Boards aus medizinisch-
+rechtlicher Sicht (→ `BOARD-BEFUND-2026-08.md`, Abschnitt 2):
+
+> **Sicherheit = Block + jedes Positiv · Behandlung = Struktur, nicht Test ·
+> Messung = Zahl · Alles andere = Schlussfolgerung.**
+
+Und § 630f Abs. 2 BGB verlangt nur die *„aus fachlicher Sicht wesentlichen"*
+Maßnahmen und **deren Ergebnisse** — nicht jeden Handgriff dorthin.
+
+## Die Zielvorstellung: drei Avatare
+
+Sondres Entwurf (11.12.2026, ausdrücklich als Idee, nicht als fertige Spec):
+
+| Ebene | Was dort markiert wird |
+|---|---|
+| **Skelett** | Gelenke und Segmente: „3. Rippe hinten links", „BWK 3/4", „Sakrum rechts" |
+| **Muskeln & Faszien** | myofasziale Befunde |
+| **Organe** | viszerale Befunde |
+
+Der Befund ist das, was auf dem Avatar steht. Die Tests sind der Weg dorthin —
+sie erzeugen den Befund, werden aber nicht einzeln zur Akte.
+
+## Was davon schon existiert
+
+Das Mockup hat **zwei der drei Ebenen** bereits implementiert:
+
+```js
+S.mapLayer = 'skelett' | 'myo'          // Umschalter in der Körperkarte
+S.map['shL|M. supraspinatus'] = {t:'m'} // Struktur → Befund, t = s|m
+PROV['map|shL|M. supraspinatus']        // wer, wann, welche Abteilung
+```
+
+`S.map` ist bereits **struktur-zentriert**: Schlüssel ist `siteId|Struktur`,
+nicht `testId`. Die Herkunft hängt getrennt daran (`PROV`).
+
+**Was fehlt:** der Organ-Layer, und die Verknüpfung „welche Tests haben zu
+diesem Befund geführt".
+
+## Was das für die Umsetzung heißt
+
+1. **`profiling_befund.daten` nach Strukturen gliedern, nicht nach Tests.**
+   Die Tests gehören als `quelle`-Array an den Befund, damit nachvollziehbar
+   bleibt, woraus er entstand — aber die Abfrage „welche Strukturen sind
+   betroffen" darf nicht über eine Testtabelle laufen müssen.
+2. **Die Strukturschlüssel existieren schon** und sind mit dem OKR-Katalog
+   kompatibel (84 %, gleiche Kürzel: `OS-OCC`, `TMG`, `M-MAS` …) →
+   `content/18_Schnittstelle_Profiling_zu_Folgemodulen.md`. Damit wird aus
+   einem markierten Befund ohne Zwischenschritt ein Key-Result-Kandidat.
+3. **Ausnahmen, die test-zentriert bleiben müssen:**
+   - **Safety** — dort ist der Nachweis *„dieser Block wurde geprüft"* selbst
+     der dokumentationspflichtige Inhalt (§ 630h Abs. 3 BGB).
+   - **Messwerte** — ROM in Grad, Kraft in Newton: Zahl, Einheit, Datum,
+     Untersucher. Sie hängen am Test, nicht an der Struktur.
+   - **Provokationscluster** — dort ist der *Trefferstand* der Befund
+     („ISG rechts · 3/4 positiv"), nicht die Einzeltests. Siehe Laslett 2005.
+
+## Status
+
+**Idee, nicht entschieden.** Sondre hat sie am 11.12.2026 eingebracht und
+ausdrücklich als noch nicht durchdacht bezeichnet. Vor der Umsetzung ist sie
+zu diskutieren — aber das Datenmodell sollte **jetzt schon so angelegt werden,
+dass es struktur-zentriert funktioniert**, weil ein späterer Wechsel teuer ist.
